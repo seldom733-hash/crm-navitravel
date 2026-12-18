@@ -3,7 +3,11 @@ const { Runner } = require("../../backend/test/scenarios/scenario-runner");
 
 const day = (offset) => { const d = new Date(); d.setUTCDate(d.getUTCDate() + offset); return d.toISOString().slice(0, 10); };
 
-const PARTNERS = ["Anex Tour Azerbaijan", "Coral Travel Baku", "Hilton Baku", "AZAL Авиалинии", "Caspian Transfer", "Qafqaz Resort Hotel"];
+// DEMO_LANG=az: Latin-script names and Azerbaijani texts for the AZ video.
+const AZ = process.env.DEMO_LANG === "az";
+const L = (ru, az) => (AZ ? az : ru);
+
+const PARTNERS = ["Anex Tour Azerbaijan", "Coral Travel Baku", "Hilton Baku", L("AZAL Авиалинии", "AZAL Hava Yolları"), "Caspian Transfer", "Qafqaz Resort Hotel"];
 
 // stage: new | confirmed | order | ready | booked | inservice | closed | cancelled
 const DEALS = [
@@ -29,10 +33,34 @@ const DEALS = [
   ["Камран", "Юсифов", "TOUR_PACKAGE", "Грузия, Боржоми — 5 ночей, полупансион", 2200, 1800, 2, "settle", -6, "manager1", 0, 0.6],
 ];
 
-const COUNTRY = ["TR", "AZ", "TR", "AE", "EG", "AZ", "AZ", "GE", "IT", "AZ", "RU", "TR", "DE", "MV", "AZ", "TH", "AZ", "EG", "GE"];
-const nightsOf = (title, type) => { const m = /(\d+)\s*(ноч|дн)/.exec(title); return m ? Number(m[1]) : type === "FLIGHT" ? 4 : 3; };
+// same deals, Azerbaijani (Latin script)
+const DEALS_AZ = [
+  ["Elvin", "Həsənov", "Türkiyə, Antalya — 7 gecə, hər şey daxil"],
+  ["Leyla", "Əliyeva", "Hilton Baku — 3 gecə, Deluxe otaq"],
+  ["Ramil", "Kərimov", "Bakı — İstanbul — Bakı, AZAL"],
+  ["Aygün", "Məmmədova", "BƏƏ, Dubay — 5 gecə, səhər yeməyi"],
+  ["Fərid", "İsmayılov", "Misir, Şarm-əl-Şeyx — 10 gecə"],
+  ["Nərmin", "Hüseynova", "Qafqaz Resort, Qəbələ — 4 gecə"],
+  ["Teymur", "Abbasov", "Hava limanı — otel transferi, miniven"],
+  ["Günay", "Səfərova", "Gürcüstan, Tbilisi — 4 gün, ekskursiyalar"],
+  ["Orxan", "Vəliyev", "Aralıq dənizi kruizi — 7 gecə"],
+  ["Səbinə", "Rzayeva", "Şahdağ oteli — 3 gecə, ski-pass"],
+  ["Samir", "Nəcəfov", "Bakı — Moskva, biznes sinif"],
+  ["Ülviyyə", "Ağayeva", "Türkiyə, Bodrum — 7 gecə"],
+  ["Emil", "Cəfərov", "Şengen vizası — rəsmiləşdirmə"],
+  ["Könül", "Babayeva", "Maldiv adaları — 8 gecə, yarımpansion"],
+  ["Rövşən", "Quliyev", "Şəki Saray — 2 gecə"],
+  ["Dinarə", "Əhmədova", "Tailand, Puket — 10 gecə"],
+  ["Vüqar", "Osmanov", "Turist sığortası, ailə"],
+  ["Arzu", "Musayeva", "Misir, Hurqada — 7 gecə"],
+  ["Kamran", "Yusifov", "Gürcüstan, Borjomi — 5 gecə, yarımpansion"],
+];
+if (AZ) DEALS.forEach((d, i) => { [d[0], d[1], d[3]] = DEALS_AZ[i]; });
 
-const SURNAME_PATRONYM = ["Али", "Мамед", "Гасан", "Рашид", "Фуад", "Ильгар"];
+const COUNTRY = ["TR", "AZ", "TR", "AE", "EG", "AZ", "AZ", "GE", "IT", "AZ", "RU", "TR", "DE", "MV", "AZ", "TH", "AZ", "EG", "GE"];
+const nightsOf = (title, type) => { const m = /(\d+)\s*(ноч|дн|gecə|gün)/.exec(title); return m ? Number(m[1]) : type === "FLIGHT" ? 4 : 3; };
+
+const SURNAME_PATRONYM = AZ ? ["Əli", "Məmməd", "Həsən", "Rəşid", "Fuad", "İlqar"] : ["Али", "Мамед", "Гасан", "Рашид", "Фуад", "Ильгар"];
 
 async function main() {
   const admin = await new Client().login("admin", "admin123");
@@ -60,12 +88,12 @@ async function main() {
       const target = Math.round(Number(order.amount) * frac);
       const already = Number(order.paidAmount || 0);
       if (already >= target || target <= 0) return;
-      const pay = await admin.post("/finance/payments", { orderId, amount: String(target - already), paymentMethod: i % 2 ? "CARD" : "CASH", reason: "Оплата клиента" }, { "Idempotency-Key": `demo-pay-${orderId}-${Date.now()}` });
+      const pay = await admin.post("/finance/payments", { orderId, amount: String(target - already), paymentMethod: i % 2 ? "CARD" : "CASH", reason: L("Оплата клиента", "Müştəri ödənişi") }, { "Idempotency-Key": `demo-pay-${orderId}-${Date.now()}` });
       await admin.post(`/finance/payments/${pay.code}/confirm`, {});
     };
 
     const phone = `+99450${String(2100000 + i * 7371).slice(0, 7)}`;
-    const cust = await admin.post("/customers", { type: "PERSON", firstName: first, lastName: last, phone, email: `client${i + 1}@mail.az`, initialNote: "Клиент из демо-набора" });
+    const cust = await admin.post("/customers", { type: "PERSON", firstName: first, lastName: last, phone, email: `client${i + 1}@mail.az`, initialNote: L("Клиент из демо-набора", "Demo dəstindən müştəri") });
     const customer = cust.customer ?? cust;
     const travelers = Array.from({ length: pax }, (_, k) => ({ firstName: k === 0 ? first : `${SURNAME_PATRONYM[k % 6]}`, lastName: last, birthDate: `19${80 + ((i + k) % 19)}-0${1 + (k % 8)}-1${k % 9}`, position: k + 1 }));
     const body = {
@@ -106,11 +134,11 @@ async function main() {
         // pay supplier obligations in full, then close
         const list = await admin.get(`/finance/obligations?orderId=${encodeURIComponent(state.orderId)}`);
         for (const item of (list?.items ?? []).filter((x) => Number(x.remainingAmount ?? 0) > 0)) {
-          const p = await admin.post("/finance/supplier-payments", { orderId: state.orderId, partnerId: partner?.id ?? partners[0].id, amount: item.remainingAmount, currency: item.sourceCurrency ?? "AZN", method: "BANK_TRANSFER", comment: "Оплата поставщику", allocations: [{ obligationCode: item.code, amount: item.remainingAmount, aznAmount: item.remainingAmount }] }, { "Idempotency-Key": `demo-spo-${item.code}-${Date.now()}` });
+          const p = await admin.post("/finance/supplier-payments", { orderId: state.orderId, partnerId: partner?.id ?? partners[0].id, amount: item.remainingAmount, currency: item.sourceCurrency ?? "AZN", method: "BANK_TRANSFER", comment: L("Оплата поставщику", "Təchizatçıya ödəniş"), allocations: [{ obligationCode: item.code, amount: item.remainingAmount, aznAmount: item.remainingAmount }] }, { "Idempotency-Key": `demo-spo-${item.code}-${Date.now()}` });
           await admin.post(`/finance/supplier-payments/${p.code}/confirm`, {}, { "Idempotency-Key": `demo-spoc-${p.code}-${Date.now()}` });
         }
         const o = await admin.get(`/orders/${state.orderId}`);
-        if ((o.availableActions ?? []).includes("close")) await admin.patch(`/orders/${state.orderId}`, { action: "close", reason: "Услуга оказана, расчёты завершены" });
+        if ((o.availableActions ?? []).includes("close")) await admin.patch(`/orders/${state.orderId}`, { action: "close", reason: L("Услуга оказана, расчёты завершены", "Xidmət göstərilib, hesablaşmalar tamamlanıb") });
       }
       const o = state.orderId ? await admin.get(`/orders/${state.orderId}`) : null;
       const r = await admin.get(`/requests/${req.id}`);
@@ -121,9 +149,9 @@ async function main() {
   }
 
   // Часть 3: постоянный клиент, который напишет в WhatsApp (номер узнается автоматически)
-  await admin.post("/customers", { type: "PERSON", firstName: "Ильгар", lastName: "Новрузов", phone: "+994551234567", email: "ilgar.novruzov@mail.az", initialNote: "Постоянный клиент, ездил в Турцию в 2025 году" });
+  await admin.post("/customers", { type: "PERSON", firstName: L("Ильгар", "İlqar"), lastName: L("Новрузов", "Novruzov"), phone: "+994551234567", email: "ilgar.novruzov@mail.az", initialNote: L("Постоянный клиент, ездил в Турцию в 2025 году", "Daimi müştəri, 2025-ci ildə Türkiyəyə səyahət edib") });
   // демо-номер WhatsApp (mock-провайдер)
-  const wa = await admin.post("/whatsapp/sessions", { label: "Отдел продаж" });
+  const wa = await admin.post("/whatsapp/sessions", { label: L("Отдел продаж", "Satış şöbəsi") });
   await admin.post(`/whatsapp/sessions/${wa.account.id}/connect`, { confirm: true });
   console.log("whatsapp session", wa.account.id);
 }

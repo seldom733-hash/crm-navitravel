@@ -1,0 +1,8528 @@
+{
+ "(маскировано)": [
+  "(maskalanıb)"
+ ],
+ "(необязательно)": [
+  "(məcburi deyil)"
+ ],
+ "(обязательный)": [
+  "(məcburi)"
+ ],
+ "+ Добавить виджет": [
+  "+ Vidget əlavə et"
+ ],
+ "+ Создать платеж": [
+  "+ Ödəniş yarat"
+ ],
+ "+ Создать платёж": [
+  "+ Ödəniş yarat"
+ ],
+ "0.05 = 5%, 0 = 0% (настроенный ноль)": [
+  "0.05 = 5%, 0 = 0% (qurulmuş sıfır)"
+ ],
+ "1 <валюта> = N AZN (N > 0, до 6 знаков). AZN→AZN всегда 1 — строка не хранится.": [
+  "1 <valyuta> = N AZN (N > 0, 6 rəqəmə qədər). AZN→AZN həmişə 1 — sətir saxlanılmır."
+ ],
+ "1 год": [
+  "1 yaş"
+ ],
+ "1. Поставщик": [
+  "1. Təchizatçı"
+ ],
+ "2 чел.": [
+  "2 nəfər"
+ ],
+ "2. Страна": [
+  "2. Ölkə"
+ ],
+ "20 кг": [
+  "20 kq"
+ ],
+ "23 кг": [
+  "23 kq"
+ ],
+ "3 дня": [
+  "3 gün"
+ ],
+ "3. Категория": [
+  "3. Kateqoriya"
+ ],
+ "30 дней": [
+  "30 gün"
+ ],
+ "4. Проверить": [
+  "4. Yoxla"
+ ],
+ "5. Отчёт": [
+  "5. Hesabat"
+ ],
+ "6 месяцев": [
+  "6 ay"
+ ],
+ "6. Подтвердить": [
+  "6. Təsdiqlə"
+ ],
+ "7 дней": [
+  "7 gün"
+ ],
+ "< 1 года": [
+  "< 1 yaş"
+ ],
+ "AI — всё включено": [
+  "AI — hər şey daxil"
+ ],
+ "ARR Storefront": [
+  "Storefront ARR"
+ ],
+ "AZN распределения (если нужен)": [
+  "Bölgünün AZN-i (lazım olduqda)"
+ ],
+ "AZN-итог": [
+  "AZN cəmi"
+ ],
+ "AZN-эквивалент": [
+  "AZN ekvivalenti"
+ ],
+ "AZN→AZN не хранится (всегда 1)": [
+  "AZN→AZN saxlanılmır (həmişə 1)"
+ ],
+ "BB — завтраки": [
+  "BB — səhər yeməyi"
+ ],
+ "Booking": [
+  "Rezervasiya"
+ ],
+ "Bookings Completed": [
+  "Tamamlanmış bronlar"
+ ],
+ "Bookings Confirmed": [
+  "Təsdiqlənmiş bronlar"
+ ],
+ "Bookings Trend": [
+  "Bronlar trendi"
+ ],
+ "Canvas пуст. Добавьте блоки из панели слева.": [
+  "Səth boşdur. Sol paneldən blok əlavə edin."
+ ],
+ "Canvas": [
+  "Səth"
+ ],
+ "Captured": [
+  "Tutulub"
+ ],
+ "Catalog Center": [
+  "Kataloq Mərkəzi"
+ ],
+ "Completed": [
+  "Tamamlanıb"
+ ],
+ "Confirmed": [
+  "Təsdiqlənib"
+ ],
+ "Conversion Funnel": [
+  "Konversiya funneli"
+ ],
+ "DBL — двухместное": [
+  "DBL"
+ ],
+ "Email *": [
+  "E-poçt *"
+ ],
+ "Email и тип клиента не редактируются (SSOT мастер-данных).": [
+  "E-poçt və müştəri növü redaktə edilmir (SSOT əsas məlumatları)."
+ ],
+ "Email": [
+  "E-poçt"
+ ],
+ "Fulfilled": [
+  "İcra olunub"
+ ],
+ "Funnel Conversion": [
+  "Funnel konversiyası"
+ ],
+ "GMV (выполненные)": [
+  "GMV (tamamlanmış)"
+ ],
+ "GMV затронутых заказов": [
+  "Təsir olunan sifarişlərin GMV-si"
+ ],
+ "HB — полупансион": [
+  "HB"
+ ],
+ "Hero / Баннеры": [
+  "Hero / Bannerlar"
+ ],
+ "ID брони": [
+  "Bron ID"
+ ],
+ "ID заказа (для возврата)": [
+  "Sifariş ID (geri qaytarma üçün)"
+ ],
+ "ID заказа": [
+  "Sifariş ID"
+ ],
+ "ID клиента": [
+  "Müştəri ID"
+ ],
+ "ID объекта": [
+  "Obyekt ID"
+ ],
+ "Layout недоступен — показаны разрешённые данные без настройки.": [
+  "Layout əlçatandır — icazə verilən məlumatlar tənzimləmə olmadan göstərilir."
+ ],
+ "MRR Storefront": [
+  "Storefront MRR"
+ ],
+ "Marketplace — Базовый": [
+  "Marketplace — Əsas"
+ ],
+ "Onboarding партнёра": [
+  "Tərəfdaş onbordinqi"
+ ],
+ "Onboarding": [
+  "Onbording"
+ ],
+ "Order → Booking": [
+  "Sifariş → Rezervasiya"
+ ],
+ "Orders Fulfilled": [
+  "İcra olunmuş sifarişlər"
+ ],
+ "Orders Trend": [
+  "Sifarişlər trendi"
+ ],
+ "PDF/JPEG/PNG/WebP до 10 МБ. Файлы хранятся приватно, скачивание — по временной ссылке.": [
+  "PDF/JPEG/PNG/WebP, 10 MB-a qədər. Fayllar gizli saxlanılır, endirmə müvəqqəti linklədir."
+ ],
+ "Payments Captured": [
+  "Tutulmuş ödənişlər"
+ ],
+ "Preview не меняет каталог. Изменения применяются только после подтверждения.": [
+  "Preview kataloqu dəyişmir. Dəyişikliklər yalnız təsdiqdən sonra tətbiq olunur."
+ ],
+ "QR-код обновляется автоматически. Если истёк — нажмите «Подключить» ещё раз.": [
+  "QR avtomatik yenilənir. Müddəti bitibsə «Bağla» düyməsini yenidən basın."
+ ],
+ "Refunds Processed": [
+  "Emal olunmuş geri qayıtışlar"
+ ],
+ "Request → завершено": [
+  "Müraciət → Tamamlanmış"
+ ],
+ "Revenue Trend": [
+  "Gəlir trendi"
+ ],
+ "SGL — одноместное": [
+  "SGL"
+ ],
+ "SLA дедлайн": [
+  "SLA son tarix"
+ ],
+ "SLA первого ответа": [
+  "İlk cavab SLA"
+ ],
+ "SLA поставщика до": [
+  "Təchizatçı SLA müddəti"
+ ],
+ "Scope таблицы (фильтр)": [
+  "Cədvəl əhatəsi (filtr)"
+ ],
+ "Storefront — Полный CRM": [
+  "Storefront — Tam CRM"
+ ],
+ "TRPL — трёхместное": [
+  "TRPL"
+ ],
+ "TravelHub — каталог туристических услуг. Marketplace.": [
+  "TravelHub — turizm xidmətləri kataloqu. Vitrin."
+ ],
+ "WhatsApp Inbox": [
+  "WhatsApp Gələnlər qutusu"
+ ],
+ "WhatsApp-аккаунт не подключён. Отсканируйте QR-код, чтобы подключить.": [
+  "WhatsApp hesabı bağlı deyil. Bağlamaq üçün QR-ı skan edin."
+ ],
+ "ru-RU": [
+  "az-AZ"
+ ],
+ "{count} бронирований задержано": [
+  "{count} bron gecikdirilib"
+ ],
+ "{count} бронирований ожидают подтверждения": [
+  "{count} bron təsdiqi gözləyir"
+ ],
+ "{count} бронирований, ближайшее через {days} дн.": [
+  "{count} bron, ən yaxın {days} gün sonra"
+ ],
+ "{count} возвратов ожидают обработки": [
+  "{count} geri qaytarma həll gözləyir"
+ ],
+ "{count} заказов отменено": [
+  "{count} sifariş ləğv edilib"
+ ],
+ "{count} запросов на возврат": [
+  "{count} geri qaytarma sorğusu"
+ ],
+ "{count} неуспешных платежей": [
+  "{count} uğursuz ödəniş"
+ ],
+ "{count} опубликованных услуг без заказов": [
+  "{count} dərc olunmuş xidmət sifariş olmadan"
+ ],
+ "{count} отмен за последние 7 дней": [
+  "{count} son 7 gündə ləğv edilmə"
+ ],
+ "{count} превысили SLA": [
+  "{count} SLA-nı keçdi"
+ ],
+ "{count} предстоящих бронирований": [
+  "{count} gələcək bron"
+ ],
+ "{count} услуг без настроенной доступности": [
+  "{count} xidmət tənzimlənmiş əlçatanlıq olmadan"
+ ],
+ "{count} услуг без продаж": [
+  "{count} satış olmayan xidmət"
+ ],
+ "{name} — высокий спрос": [
+  "{name} — yüksək tələbat"
+ ],
+ "{name} — низкая доля оплаты": [
+  "{name} — aşağı ödəniş payı"
+ ],
+ "{name} — успешная история": [
+  "{name} — uğurlu tarixçə"
+ ],
+ "{n} непрочитанных": [
+  "{n} oxunmamış"
+ ],
+ "{n} ночей": [
+  "{n} gece"
+ ],
+ "{n} раздел(ов) скрыто — нет прав доступа": [
+  "{n} bölmə gizlədilib — giriş hüququ yoxdur"
+ ],
+ "{n} тарифов": [
+  "{n} tarif"
+ ],
+ "{n} тем": [
+  "{n} mövzu"
+ ],
+ "{orders} заказов до архивации": [
+  "{orders} sifariş arxivlənmədən əvvəl"
+ ],
+ "{orders} заказов за {days} дней": [
+  "{orders} sifariş {days} gündə"
+ ],
+ "{rate}% оплачено ({paid}/{total} заказов)": [
+  "{rate}% ödənilib ({paid}/{total} sifariş)"
+ ],
+ "{recentCount} недавно опубликовано, {longTermCount} долгое время без продаж": [
+  "{recentCount} yaxınlarda dərc olunub, {longTermCount} uzun müddət satılmayıb"
+ ],
+ "«1 единица валюты поставщика = N AZN». Изменение курса влияет только на будущие расчёты — принятые заявки не мутируют.": [
+  "\"1 təchizatçı valyutası = N AZN\". Kurs dəyişikliyi yalnız gələcək hesablamalara təsir edir — qəbul edilmiş sorğular dəyişmir."
+ ],
+ "АДМИНИСТРИРОВАНИЕ": [
+  "ADMINİSTRASİYA"
+ ],
+ "Авиабилет": [
+  "Aviabilet",
+  "Avia bilet"
+ ],
+ "Авиабилеты по лучшим ценам": [
+  "Ən yaxşı qiymətlərlə aviabiletlər"
+ ],
+ "Авиабилеты": [
+  "Aviabiletlər"
+ ],
+ "Авиаклассы и багаж": [
+  "Aviabiletlər"
+ ],
+ "Авиакомпания": [
+  "Aviaşirkət"
+ ],
+ "Авиаперелёт": [
+  "Aviabilet",
+  "Aviareys"
+ ],
+ "Автозапуск": [
+  "Avtomatik"
+ ],
+ "Автоматический": [
+  "Avtomatik"
+ ],
+ "Автоматическое распределение": [
+  "Avtomatik paylama"
+ ],
+ "Автоназначение не выполняется, вручную назначить можно": [
+  "Avtomatik təyinetmə aparılmır, əl ilə təyin etmək olar"
+ ],
+ "Автор": [
+  "Müəllif"
+ ],
+ "Автор: {name}": [
+  "Müəllif: {name}"
+ ],
+ "Авторизован": [
+  "İcazə verilib"
+ ],
+ "Авторизованные платежи.": [
+  "İcazə verilmiş ödənişlər."
+ ],
+ "Агрегированные данные платформы": [
+  "Platformanın aggreqasiya olunmuş məlumatları"
+ ],
+ "Администратор": [
+  "Administrator"
+ ],
+ "Администрирование": [
+  "Administrasiya"
+ ],
+ "Адрес": [
+  "Ünvan"
+ ],
+ "Азербайджанский": [
+  "Azərbaycan dili"
+ ],
+ "Аккаунт": [
+  "Hesab"
+ ],
+ "Активен": [
+  "Aktiv"
+ ],
+ "Активировать пользователя {username}?": [
+  "{username} istifadəçisini aktivləşdirmək?"
+ ],
+ "Активировать": [
+  "Aktivləşdir"
+ ],
+ "Активно": [
+  "Aktiv"
+ ],
+ "Активность не найдена": [
+  "Fəaliyyət tapılmadı"
+ ],
+ "Активность по этапам": [
+  "Mərhələlər üzrə fəaliyyət"
+ ],
+ "Активность": [
+  "Fəaliyyət"
+ ],
+ "Активные Storefront": [
+  "Aktiv Storefront"
+ ],
+ "Активные клиенты": [
+  "Aktiv müştərilər"
+ ],
+ "Активные партнёры (marketplace)": [
+  "Aktiv partnyorlar (marketpleys)"
+ ],
+ "Активные платежи резервируют {reserved}. Доступно к созданию: {available}": [
+  "Aktiv ödənişlər {reserved} məbləğini rezerv edir. Yaratmaq üçün əlçatan: {available}"
+ ],
+ "Активные": [
+  "Aktiv"
+ ],
+ "Активный контекст": [
+  "Aktiv kontekst"
+ ],
+ "Активный платёж уже существует": [
+  "Aktiv ödəniş artıq mövcuddur"
+ ],
+ "Активный": [
+  "Aktiv"
+ ],
+ "Актуальные предложения авиабилетов пока недоступны. Оставьте запрос — мы подберём для вас лучшие варианты.": [
+  "Aviabilet üzrə aktual təkliflər hələ mövcud deyil. Sorğu göndərin — sizin üçün ən yaxşı variantları seçəcəyik."
+ ],
+ "Актуальные предложения от Navitravel": [
+  "Navitravel-dən aktual təkliflər"
+ ],
+ "Алиев Эльвин": [
+  "Əliyev Elvin"
+ ],
+ "Альтернативные / rework": [
+  "Alternativ / yenidən işləmə"
+ ],
+ "Аналитик": [
+  "Analitik"
+ ],
+ "Аналитика продаж": [
+  "Satış analitikası"
+ ],
+ "Аналитика": [
+  "Analitika"
+ ],
+ "Английский": [
+  "İngilis dili"
+ ],
+ "Аннулирован": [
+  "Ləğv edilib"
+ ],
+ "Аннулирование документа": [
+  "Sənədin ləğvi"
+ ],
+ "Аннулировать": [
+  "Ləğv et"
+ ],
+ "Анонимно": [
+  "Anonim"
+ ],
+ "Аренда авто": [
+  "Avtomobil kirayəsi"
+ ],
+ "Архивация заблокирована: полнота каталога не подтверждена. Обновления/восстановления можно применить, архив — только после complete preview.": [
+  "Arxivləmə bloklanıb: kataloqun tamlığı təsdiqlənməyib. Yeniləmələr/bərpalar tətbiq oluna bilər, arxiv yalnız tam preview-dən sonra."
+ ],
+ "Архивация": [
+  "Arxivləmə"
+ ],
+ "Архивирован": [
+  "Arxivlənib"
+ ],
+ "Архивировать номер? Он отключится, но история диалогов и сообщений сохранится.": [
+  "Nömrə arxivləşdirilsin? O, qoparılacaq, amma söhbət tarixçəsi saxlanacaq."
+ ],
+ "Архивировать": [
+  "Arxivləşdir"
+ ],
+ "Архивные услуги": [
+  "Arxiv xidmetler",
+  "Arxiv xidmətlər"
+ ],
+ "Атрибуции не найдены": [
+  "Atributiyalar tapılmadı"
+ ],
+ "Атрибуции": [
+  "Atributiyalar"
+ ],
+ "Аудит": [
+  "Audit"
+ ],
+ "Аудитории не найдены": [
+  "Auditoriyalar tapılmadı"
+ ],
+ "Аудитории": [
+  "Auditoriyalar"
+ ],
+ "Аэропорт вылета (обратно)": [
+  "Uçuş aeroportu (geri)"
+ ],
+ "Аэропорт вылета": [
+  "Uçuş aeroportu"
+ ],
+ "Аэропорт прилёта (обратно)": [
+  "Gəliş aeroportu (geri)"
+ ],
+ "Аэропорт прилёта": [
+  "Gəliş aeroportu"
+ ],
+ "Аэропорты": [
+  "Aeroportlar",
+  "Hava limanları"
+ ],
+ "Багаж": [
+  "Baqaj",
+  "Bağaj"
+ ],
+ "Баку, Азербайджан": [
+  "Bakı, Azərbaycan"
+ ],
+ "Банковская карта": [
+  "Bank kartı"
+ ],
+ "Банковский перевод": [
+  "Bank köçürməsi"
+ ],
+ "Банковский референс": [
+  "Bank referansı"
+ ],
+ "Без AZN-курса (UNKNOWN)": [
+  "AZN kursu olmadan (UNKNOWN)"
+ ],
+ "Без доступности": [
+  "Mövcudluq olmadan"
+ ],
+ "Без доступности: {withoutAvail}, с доступностью: {withAvail}": [
+  "{withoutAvail} mövcudluq olmadan, {withAvail} mövcudluqla"
+ ],
+ "Без изменений": [
+  "Dəyişiklik yoxdur"
+ ],
+ "Без клиента": [
+  "Müştərisiz"
+ ],
+ "Без обработки": [
+  "İşlənməmiş"
+ ],
+ "Без описания": [
+  "Təsvir yoxdur"
+ ],
+ "Без ответа": [
+  "Cavabsız"
+ ],
+ "Без первого ответа": [
+  "İlk cavabsız"
+ ],
+ "Без поставщика": [
+  "Təchizatçı olmadan"
+ ],
+ "Без продаж": [
+  "Satis olmadan",
+  "Satış olmadan"
+ ],
+ "Без регистрации — создадим заявку на бронирование, менеджер подтвердит детали.": [
+  "Qeydiyyat olmadan — bron sorğusu yaradırıq, menecer təsdiqləyəcək."
+ ],
+ "Без связи": [
+  "Əlaqəsiz"
+ ],
+ "Бизнес": [
+  "Biznes"
+ ],
+ "Бизнес-ссылка": [
+  "Biznes istinadı"
+ ],
+ "Билеты включены": [
+  "Biletlər daxildir"
+ ],
+ "Биллинг": [
+  "Billinq"
+ ],
+ "Бонус = маржа закрытых сделок за период × процент менеджера. Процент задаётся вручную для каждого менеджера.": [
+  "Bonus = dövr üzrə bağlanmış sövdələrin marjası × menecerin faizi. Faiz hər menecer üçün əl ilə təyin edilir."
+ ],
+ "Бонус = маржа по сделкам, все услуги которых завершены в периоде, × процент менеджера. Если в сделке 2+ услуги, она учитывается только после завершения всех услуг.": [
+  "Bonus = bütün xidmətləri dövrdə tamamlanmış sövdələrin marjası × menecerin faizi. Sövdədə 2+ xidmət varsa, yalnız hamısı tamamlandıqdan sonra hesablanır."
+ ],
+ "Бонус": [
+  "Bonus"
+ ],
+ "Бонусы менеджерам": [
+  "Menecerlərə bonuslar"
+ ],
+ "Бренд / название": [
+  "Brend / ad"
+ ],
+ "Бренд": [
+  "Brend"
+ ],
+ "Брони по услугам": [
+  "Xidmətlər üzrə bronlar"
+ ],
+ "Бронирование ещё не создано": [
+  "Bron hələ yaradılmayıb"
+ ],
+ "Бронирование завершено": [
+  "Bron tamamlandı"
+ ],
+ "Бронирование отменено": [
+  "Bron ləğv edildi"
+ ],
+ "Бронирование подтверждено": [
+  "Bron təsdiqləndi"
+ ],
+ "Бронирование создано": [
+  "Bron yaradıldı"
+ ],
+ "Бронирование": [
+  "Bron",
+  "Rezerv"
+ ],
+ "Бронирований нет": [
+  "Bron yoxdur"
+ ],
+ "Бронирований пока нет — передайте заказ из Order Center": [
+  "Hələ bron yoxdur — Order Center-dən sifariş ötürün"
+ ],
+ "Бронирований пока нет": [
+  "Hələ bron yoxdur"
+ ],
+ "Бронирований": [
+  "Bronlar"
+ ],
+ "Бронирования в услуге.": [
+  "Xidmətdə olan bronlar."
+ ],
+ "Бронирования ожидают подтверждения сверх SLA": [
+  "Bronlar SLA-dan çox gözləyir"
+ ],
+ "Бронирования партнёра отображаются в центре бронирований.": [
+  "Tərəfdaşın bronları bronz mərkəzində göstərilir."
+ ],
+ "Бронирования появятся здесь после оформления заказа.": [
+  "Bronlar sifarişdən sonra burada görünəcək."
+ ],
+ "Бронирования с запрошенной отменой.": [
+  "Ləğv tələb olunan bronlar."
+ ],
+ "Бронирования с запрошенным изменением.": [
+  "Dəyişiklik tələb olunan bronlar."
+ ],
+ "Бронирования с проблемой.": [
+  "Problemli bronlar."
+ ],
+ "Бронирования, ожидающие подтверждения поставщика.": [
+  "Təchizatçı təsdiqini gözləyən bronlar."
+ ],
+ "Бронирования, отклонённые поставщиком.": [
+  "Təchizatçı tərəfindən rədd edilmiş bronlar."
+ ],
+ "Бронирования, отправленные поставщику.": [
+  "Təchizatçıya göndərilmiş bronlar."
+ ],
+ "Бронирования, по которым готовится запрос поставщику.": [
+  "Təchizatçıya sorğusu hazırlanan bronlar."
+ ],
+ "Бронирования, требующие уточнения.": [
+  "Dəqiqləşdirmə tələb edən bronlar."
+ ],
+ "Бронирования": [
+  "Rezervasiyalar",
+  "Bronlar"
+ ],
+ "Бронь авиабилета": [
+  "Aviabilet bronu"
+ ],
+ "Бронь завершена, услуга оказана": [
+  "Rezervasiya tamamlanıb, xidmət göstərilib"
+ ],
+ "Бронь": [
+  "Rezervasiya",
+  "Bron"
+ ],
+ "Будущие бронирования": [
+  "Gələcək bronlar"
+ ],
+ "Будущие разделы": [
+  "Gələcək bölmələr"
+ ],
+ "Было": [
+  "Əvvəl",
+  "Əvvəlki"
+ ],
+ "В архив": [
+  "Arxivə"
+ ],
+ "В архиве": [
+  "Arxivdə"
+ ],
+ "В кабинет партнёра": [
+  "Tərəfdaş kabinetinə"
+ ],
+ "В календаре цен нажмите на нужную дату": [
+  "Qiymət təqvimində lazım olan tarixə klikləyin"
+ ],
+ "В обработке": [
+  "Emalda",
+  "Emal olunur"
+ ],
+ "В обслуживании": [
+  "Xidmətdə"
+ ],
+ "В открывшемся окне заполните данные и нажмите «Подать заявку»": [
+  "Açılan pəncərədə məlumatları doldurun və «Müraciət göndər» düyməsini basın"
+ ],
+ "В отмене отказано": [
+  "Ləğvdən imtina edilib"
+ ],
+ "В отчёте": [
+  "Hesabatda"
+ ],
+ "В очереди": [
+  "Növbədə"
+ ],
+ "В работе": [
+  "İcradadır",
+  "Baxılır",
+  "İşlənir"
+ ],
+ "В услуге": [
+  "Xidmətdə"
+ ],
+ "В этой категории пока нет опубликованных услуг": [
+  "Bu kateqoriyada hələ dərc olunmuş xidmət yoxdur"
+ ],
+ "ВНУТРЕННИЙ": [
+  "DAXİLİ"
+ ],
+ "Валовая прибыль": [
+  "Ümumi mənfəət"
+ ],
+ "Валюта берётся из заказа; сервер дополнительно проверяет сумму по остатку": [
+  "Valyuta sifarişdən götürülür; məbləğ serverdə qalıq üzrə yoxlanılır"
+ ],
+ "Валюта поставщика (ISO 4217)": [
+  "Təchizatçı valyutası (ISO 4217)"
+ ],
+ "Валюта": [
+  "Valyuta"
+ ],
+ "Валюты": [
+  "Valyutalar"
+ ],
+ "Варианты и тарифы": [
+  "Variantlar və tariflər"
+ ],
+ "Варианты предложений": [
+  "Təkliflər"
+ ],
+ "Варианты размещения и цены": [
+  "Yerləşmə variantları və qiymətlər"
+ ],
+ "Варианты тура на": [
+  "Tur variantları "
+ ],
+ "Ваучер": [
+  "Voucher"
+ ],
+ "Ваучеры": [
+  "Voucherlər"
+ ],
+ "Ваш запрос на тур успешно создан. Менеджер свяжется с вами.": [
+  "Tur sorğuınız uğurla yaradıldı. Menecer sizinlə əlaqə saxlayacaq."
+ ],
+ "Ваш запрос отправлен! Мы подберём варианты для вас.": [
+  "Sorğunuz göndərildi! Sizin üçün variantlar seçəcəyik."
+ ],
+ "Ваша связь с клиентом": [
+  "Müştəri ilə əlaqəniz"
+ ],
+ "Введите корректный номер телефона.": [
+  "Düzgün telefon nömrəsi daxil edin."
+ ],
+ "Введите минимум 2 символа": [
+  "Minimum 2 simvol daxil edin"
+ ],
+ "Введите сообщение или прикрепите файл": [
+  "Mesaj yazın və ya fayl əlavə edin"
+ ],
+ "Введите сообщение...": [
+  "Mesaj yazın..."
+ ],
+ "Введите сообщение…": [
+  "Mesaj yazın…"
+ ],
+ "Введите суммы и нажмите «Рассчитать»": [
+  "Məbləğləri daxil edin və «Hesabla» basın"
+ ],
+ "Введите текст сообщения или прикрепите файл": [
+  "Mesaj mətnini daxil edin və ya fayl əlavə edin"
+ ],
+ "Введите штрафы в формате 0.00 — без пустых значений и лишних символов": [
+  "Cərimələri 0.00 formatında daxil edin — boş dəyər və artıq simvol olmadan"
+ ],
+ "Вводящий в заблуждение контент": [
+  "Yanıltıcı məzmun"
+ ],
+ "Вернуть бронь в заказ? Бронь будет отменена, заказ продолжит работу со свободными позициями.": [
+  "Bronu sifarişə qaytarmaq? Bron ləğv ediləcək, sifariş boş mövqelərlə işini davam etdirəcək."
+ ],
+ "Вернуть в заказ": [
+  "Sifarişə qaytar"
+ ],
+ "Вернуть в заявку": [
+  "Müraciətə qaytar",
+  "Sorğuya qaytar"
+ ],
+ "Вернуть в работу": [
+  "İşə qaytar"
+ ],
+ "Вернуть заказ в заявку? Заказ будет отменён, заявка продолжит работу.": [
+  "Sifarişi sorğuya qaytarmaq? Sifariş ləğv ediləcək, sorğu işini davam etdirəcək."
+ ],
+ "Вернуть назад": [
+  "Geri qaytar"
+ ],
+ "Вернуть последнее действие?": [
+  "Son əməliyyat geri qaytarılsın?"
+ ],
+ "Вернуться к поиску": [
+  "Axtarışa qayıt"
+ ],
+ "Версии": [
+  "Versiyalar"
+ ],
+ "Версий нет": [
+  "Versiya yoxdur"
+ ],
+ "Версия контракта": [
+  "Müqavilə versiyası"
+ ],
+ "Версия": [
+  "Versiya"
+ ],
+ "Весь период": [
+  "Bütün dövr"
+ ],
+ "Весь раздел": [
+  "Bölmənin hamısı"
+ ],
+ "Взаимное соглашение": [
+  "Qarşılıqlı razılaşma"
+ ],
+ "Взрослые": [
+  "Böyüklər",
+  "Yetkinlər"
+ ],
+ "Взрослых": [
+  "Böyüklər"
+ ],
+ "Взять в работу": [
+  "Baxışa başla"
+ ],
+ "Взять себе": [
+  "Özümə götür"
+ ],
+ "Вид из номера": [
+  "Otaq mənzərəsi"
+ ],
+ "Вид на город": [
+  "Şəhər mənzərəsi"
+ ],
+ "Вид на море": [
+  "Dəniz mənzərəsi"
+ ],
+ "Виды из окон": [
+  "Pəncərə mənzərələri"
+ ],
+ "Виза": [
+  "Viza"
+ ],
+ "Вина Navitravel": [
+  "Navitravel-in günahı"
+ ],
+ "Вина клиента": [
+  "Müştərinin günahı"
+ ],
+ "Вина поставщика": [
+  "Təchizatçının günahı"
+ ],
+ "Вина туриста": [
+  "Turistin günahı"
+ ],
+ "Витрина Partner": [
+  "Partnyor vitrini"
+ ],
+ "Витрина и каналы партнёра.": [
+  "Tərəfdaşın vitrini və kanalları."
+ ],
+ "Витрина не настроена": [
+  "Vitrin qurulmayıb"
+ ],
+ "Витрина": [
+  "Vitrin"
+ ],
+ "Включает": [
+  "Daxildir"
+ ],
+ "Включено": [
+  "Daxildir"
+ ],
+ "Включить": [
+  "Aktivləşdir"
+ ],
+ "Влияние": [
+  "Təsir"
+ ],
+ "Внешний ключ": [
+  "Xarici açar"
+ ],
+ "Внутренний акт или служебная записка": [
+  "Daxili akt və ya xidməti qeyd"
+ ],
+ "Внутренний комментарий": [
+  "Daxili şərh"
+ ],
+ "Внутренняя заметка для сотрудников": [
+  "İşçilər üçün daxili qeyd"
+ ],
+ "Вовлечённость": [
+  "İştirak"
+ ],
+ "Возврат из бронирования": [
+  "Brodan geri qaytarılma"
+ ],
+ "Возврат изменён": [
+  "Qaytarma dəyişdirilib"
+ ],
+ "Возврат исполнен": [
+  "Qaytarma icra edilib"
+ ],
+ "Возврат клиенту": [
+  "Müştəriyə qaytarma"
+ ],
+ "Возврат обработан": [
+  "Geri qaytarma işləndi"
+ ],
+ "Возврат от поставщика": [
+  "Təchizatçıdan qaytarma",
+  "Təchizatçıdan geri qaytarma"
+ ],
+ "Возврат отклонён": [
+  "Qaytarma rədd edilib"
+ ],
+ "Возврат по заказу": [
+  "Sifarişə görə geri qaytarma"
+ ],
+ "Возврат получен": [
+  "Qaytarma alınıb"
+ ],
+ "Возврат поставщика": [
+  "Təchizatçıdan qaytarma"
+ ],
+ "Возврат согласован": [
+  "Qaytarma razılaşdırılıb"
+ ],
+ "Возврат создан": [
+  "Qaytarma yaradılıb",
+  "Geri qaytarma yaradıldı"
+ ],
+ "Возврат туристу": [
+  "Turistə qaytarma"
+ ],
+ "Возврат": [
+  "Qaytarma",
+  "Geri qaytarılıb",
+  "Geri qaytarma"
+ ],
+ "Возвратов пока нет": [
+  "Hələ geri qaytarma yoxdur"
+ ],
+ "Возвратов": [
+  "Geri qaytarmalar"
+ ],
+ "Возвраты в обработке": [
+  "İşlənən qaytarmalar"
+ ],
+ "Возвраты связаны с заказами/платежами клиента.": [
+  "Geri qaytarmalar müştərinin sifarişləri/ödənişləri ilə əlaqələndirilir."
+ ],
+ "Возвраты, ожидающие обработки.": [
+  "Emalı gözləyən geri qaytarmalar."
+ ],
+ "Возвраты": [
+  "Qaytarmalar",
+  "Geri qayıtışlar",
+  "Emal olunmuş geri qayıtışlar",
+  "Geri qaytarmalar",
+  "Geri qayıtmalar"
+ ],
+ "Возврат…": [
+  "Qaytarılır…"
+ ],
+ "Возвращена в заказ": [
+  "Sifarişə qaytarıldı"
+ ],
+ "Возвращена из заказа": [
+  "Sifarişdən qaytarıldı"
+ ],
+ "Возвращено клиентам": [
+  "Müştərilərə qaytarılıb"
+ ],
+ "Возвращено клиенту": [
+  "Müştəriyə qaytarılıb"
+ ],
+ "Возвращено": [
+  "Qaytarılıb",
+  "Geri qaytarılıb"
+ ],
+ "Возвращён в заявку": [
+  "Sorğuya qaytarıldı"
+ ],
+ "Возвращён в работу": [
+  "İşə qaytarılıb"
+ ],
+ "Возвращён": [
+  "Qaytarılıb",
+  "Geri qaytarılıb"
+ ],
+ "Возможности": [
+  "Imkanlar"
+ ],
+ "Возобновить обработку": [
+  "Emalı bərpa et"
+ ],
+ "Возобновить": [
+  "Bərpa et"
+ ],
+ "Возобновлена": [
+  "Bərpa edilib"
+ ],
+ "Возраст водителя": [
+  "Sürücü yaşı"
+ ],
+ "Возраст детей": [
+  "Uşaqların yaşı"
+ ],
+ "Возраст младенца {n}": [
+  "Körpə {n} yaşı"
+ ],
+ "Возраст младенца": [
+  "Körpənin yaşı"
+ ],
+ "Возраст ребёнка {n}": [
+  "Uşaq {n} yaşı"
+ ],
+ "Возраст ребёнка": [
+  "Uşağın yaşı"
+ ],
+ "Войдите, чтобы получить доступ к Command Center.": [
+  "Command Center-ə girmək üçün daxil olun."
+ ],
+ "Войдите, чтобы продолжить": [
+  "Davam etmək üçün daxil olun"
+ ],
+ "Войти": [
+  "Daxil ol"
+ ],
+ "Воронка продаж": [
+  "Satış hunisi"
+ ],
+ "Восстановить вручную": [
+  "Əl ilə bərpa et"
+ ],
+ "Восстановить конфигурацию этой вкладки к значению по умолчанию? Текущие значения будут заменены (сохранится как черновик; публикация — отдельным действием).": [
+  "Bu bölmənin konfiqurasiyasını defolt halına qaytarmaq istəyirsiniz? Cari dəyərlər əvəz olunacaq (qaralama kimi saxlanılır; dərc ayrıca addımdır)."
+ ],
+ "Восстановить номер? После этого его можно будет подключить заново.": [
+  "Nömrə bərpa edilsin? Bundan sonra onu yenidən qoşmaq mümkün olacaq."
+ ],
+ "Восстановить по умолчанию": [
+  "Defolt halına qaytar"
+ ],
+ "Восстановить": [
+  "Bərpa et"
+ ],
+ "Восстановления": [
+  "Bərpalar"
+ ],
+ "Вперёд": [
+  "İrəli"
+ ],
+ "Впечатления": [
+  "Təəssüratlar"
+ ],
+ "Время вылета (обратно)": [
+  "Uçuş vaxtı (geri)"
+ ],
+ "Время вылета": [
+  "Uçuş vaxtı"
+ ],
+ "Время прилёта (обратно)": [
+  "Gəliş vaxtı (geri)"
+ ],
+ "Время прилёта": [
+  "Gəliş vaxtı"
+ ],
+ "Время": [
+  "Vaxt"
+ ],
+ "Все авиабилеты": [
+  "Bütün aviabiletlər"
+ ],
+ "Все валюты": [
+  "Bütün valyutalar"
+ ],
+ "Все выезды": [
+  "Bütün çıxışlar"
+ ],
+ "Все города": [
+  "Bütün şəhərlər"
+ ],
+ "Все горящие туры": [
+  "Bütün son dəqiqə turları"
+ ],
+ "Все даты": [
+  "Bütün tarixlər"
+ ],
+ "Все доступные виджеты уже добавлены": [
+  "Bütün əlçatan vidgetlər artıq əlavə edilib"
+ ],
+ "Все заявки": [
+  "Bütün müraciətlər",
+  "Bütün sorğular"
+ ],
+ "Все источники": [
+  "Bütün mənbələr"
+ ],
+ "Все каналы": [
+  "Bütün kanallar"
+ ],
+ "Все категории": [
+  "Bütün kateqoriyalar"
+ ],
+ "Все менеджеры": [
+  "Bütün menecerlər"
+ ],
+ "Все новые": [
+  "Hamısı yeni"
+ ],
+ "Все номера": [
+  "Bütün nömrələr"
+ ],
+ "Все ночи": [
+  "Bütün gecələr"
+ ],
+ "Все оплаты": [
+  "Bütün ödənişlər"
+ ],
+ "Все отели": [
+  "Bütün otellər"
+ ],
+ "Все поставщики": [
+  "Bütün təchizatçılar"
+ ],
+ "Все права защищены.": [
+  "Bütün hüquqlar qorunur."
+ ],
+ "Все предложения": [
+  "Bütün təkliflər"
+ ],
+ "Все причины": [
+  "Bütün səbəblər"
+ ],
+ "Все разделы": [
+  "Bütün bölmələr"
+ ],
+ "Все роли": [
+  "Bütün rollar"
+ ],
+ "Все сделки": [
+  "Bütün sövdələr"
+ ],
+ "Все сервисы": [
+  "Bütün xidmətlər"
+ ],
+ "Все события": [
+  "Bütün hadisələr"
+ ],
+ "Все справочники": [
+  "Bütün sorğu kitabları"
+ ],
+ "Все стадии": [
+  "Bütün mərhələlər"
+ ],
+ "Все статусы": [
+  "Bütün statuslar"
+ ],
+ "Все страны": [
+  "Bütün ölkələr"
+ ],
+ "Все темы": [
+  "Bütün mövzular"
+ ],
+ "Все типы": [
+  "Bütün növlər"
+ ],
+ "Все туристы должны быть заполнены до конвертации заказа.": [
+  "Sifarişə çevirmədən əvvəl bütün turistlər doldurulmalıdır."
+ ],
+ "Все туры": [
+  "Bütün turlar"
+ ],
+ "Все услуги": [
+  "Bütün xidmətlər"
+ ],
+ "Все": [
+  "Hamısı"
+ ],
+ "Всего атрибуций": [
+  "Cəmi atributiyalar"
+ ],
+ "Всего аудиторий": [
+  "Cəmi auditoriya"
+ ],
+ "Всего бронирований": [
+  "Cəmi bronlar",
+  "Ümumi bronlar"
+ ],
+ "Всего документов": [
+  "Bütün sənədlər"
+ ],
+ "Всего заказов": [
+  "Cəmi sifarişlər",
+  "Cəmi sifariş",
+  "Ümumi sifarişlər"
+ ],
+ "Всего заявок": [
+  "Cəmi sorğular"
+ ],
+ "Всего кампаний": [
+  "Cəmi kampaniya"
+ ],
+ "Всего клиентов": [
+  "Cəmi müştərilər",
+  "Ümumi müştərilər"
+ ],
+ "Всего новых заявок": [
+  "Yeni müraciətlər"
+ ],
+ "Всего оплачено": [
+  "Cəmi ödənilib"
+ ],
+ "Всего партнёров": [
+  "Cəmi tərəfdaşlar"
+ ],
+ "Всего платежей": [
+  "Cəmi ödənişlər"
+ ],
+ "Всего получено": [
+  "Cəmi alınıb"
+ ],
+ "Всего пользователей": [
+  "Cəmi istifadəçi"
+ ],
+ "Всего продуктов": [
+  "Cəmi məhsul"
+ ],
+ "Всего": [
+  "Cəmi"
+ ],
+ "Вход по номеру телефона. Сотрудники и администраторы могут войти по логину.": [
+  "Telefon nömrəsi ilə giriş. İşçilər və administratorlar loqin ilə daxil ola bilər."
+ ],
+ "Вход": [
+  "Daxil ol"
+ ],
+ "Входящие диалоги и отправка сообщений": [
+  "Daxil olan söhbətlər və mesaj göndərişi"
+ ],
+ "Вход…": [
+  "Daxil olunur…"
+ ],
+ "Выберите аэропорт": [
+  "Aeroport seçin"
+ ],
+ "Выберите блок в структуре.": [
+  "Strukturda blok seçin."
+ ],
+ "Выберите город вылета": [
+  "Uçuş şəhərini seçin"
+ ],
+ "Выберите город прилёта": [
+  "Gəliş şəhərini seçin"
+ ],
+ "Выберите город": [
+  "Şəhər seçin"
+ ],
+ "Выберите дату начала и окончания периода": [
+  "Başlanğıc və bitiş tarixini seçin"
+ ],
+ "Выберите дату": [
+  "Tarix seçin",
+  "Tarixi səçin"
+ ],
+ "Выберите даты": [
+  "Tarix seçin"
+ ],
+ "Выберите день в календаре — здесь появятся тарифы этого дня": [
+  "Təqvimdən gün seçin — burada o günün tarifləri görünəcək"
+ ],
+ "Выберите диалог": [
+  "Söhbət seçin"
+ ],
+ "Выберите другой отель или запросите помощь в подборе": [
+  "Başqa otel seçin və ya kömək istəyin"
+ ],
+ "Выберите заказ или бронь, которую оплачиваем поставщику": [
+  "Təchizatçıya ödənilən sifarişi və ya bronu seçin"
+ ],
+ "Выберите заявку из очереди": [
+  "Növbədən müraciət seçin"
+ ],
+ "Выберите направление (Куда)": [
+  "İstiqamət seçin (Hara)"
+ ],
+ "Выберите параметры тура в панели слева": [
+  "Solda tur parametrlərini seçin"
+ ],
+ "Выберите покупателя": [
+  "Müştəri seçin"
+ ],
+ "Выберите поставщика для каждой услуги": [
+  "Hər xidmət üçün təchizatçı seçin"
+ ],
+ "Выберите поставщика": [
+  "Təchizatçı seçin"
+ ],
+ "Выберите роль": [
+  "Rol seçin"
+ ],
+ "Выберите страну целиком или другой населённый пункт.": [
+  "Ölkəni bütövlükdə və ya başqa yaşayış nöqtəsini seçin."
+ ],
+ "Выберите страну": [
+  "Ölkə seçin"
+ ],
+ "Выберите услугу и укажите цену": [
+  "Xidməti seçin və qiyməti göstərin"
+ ],
+ "Выберите": [
+  "Seçin"
+ ],
+ "Выбрано полное обновление всех стран выбранной категории. Preview может выполняться долго; применяйте только после проверки отчёта.": [
+  "Seçilmiş kateqoriyanın bütün ölkələri üzrə tam yenilənmə seçilib. Preview uzun çəkə bilər; yalnız hesabatı yoxladıqdan sonra tətbiq edin."
+ ],
+ "Выбрано": [
+  "Seçilib"
+ ],
+ "Выбрано:": [
+  "Seçilib:"
+ ],
+ "Выбрать другой отель": [
+  "Başqa otel seçin"
+ ],
+ "Выбрать отель": [
+  "Otel seçin"
+ ],
+ "Выбрать": [
+  "Seç"
+ ],
+ "Выезд": [
+  "Çıxış"
+ ],
+ "Выйти": [
+  "Çıxış"
+ ],
+ "Выключен": [
+  "Deaktiv"
+ ],
+ "Выключить": [
+  "Deaktiv et",
+  "Deaktivləşdir"
+ ],
+ "Вылет": [
+  "Uçuş",
+  "İnfis"
+ ],
+ "Выплата поставщику": [
+  "Təchizatçıya ödəniş"
+ ],
+ "Выплата": [
+  "Ödəniş"
+ ],
+ "Выплаты": [
+  "Ödənişlər"
+ ],
+ "Выплачено поставщикам": [
+  "Təchizatçılara ödənilib"
+ ],
+ "Выплачено": [
+  "Ödənilib"
+ ],
+ "Выполнен": [
+  "İcra olunub"
+ ],
+ "Выполнена": [
+  "İcra edilib"
+ ],
+ "Выполненные заказы": [
+  "İcra olunmuş sifarişlər"
+ ],
+ "Выполненные заказы.": [
+  "İcra edilmiş sifarişlər."
+ ],
+ "Выполняется…": [
+  "İcra olunur…",
+  "Yerinə yetirilir…"
+ ],
+ "Выручка Marketplace": [
+  "Marketplace gəliri"
+ ],
+ "Выручка Storefront": [
+  "Storefront gəliri"
+ ],
+ "Высокий спрос": [
+  "Yuksek telebat",
+  "Yüksək tələbat"
+ ],
+ "Высокий": [
+  "Yüksək"
+ ],
+ "Гастрономия": [
+  "Qastronomiya"
+ ],
+ "География, отели, услуги, поставщики и авиабилеты": [
+  "Coğrafiya, otellər, xidmətlər, təchizatçılar və aviabiletlər"
+ ],
+ "География": [
+  "Coğrafiya"
+ ],
+ "Гид": [
+  "Bələdçi"
+ ],
+ "Гиды": [
+  "Bələdçilər"
+ ],
+ "Главная": [
+  "Ana səhifə",
+  "Əsas səhifə"
+ ],
+ "Глобальный scope (KPI-обзор)": [
+  "Qlobal əhatə (KPI icmalı)"
+ ],
+ "Глобальный охват": [
+  "Qlobal əhatə"
+ ],
+ "Глубокая аналитика, отчёты и тренды": [
+  "Dərin analitika, hesabatlar və tendensiyalar"
+ ],
+ "Глубокий анализ данных": [
+  "Dərin məlumat analizi"
+ ],
+ "Год": [
+  "İl"
+ ],
+ "Годовой повторяющийся доход": [
+  "İllik təkrarlanan gəlir"
+ ],
+ "Город вылета": [
+  "Gediş şəhəri"
+ ],
+ "Город, страна, отель...": [
+  "Şəhər, ölkə, otel..."
+ ],
+ "Город": [
+  "Şəhər"
+ ],
+ "Город/курорт": [
+  "Şəhər/kurort"
+ ],
+ "Города": [
+  "Şəhərlər"
+ ],
+ "Горящие туры появятся скоро": [
+  "Son dəqiqə turları tezliklə görünəcək"
+ ],
+ "Горящие туры": [
+  "Son dəqiqə turları"
+ ],
+ "Готов к бронированию": [
+  "Bronlaşdırmaya hazır",
+  "Bronlaşdırmaya hazırla"
+ ],
+ "Готов к закрытию": [
+  "Bağlanmağa hazırdır",
+  "Bağlanmağa hazır"
+ ],
+ "Готов к применению": [
+  "Tətbiqə hazır"
+ ],
+ "Готова к брони": [
+  "Rezervasiyaya hazırdır"
+ ],
+ "Готово": [
+  "Hazırdır"
+ ],
+ "Готовы к бронированию": [
+  "Bronlaşdırmaya hazır"
+ ],
+ "Гражданство": [
+  "Vətəndaşlıq"
+ ],
+ "График не настроен": [
+  "Cədvəl qurulmayıb"
+ ],
+ "График платежей и штрафов": [
+  "Ödəniş və cərimə cədvəli"
+ ],
+ "График появится после создания заказа": [
+  "Qrafik sifariş yaradıldıqdan sonra görünəcək"
+ ],
+ "График": [
+  "Qrafik"
+ ],
+ "Группа KPI-карточек rework/альтернативных статусов заказа.": [
+  "Sifarişin rework/alternativ status KPI kartları qrupu."
+ ],
+ "Группа KPI-карточек жизненного цикла заказа.": [
+  "Sifarişin həyat dövrü KPI kartları qrupu."
+ ],
+ "Группа KPI-карточек жизненного цикла заявки.": [
+  "Sorğunun həyat dövrü KPI kartları qrupu."
+ ],
+ "Группа KPI-карточек исключений заказа.": [
+  "Sifarişin istisna KPI kartları qrupu."
+ ],
+ "Группа KPI-карточек основного процесса бронирования.": [
+  "Bronun əsas proses KPI kartları qrupu."
+ ],
+ "Группа KPI-карточек проблем и завершений заявки.": [
+  "Sorğunun problem və son nəticə KPI kartları qrupu."
+ ],
+ "Группа KPI-карточек статусов возвратов.": [
+  "Geri qaytarma statusu KPI kartları qrupu."
+ ],
+ "Группа KPI-карточек статусов оплаты заказа.": [
+  "Sifarişin ödəniş statusu KPI kartları qrupu."
+ ],
+ "Группа KPI-карточек статусов платежей.": [
+  "Ödəniş statusu KPI kartları qrupu."
+ ],
+ "Группа конечных исходов бронирования.": [
+  "Bronun son nəticə qrupu."
+ ],
+ "Группа ожидания подтверждения.": [
+  "Təsdiq gözləmə qrupu."
+ ],
+ "Группа операционных статусов бронирования.": [
+  "Bronun operativ statuslar qrupu."
+ ],
+ "Группа показывает серверные агрегаты по валютам из общего обзора. Валюты — это данные, а не статусы. Действует инвариант одной активной KPI: paymentStatus > refundStatus > currencyCard.": [
+  "Qrup ümumi icmaldan valyutalar üzrə server aqreqatlarını göstərir. Valyutalar status deyil, məlumatdır. Bir aktiv KPI invariantı qüvvədədir: paymentStatus > refundStatus > currencyCard."
+ ],
+ "Группа": [
+  "Qrup"
+ ],
+ "Группировка": [
+  "Qruplaşma"
+ ],
+ "Да": [
+  "Bəli"
+ ],
+ "Данные Marketplace": [
+  "Marketplace məlumatları"
+ ],
+ "Данные Storefront": [
+  "Storefront məlumatları"
+ ],
+ "Данные авиа": [
+  "Avia məlumatları"
+ ],
+ "Данные заполнены": [
+  "Məlumatlar doldurulub"
+ ],
+ "Данные зафиксированы после финального подтверждения": [
+  "Son təsdiqdən sonra məlumatlar sabitlənib"
+ ],
+ "Данные клиента (покупателя)": [
+  "Müştəri (alıcı) məlumatları"
+ ],
+ "Данные клиента обновлены": [
+  "Müştəri məlumatları yeniləndi"
+ ],
+ "Данные отеля": [
+  "Otel məlumatları"
+ ],
+ "Данные полны — финальное подтверждение выполнено": [
+  "Məlumatlar tamdır — son təsdiq edildi"
+ ],
+ "Данные собраны": [
+  "Məlumatlar tamamlanıb"
+ ],
+ "Данные сохранены на сервере — можно вернуться позже": [
+  "Məlumatlar serverdə saxlanılıb — sonra davam edə bilərsiniz"
+ ],
+ "Данные туриста изменены": [
+  "Turist məlumatları dəyişdirilib"
+ ],
+ "Данные туристов подтверждены": [
+  "Turist məlumatları təsdiqlənib"
+ ],
+ "Данные туристов": [
+  "Səyahətçi məlumatları",
+  "Sərnişin məlumatları"
+ ],
+ "Данных нет": [
+  "Məlumat yoxdur"
+ ],
+ "Дата возврата": [
+  "Geri qaytarma tarixi"
+ ],
+ "Дата возвращения": [
+  "Qayıdış tarixi"
+ ],
+ "Дата выдачи": [
+  "Verilmə tarixi"
+ ],
+ "Дата выезда": [
+  "Çıxış tarixi"
+ ],
+ "Дата вылета": [
+  "Uçuş tarixi"
+ ],
+ "Дата завершения": [
+  "Tamamlanma tarixi"
+ ],
+ "Дата заезда": [
+  "Giriş tarixi"
+ ],
+ "Дата запроса": [
+  "Sorğu tarixi"
+ ],
+ "Дата и время": [
+  "Tarix və vaxt"
+ ],
+ "Дата начала": [
+  "Başlanğıc tarixi",
+  "Başlama tarixi"
+ ],
+ "Дата оказания": [
+  "Göstərilmə tarixi"
+ ],
+ "Дата окончания услуги прошла": [
+  "Xidmətin bitmə tarixi keçib"
+ ],
+ "Дата окончания": [
+  "Son tarix",
+  "Bitmə tarixi"
+ ],
+ "Дата оплаты": [
+  "Ödəniş tarixi"
+ ],
+ "Дата ответа поставщика": [
+  "Təchizatçının cavab tarixi"
+ ],
+ "Дата отмены": [
+  "Ləğv tarixi"
+ ],
+ "Дата отчёта": [
+  "Hesabat tarixi"
+ ],
+ "Дата платежа": [
+  "Ödəniş tarixi"
+ ],
+ "Дата поездки": [
+  "Səfər tarixi"
+ ],
+ "Дата регистрации": [
+  "Qeydiyyat tarixi"
+ ],
+ "Дата рождения": [
+  "Doğum tarixi"
+ ],
+ "Дата создания заявки": [
+  "Müraciətin yaradılma tarixi"
+ ],
+ "Дата создания": [
+  "Yaradılma tarixi"
+ ],
+ "Дата услуги": [
+  "Xidmət tarixi"
+ ],
+ "Дата фин. операции": [
+  "Maliyyə əməliyyatı tarixi"
+ ],
+ "Дата": [
+  "Tarix"
+ ],
+ "Даты поездки": [
+  "Səfər tarixləri"
+ ],
+ "Даты": [
+  "Tarixlər"
+ ],
+ "Деактивировать пользователя {username}? Все его сессии будут завершены.": [
+  "{username} istifadəçisini deaktivləşdirmək? Bütün sessiyaları bağlanacaq."
+ ],
+ "Деактивировать": [
+  "Deaktivləşdir"
+ ],
+ "Дебиторская задолженность": [
+  "Debitor borcu"
+ ],
+ "Дедлайн SLA": [
+  "SLA müddəti"
+ ],
+ "Дедлайн клиента": [
+  "Müştəri müddəti"
+ ],
+ "Дедлайн ответа": [
+  "Cavab müddəti"
+ ],
+ "Действие": [
+  "Əməliyyat"
+ ],
+ "Действия": [
+  "Əməliyyatlar",
+  "Əməllər"
+ ],
+ "Действует до": [
+  "Bitir"
+ ],
+ "Действует по": [
+  "Etibarlıdır (bitiş)"
+ ],
+ "Действует с": [
+  "Etibarlıdır (başlanğıc)",
+  "Qüvvədədir"
+ ],
+ "Действующие обязательства по квалифицирующим заказам": [
+  "Keyfiyyətli sifarişlər üzrə cari öhdəliklər"
+ ],
+ "Делюкс": [
+  "Deluxe"
+ ],
+ "Демо-доступ": [
+  "Demo girişi"
+ ],
+ "Деньги": [
+  "Pul"
+ ],
+ "Детали заявки": [
+  "Müraciət detalları"
+ ],
+ "Детали": [
+  "Detallar",
+  "Təfərrüatlar"
+ ],
+ "Детей": [
+  "Uşaqlar"
+ ],
+ "Дети (возраст)": [
+  "Uşaqlar (yaş)"
+ ],
+ "Дети": [
+  "Uşaqlar"
+ ],
+ "Дети: 2–11 лет · Младенцы: до 2 лет": [
+  "Uşaqlar: 2–11 yaş · Körpələr: 2 yaşadək"
+ ],
+ "Диалоги": [
+  "Söhbətlər"
+ ],
+ "Диалогов WhatsApp по номеру": [
+  "Nömrə üzrə WhatsApp dialoqları"
+ ],
+ "Диалогов пока нет": [
+  "Hələ söhbət yoxdur"
+ ],
+ "Дизайн": [
+  "Dizayn"
+ ],
+ "Динамика заявок и заказов": [
+  "Müraciət və sifariş dinamikası"
+ ],
+ "Динамика": [
+  "Dinamika"
+ ],
+ "Динамические агрегаты по валютам платежей.": [
+  "Ödəniş valyutaları üzrə dinamik aqreqatlar."
+ ],
+ "Директор": [
+  "Direktor"
+ ],
+ "Длительность, ч": [
+  "Müddət, saat"
+ ],
+ "Длительность": [
+  "Müddət"
+ ],
+ "Для выбранного города или курорта поставщики пока не отдают предложения.": [
+  "Seçilmiş şəhər və ya kurort üçün təchizatçılar hələ təklif vermirlər."
+ ],
+ "Для выбранного отеля на эти даты подходящих предложений не найдено": [
+  "Seçilmiş otel üçün bu tarixlərdə uyğun təklif tapılmadı"
+ ],
+ "Для выбранного отеля подходящих предложений нет": [
+  "Seçilmiş otel üçün uyğun təklif yoxdur"
+ ],
+ "Для долга в AZN нужна frozen AZN-сумма по каждому заказу; вместо этого показан долг в исходных валютах.": [
+  "AZN ilə borc üçün hər sifariş üzrə frozen AZN məbləği tələb olunur; əvəzinə ilkin valyutalarda borc göstərilir."
+ ],
+ "Для партнёров": [
+  "Tərəfdaşlar üçün"
+ ],
+ "Для пересчёта исторических полученных платежей в AZN нужен frozen FX-курс на каждый платёж (не хранится); вместо этого показаны итоги в исходных валютах.": [
+  "Tarixi tutulmuş ödənişlərin AZN-ə çevrilməsi üçün hər ödəniş üzrə frozen FX kursu tələb olunur (saxlanmır); əvəzinə ilkin valyutalarda yekunlar göstərilir."
+ ],
+ "Дней после подтверждения": [
+  "Təsdiqdən sonra günlər"
+ ],
+ "Дней": [
+  "Gün"
+ ],
+ "До ближайшего": [
+  "Ən yaxına qədər"
+ ],
+ "До начала услуги меньше 7 дней, платежи не завершены": [
+  "Xidmətin başlamasına 7 gündən az qalıb, ödənişlər tamamlanmayıb"
+ ],
+ "Добавить блок": [
+  "Blok əlavə et"
+ ],
+ "Добавить клиента": [
+  "Müştəri əlavə et"
+ ],
+ "Добавить номер": [
+  "Nömrə əlavə et"
+ ],
+ "Добавить обратный рейс": [
+  "Geri uçuş əlavə et"
+ ],
+ "Добавить отель": [
+  "Otel əlavə et"
+ ],
+ "Добавить партнёра": [
+  "Partner əlavə et"
+ ],
+ "Добавить платёж": [
+  "Ödəniş əlavə et"
+ ],
+ "Добавить примечание": [
+  "Qeyd əlavə et"
+ ],
+ "Добавить распределение": [
+  "Bölgü əlavə et"
+ ],
+ "Добавить роль": [
+  "Rol əlavə et"
+ ],
+ "Добавить сегмент": [
+  "Seqment əlavə et"
+ ],
+ "Добавить слайд": [
+  "Slayd əlavə et"
+ ],
+ "Добавить туриста": [
+  "Turist əlavə et",
+  "Sərnişin əlavə et"
+ ],
+ "Добавить услугу в заказ": [
+  "Sifarişə xidmət əlavə et"
+ ],
+ "Добавить услугу": [
+  "Xidmət əlavə et"
+ ],
+ "Добавить элемент": [
+  "Element əlavə et"
+ ],
+ "Добавить этап": [
+  "Mərhələ əlavə et"
+ ],
+ "Добавить": [
+  "Əlavə et"
+ ],
+ "Добавлен комментарий": [
+  "Şərh əlavə edildi"
+ ],
+ "Добавление…": [
+  "Əlavə edilir…"
+ ],
+ "Добавьте хотя бы одну услугу": [
+  "Ən azı bir xidmət əlavə edin"
+ ],
+ "Добавьте этапы оплаты: срок, сумму, процент и условие штрафа.": [
+  "Ödəniş mərhələləri əlavə edin: müddət, məbləğ, faiz və cərimə şərti."
+ ],
+ "Документ возврата клиенту": [
+  "Müştəriyə qaytarma sənədi"
+ ],
+ "Документ возврата от поставщика": [
+  "Təchizatçıdan qaytarma sənədi"
+ ],
+ "Документ": [
+  "Sənəd"
+ ],
+ "Документов по сделке нет": [
+  "Sövdə üzrə sənəd yoxdur"
+ ],
+ "Документов пока нет": [
+  "Hələ sənəd yoxdur"
+ ],
+ "Документов пока нет.": [
+  "Hələ sənəd yoxdur."
+ ],
+ "Документы брони": [
+  "Rezervasiya sənədləri"
+ ],
+ "Документы": [
+  "Sənədlər"
+ ],
+ "Долг клиента": [
+  "Müştəri borcu"
+ ],
+ "Долг перед поставщиком": [
+  "Təchizatçıya borc"
+ ],
+ "Долг": [
+  "Borc"
+ ],
+ "Долг:": [
+  "Borc:"
+ ],
+ "Долги клиентов": [
+  "Müştəri borcları"
+ ],
+ "Долги поставщикам": [
+  "Təchizatçılara borc"
+ ],
+ "Долгое время без продаж": [
+  "Uzun müddət satılmayıb"
+ ],
+ "Доля заверш.": [
+  "Tamamlanma"
+ ],
+ "Доля завершения": [
+  "Tamamlanma payı"
+ ],
+ "Доминирующая причина отмены": [
+  "Dominant ləğv səbəbi"
+ ],
+ "Доминирующий способ оплаты": [
+  "Dominant ödəniş üsulu"
+ ],
+ "Дополните данные в разделе «Профиль».": [
+  "«Profil» bölməsində məlumatları tamamlayın."
+ ],
+ "Дополнительно": [
+  "Əlavə"
+ ],
+ "Дополнительные роли": [
+  "Əlavə rollar"
+ ],
+ "Дополнительный фактор": [
+  "Əlavə amil"
+ ],
+ "Дополнительных ролей нет": [
+  "Əlavə rol yoxdur"
+ ],
+ "Доставлено": [
+  "Çatdırıldı"
+ ],
+ "Доступ запрещён": [
+  "Giriş qadağandır"
+ ],
+ "Доступно с": [
+  "Mövcuddur",
+  "Mövcuddan"
+ ],
+ "Доступность указана для ознакомления и не является бронированием.": [
+  "Mövcudluq məlumat məqsədi daşıyır və bronlaşdırma deyil."
+ ],
+ "Доступность": [
+  "Mövcudluq",
+  "Əlçatanlıq"
+ ],
+ "Доступные блоки": [
+  "Mövcud bloklar"
+ ],
+ "Доход завершённых услуг": [
+  "Tamamlanmış xidmətlərin gəliri"
+ ],
+ "Доход от отмен": [
+  "Ləğvlərdən gəlir"
+ ],
+ "Доход платформы (комиссия за сделки)": [
+  "Platforma gəliri (əməliyyat komissiyası)"
+ ],
+ "Доход": [
+  "Gəlir"
+ ],
+ "Другие предложения": [
+  "Digər təkliflər"
+ ],
+ "Другие способы оплаты": [
+  "Digər ödəniş üsulları"
+ ],
+ "Других предложений пока нет": [
+  "Hələ digər təklif yoxdur"
+ ],
+ "Другое": [
+  "Digər"
+ ],
+ "Другой": [
+  "Digər"
+ ],
+ "Единая экосистема": [
+  "Vahid ekosistem"
+ ],
+ "Единое значение для всех языков (не переводится).": [
+  "Bütün dillər üçün vahid dəyər (tərcümə olunmur)."
+ ],
+ "Единый реестр заявок, заказов и бронирований с оплатами, расчётами с поставщиками и доходностью.": [
+  "Ödənişlər, təchizatçılarla hesablaşmalar və gəlirliliklə birlikdə sifariş, rezervasiya və müraciətlərin vahid reyestri."
+ ],
+ "Единый реестр сделок, платежей и расчётов": [
+  "Sövdələr, ödənişlər və hesablaşmaların vahid reyestri"
+ ],
+ "Ежемесячный повторяющийся доход": [
+  "Aylıq təkrarlanan gəlir"
+ ],
+ "Если валюта = AZN — посчитается по курсу автоматически": [
+  "Valyuta = AZN olarsa — kursla avtomatik hesablanır"
+ ],
+ "Есть места": [
+  "Yer var"
+ ],
+ "Есть несохранённые изменения": [
+  "Saxlanılmamış dəyişikliklər var"
+ ],
+ "Ещё фильтры": [
+  "Daha çox filtr"
+ ],
+ "Ещё": [
+  "Daha çox"
+ ],
+ "Ж/д билеты": [
+  "Dəmir yolu biletləri"
+ ],
+ "Ж/д": [
+  "Qatar yolu",
+  "Dəmiryolu"
+ ],
+ "Ждут поставщика": [
+  "Təchizatçı gözləyir"
+ ],
+ "Ждём данные": [
+  "Məlumat gözləyirik"
+ ],
+ "Жизненный цикл": [
+  "Sorğu addımı",
+  "Həyat dövrü",
+  "Ömür dövrü"
+ ],
+ "За период": [
+  "Dövr ərzində",
+  "Dövr"
+ ],
+ "Заблокирован": [
+  "Kilidlenib"
+ ],
+ "Заблокированных бронирований": [
+  "Bloklanmış bronlar"
+ ],
+ "Завершена": [
+  "Tamamlanıb"
+ ],
+ "Завершение": [
+  "Tamamlanma"
+ ],
+ "Завершено": [
+  "Tamamlanıb",
+  "Tamamlandı"
+ ],
+ "Завершите бронь после окончания поездки": [
+  "Səfər bitdikdən sonra rezervasiyanı tamamlayın"
+ ],
+ "Завершить бронь": [
+  "Rezervasiyanı tamamla"
+ ],
+ "Завершить": [
+  "Tamamla"
+ ],
+ "Завершён (бронь)": [
+  "Tamamlanıb (rezervasiya)"
+ ],
+ "Завершён": [
+  "Tamamlanıb"
+ ],
+ "Завершённые бронирования": [
+  "Tamamlanmış bronlar"
+ ],
+ "Завершённые бронирования.": [
+  "Tamamlanmış bronlar."
+ ],
+ "Завершённые": [
+  "Tamamlanmış"
+ ],
+ "Завершённый GMV": [
+  "Tamamlanmış GMV"
+ ],
+ "Завершённых услуг": [
+  "Tamamlanmış xidmətlər"
+ ],
+ "Заголовок": [
+  "Başlıq"
+ ],
+ "Загрузить ещё": [
+  "Daha çox yüklə"
+ ],
+ "Загрузить изображение": [
+  "Şəkil yüklə"
+ ],
+ "Загрузить логотип": [
+  "Loqo yüklə"
+ ],
+ "Загрузка аналитики…": [
+  "Analitika yüklənir…"
+ ],
+ "Загрузка данных…": [
+  "Məlumatlar yüklənir…"
+ ],
+ "Загрузка диалогов…": [
+  "Söhbətlər yüklənir…"
+ ],
+ "Загрузка заказов…": [
+  "Sifarişlər yüklənir…"
+ ],
+ "Загрузка истории…": [
+  "Tarix yüklənir…"
+ ],
+ "Загрузка менеджеров": [
+  "Menecer yüklənməsi"
+ ],
+ "Загрузка реестра…": [
+  "Reyestr yüklənir…"
+ ],
+ "Загрузка сделки…": [
+  "Sövdə yüklənir…"
+ ],
+ "Загрузка сделок…": [
+  "Sövdələr yüklənir…"
+ ],
+ "Загрузка сообщений…": [
+  "Mesajlar yüklənir…"
+ ],
+ "Загрузка файла...": [
+  "Fayl yüklənir..."
+ ],
+ "Загрузка финансовых данных…": [
+  "Finans məlumatları yüklənir…"
+ ],
+ "Загрузка...": [
+  "Yüklənir..."
+ ],
+ "Загрузка…": [
+  "Yüklənir…"
+ ],
+ "Задать курс": [
+  "Kurs təyin et"
+ ],
+ "Задержка подтверждения бронирований": [
+  "Bron təsdiqi gecikməsi"
+ ],
+ "Задолженности на дату": [
+  "Tarixə görə borclar"
+ ],
+ "Задолженность клиентов на дату": [
+  "Tarixə görə müştəri borcu"
+ ],
+ "Задолженность на дату": [
+  "Tarixə görə borc"
+ ],
+ "Задолженность поставщикам": [
+  "Təchizatçılara borc"
+ ],
+ "Заезд": [
+  "Giriş"
+ ],
+ "Заказ (текущий этап)": [
+  "Sifariş (cari mərhələ)"
+ ],
+ "Заказ / бронь клиента": [
+  "Müştəri sifarişi / bronu"
+ ],
+ "Заказ / бронь": [
+  "Sifariş / bron"
+ ],
+ "Заказ вне D3-потока: требования не закреплены": [
+  "Sifariş D3 axınından kənardır: tələblər sabitlənməyib"
+ ],
+ "Заказ возвращён в заявку": [
+  "Sifariş müraciətə qaytarılıb"
+ ],
+ "Заказ возвращён в работу": [
+  "Sifariş işə qaytarılıb"
+ ],
+ "Заказ готов к бронированию": [
+  "Sifariş rezervasiyaya hazırdır"
+ ],
+ "Заказ закрыт": [
+  "Sifariş bağlanıb"
+ ],
+ "Заказ изменён": [
+  "Sifariş dəyişdirilib"
+ ],
+ "Заказ не найден": [
+  "Sifariş tapılmadı"
+ ],
+ "Заказ не создан": [
+  "Sifariş yaradılmayıb"
+ ],
+ "Заказ отменён": [
+  "Sifariş ləğv edilib",
+  "Sifariş ləğv edildi"
+ ],
+ "Заказ перейдёт в статус «Отмена запрошена» и потребует согласования.": [
+  "Sifariş «Ləğv tələb olunub» statusuna keçəcək və razılaşdırma tələb edəcək."
+ ],
+ "Заказ подтверждён": [
+  "Sifariş təsdiqlənib"
+ ],
+ "Заказ принят в работу": [
+  "Sifariş işə götürülüb"
+ ],
+ "Заказ создан": [
+  "Sifariş yaradılıb",
+  "Sifariş yaradıldı"
+ ],
+ "Заказ": [
+  "Sifariş"
+ ],
+ "Заказов нет": [
+  "Sifariş yoxdur"
+ ],
+ "Заказов пока нет": [
+  "Hələ sifariş yoxdur"
+ ],
+ "Заказов": [
+  "Sifarişlər"
+ ],
+ "Заказы Marketplace": [
+  "Marketplace sifarişləri"
+ ],
+ "Заказы Storefront": [
+  "Storefront sifarişləri"
+ ],
+ "Заказы без оплаты.": [
+  "Ödənilməmiş sifarişlər."
+ ],
+ "Заказы партнёра отображаются в центре заказов.": [
+  "Tərəfdaşın sifarişləri sifariş mərkəzində göstərilir."
+ ],
+ "Заказы с полным возвратом.": [
+  "Tam geri qaytarılmış sifarişlər."
+ ],
+ "Заказы с проблемой.": [
+  "Problemli sifarişlər."
+ ],
+ "Заказы, готовые к бронированию.": [
+  "Bronlaşdırmaya hazır sifarişlər."
+ ],
+ "Заказы, готовые к закрытию.": [
+  "Bağlanmağa hazır sifarişlər."
+ ],
+ "Заказы, находящиеся в обработке.": [
+  "Emal olunan sifarişlər."
+ ],
+ "Заказы, ожидающие недостающие данные.": [
+  "Çatışmayan məlumatı gözləyən sifarişlər."
+ ],
+ "Заказы, отправленные в бронирование.": [
+  "Bronlaşdırmaya göndərilmiş sifarişlər."
+ ],
+ "Заказы": [
+  "Sifarişlər"
+ ],
+ "Заказыкроме NEW и CANCELLED за период": [
+  "Dövr üçün NEW və CANCELLED istisna olmaqla sifarişlər"
+ ],
+ "Закреплённые требования": [
+  "Sabitlənmiş tələblər"
+ ],
+ "Закрывает сделку финансист.": [
+  "Sövdələşməni maliyyəçi bağlayır."
+ ],
+ "Закрыт": [
+  "Bağlı",
+  "Bağlanıb"
+ ],
+ "Закрыта": [
+  "Bağlanıb"
+ ],
+ "Закрытие отменено": [
+  "Bağlanma ləğv edilib"
+ ],
+ "Закрытие отменено:": [
+  "Bağlanma ləğv edilib:"
+ ],
+ "Закрытие сделки": [
+  "Sövdələşmənin bağlanması"
+ ],
+ "Закрытие станет доступно после возврата клиенту или утверждения штрафов.": [
+  "Bağlanma müştəriyə qaytarmadan və ya cərimələr təsdiqləndikdən sonra mümkün olacaq."
+ ],
+ "Закрытие…": [
+  "Bağlanır…"
+ ],
+ "Закрыто": [
+  "Bağlı",
+  "Bağlanıb"
+ ],
+ "Закрыто/отменено": [
+  "Bağlanıb/ləğv edilib"
+ ],
+ "Закрытые заказы.": [
+  "Bağlanmış sifarişlər."
+ ],
+ "Закрытые": [
+  "Bağlı"
+ ],
+ "Закрытых сделок": [
+  "Bağlanmış sövdələr"
+ ],
+ "Закрытых": [
+  "Bağlanmış"
+ ],
+ "Закрыть заказ? Это терминальное действие.": [
+  "Sifarişi bağlamaq? Bu, son əməliyyatdır."
+ ],
+ "Закрыть сделку": [
+  "Sövdəni bağla"
+ ],
+ "Закрыть": [
+  "Bağla"
+ ],
+ "Закупочная стоимость услуг": [
+  "Xidmətlərin maya dəyəri"
+ ],
+ "Заменить изображение": [
+  "Şəkli dəyiş"
+ ],
+ "Заменён": [
+  "Əvəz olunub"
+ ],
+ "Заметки": [
+  "Qeydlər"
+ ],
+ "Занят": [
+  "Məşğul"
+ ],
+ "Записей в журнале": [
+  "Jurnal qeydləri"
+ ],
+ "Записей истории нет": [
+  "Tarixçə qeydləri yoxdur"
+ ],
+ "Записей нет": [
+  "Qeyd yoxdur"
+ ],
+ "Записей": [
+  "Qeydlər"
+ ],
+ "Запланировано": [
+  "Planlaşdırılıb"
+ ],
+ "Заполнен": [
+  "Doldurulub",
+  "Tamamlandı"
+ ],
+ "Заполнение туристов станет доступно после подтверждения клиентом.": [
+  "Turistlərin doldurulması müştəri təsdiqindən sonra mümkün olacaq."
+ ],
+ "Заполненность профиля": [
+  "Profil tamlığı"
+ ],
+ "Заполнено {n} из {m}": [
+  "{m} içindən {n} doldurulub"
+ ],
+ "Заполнено": [
+  "Tamamlandı"
+ ],
+ "Заполните данные путешественника и нажмите «Подать заявку»: мы перепроверим цену у поставщика и создадим заявку без заказа и бронирования.": [
+  "Səyahətçi məlumatlarını doldurun və «Müraciət göndər» düyməsini basın."
+ ],
+ "Заполните имя, фамилию и дату рождения": [
+  "Adı, soyadı və doğum tarixini doldurun",
+  "Ad, soyad və doğum tarixini doldurun"
+ ],
+ "Заполните код и названия (ru/en/az)": [
+  "Kodu və adları doldurun (ru/en/az)"
+ ],
+ "Заполните поставщика, валюту и курс": [
+  "Təchizatçı, valyuta və kursu doldurun"
+ ],
+ "Заполните поставщика, сервис и ставку": [
+  "Təchizatçı, xidmət və stavkanı doldurun"
+ ],
+ "Заполните серию и номер паспорта": [
+  "Pasportun seriyasını və nömrəsini doldurun"
+ ],
+ "Заполните этап, срок и сумму": [
+  "Mərhələni, müddəti və məbləği doldurun"
+ ],
+ "Заполнить данные туристов →": [
+  "Turist məlumatlarını doldurun →"
+ ],
+ "Запрос готовится к отправке поставщику": [
+  "Sorğu təchizatçıya göndərilməyə hazırlanır"
+ ],
+ "Запрос на возврат": [
+  "Geri qaytarma sorğusu"
+ ],
+ "Запрос на изменение": [
+  "Dəyişiklik sorğusu"
+ ],
+ "Запрос на отмену": [
+  "Ləğv etmə sorğusu"
+ ],
+ "Запрос отменён": [
+  "Sorğu ləğv edildi"
+ ],
+ "Запрос отправлен поставщику": [
+  "Sorğu təchizatçıya göndərildi"
+ ],
+ "Запрос отправлен": [
+  "Sorğu göndərildi"
+ ],
+ "Запрос покупателя": [
+  "Alıcı sorğusu"
+ ],
+ "Запрос поставщику": [
+  "Təchizatçıya sorğu"
+ ],
+ "Запрос создан": [
+  "Sorğu yaradıldı"
+ ],
+ "Запрос успешно создан": [
+  "Sorğu uğurla yaradıldı"
+ ],
+ "Запросить изменение": [
+  "Dəyişiklik tələb et"
+ ],
+ "Запросить отмену": [
+  "Ləğv tələb et"
+ ],
+ "Запросить правки": [
+  "Düzəliş tələb et"
+ ],
+ "Запросить уточнение": [
+  "Dəqiqləşdirmə tələb et"
+ ],
+ "Запросов на возврат": [
+  "Geri qaytarma sorğuları"
+ ],
+ "Запрошен": [
+  "Tələb olunub",
+  "İstənilib"
+ ],
+ "Запрошена отмена заказа": [
+  "Sifarişin ləğvi sorğulanıb"
+ ],
+ "Запрошена отмена заказа:": [
+  "Sifarişin ləğvi tələb olunub:"
+ ],
+ "Запрошена отмена": [
+  "Ləğv sorğusu",
+  "Ləğv tələb olunub",
+  "Ləğv tələb olundu"
+ ],
+ "Запрошенная сумма": [
+  "Sorğu məbləği"
+ ],
+ "Запрошенный идентификатор темы отсутствует в реестре справки. Выберите тему из списка ниже.": [
+  "Tələb olunan mövzu identifikatoru kömək reyestrində yoxdur. Aşağıdakı siyahıdan mövzu seçin."
+ ],
+ "Запрошено изменение": [
+  "Dəyişiklik tələb olunub",
+  "Dəyişiklik tələb olundu"
+ ],
+ "Запрошено уточнение у поставщика": [
+  "Təchizatçıdan dəqiqləşdirmə tələb olundu"
+ ],
+ "Запусков пока нет.": [
+  "Hələ işə salma yoxdur."
+ ],
+ "Запуск…": [
+  "Başladılır…"
+ ],
+ "Зарегистрировать (PENDING)": [
+  "Qeyd et (PENDING)"
+ ],
+ "Зарегистрировать платёж": [
+  "Ödəniş qeyd et"
+ ],
+ "Зарегистрироваться": [
+  "Qeydiyyatdan keçin"
+ ],
+ "Застрахованных": [
+  "Sığortalananlar"
+ ],
+ "Затронутый объём": [
+  "Təsir olunan həcm"
+ ],
+ "Затронутый объём: {value} ₼": [
+  "Təsir olunan həcm: {value} ₼"
+ ],
+ "Зафиксированы неуспешные платежи": [
+  "Uğursuz ödənişlər qeydə alınıb"
+ ],
+ "Зачислен": [
+  "Kapitallaşdırılıb"
+ ],
+ "Зачисленные платежи (успешно завершённые).": [
+  "Kapitallaşdırılmış (uğurla tamamlanmış) ödənişlər."
+ ],
+ "Заявителей": [
+  "Müraciət edənlər"
+ ],
+ "Заявка закрыта — состав туристов изменить нельзя": [
+  "Sorgu bağlıdır — sərnişin tərkibi dəyişdirilə bilməz"
+ ],
+ "Заявка из диалога WhatsApp — клиент уже выбран": [
+  "WhatsApp dialoqundan müraciət — müştəri artıq seçilib"
+ ],
+ "Заявка изменена": [
+  "Müraciət dəyişdirilib"
+ ],
+ "Заявка конвертирована в заказ": [
+  "Müraciət sifarişə çevrilib"
+ ],
+ "Заявка на рассмотрении. Редактирование недоступно до решения проверяющего.": [
+  "Müraciət baxılır. Redaktə yoxlama qərarına qədər mümkün deyil."
+ ],
+ "Заявка отправлена на проверку.": [
+  "Müraciət yoxlamaya göndərildi."
+ ],
+ "Заявка партнёра одобрена": [
+  "Tərəfdaş ərizəsi təsdiqləndi"
+ ],
+ "Заявка партнёра отправлена": [
+  "Tərəfdaş ərizəsi göndərildi"
+ ],
+ "Заявка партнёра": [
+  "Tərəfdaş ərizəsi"
+ ],
+ "Заявка принята — создайте канонический заказ для сбора данных туристов": [
+  "Sorğu qəbul edildi — sərnişin məlumatlarının toplanması üçün sifariş yaradın"
+ ],
+ "Заявка создана, номер": [
+  "Sorğu yaradıldı, nömrə",
+  "Müraciət yaradıldı, nömrə"
+ ],
+ "Заявка создана": [
+  "Müraciət yaradılıb",
+  "Sorğu yaradıldı"
+ ],
+ "Заявка": [
+  "Sorğu",
+  "Müraciət"
+ ],
+ "Заявки партнёров": [
+  "Tərəfdaş müraciətləri"
+ ],
+ "Заявки с изменённой ценой, ожидающие решения клиента.": [
+  "Qiyməti dəyişmiş və müştəri qərarını gözləyən sorğular."
+ ],
+ "Заявки с истёкшим сроком действия.": [
+  "Müddəti bitmiş sorğular."
+ ],
+ "Заявки → заказы → бронирования → завершённые и закрытые сделки. Период:": [
+  "Müraciətlər → sifarişlər → rezervasiyalar → tamamlanmış və bağlanmış sövdələr. Dövr:"
+ ],
+ "Заявки, конвертированные в заказ.": [
+  "Sifarişə keçirilmiş sorğular."
+ ],
+ "Заявки, находящиеся на проверке.": [
+  "Yoxlamada olan sorğular."
+ ],
+ "Заявки, отменённые клиентом.": [
+  "Müştəri tərəfindən ləğv edilmiş sorğular."
+ ],
+ "Заявки, по которым клиент не оплатил в срок.": [
+  "Müştərinin müddətində ödəmədiyi sorğular."
+ ],
+ "Заявки, по которым клиент принял условия.": [
+  "Müştərinin şərtləri qəbul etdiyi sorğular."
+ ],
+ "Заявки, по которым поставщик не ответил в срок.": [
+  "Təchizatçının müddətində cavab vermədiyi sorğular."
+ ],
+ "Заявки, по которым услуга недоступна.": [
+  "Xidmətin mövcud olmadığı sorğular."
+ ],
+ "Заявки, созданные и ожидающие первичной обработки.": [
+  "Yaradılmış və ilkin emalı gözləyən sorğular."
+ ],
+ "Заявки": [
+  "Müraciətlər",
+  "Sorğular"
+ ],
+ "Заявление туриста об отказе, переписка, уведомление": [
+  "Turistin imtina ərizəsi, yazışma, bildiriş"
+ ],
+ "Заявок в очереди нет": [
+  "Növbədə təklif yoxdur",
+  "Növbədə müraciət yoxdur"
+ ],
+ "Заявок пока нет": [
+  "Hələ sorğu yoxdur"
+ ],
+ "Звёзды": [
+  "Ulduzlar"
+ ],
+ "Здесь появятся ваши заказы и бронирования в следующих шагах.": [
+  "Sifarişləriniz və bronlarınız növbəti addımlarda görünəcək."
+ ],
+ "Здоровье каналов": [
+  "Kanal saglamligi"
+ ],
+ "Здоровье каталога": [
+  "Kataloq saglamligi"
+ ],
+ "Идентификация": [
+  "İdentifikasiya"
+ ],
+ "Идентичность продавца": [
+  "Satıcı kimliyi"
+ ],
+ "Из": [
+  "Hansı ki"
+ ],
+ "Избранное": [
+  "Seçilmişlər"
+ ],
+ "Изм.": [
+  "Dəyiş.",
+  "Red."
+ ],
+ "Изменение данных туриста (сбор данных)": [
+  "Səyahətçi məlumatlarının dəyişdirilməsi (məlumat toplama)"
+ ],
+ "Изменение данных туристов": [
+  "Səyahətçi məlumatlarının dəyişdirilməsi"
+ ],
+ "Изменение обработано": [
+  "Dəyişiklik emal edildi"
+ ],
+ "Изменение полей заказа": [
+  "Sifariş sahələrinin dəyişdirilməsi"
+ ],
+ "Изменение продукта недоступно для вашей роли": [
+  "Məhsulu dəyişmək rolunuz üçün mümkün deyil",
+  "Məhsul dəyişikliyi sizin rolunuz üçün əlçatan deyil"
+ ],
+ "Изменение": [
+  "Dəyişiklik"
+ ],
+ "Изменений пока нет": [
+  "Hələ dəyişiklik yoxdur"
+ ],
+ "Изменения профиля применяются к вашей учётной записи.": [
+  "Profil dəyişiklikləri hesabınıza tətbiq edilir."
+ ],
+ "Изменения сохраняются черновиком; отправьте заявку заново, когда будете готовы.": [
+  "Dəyişikliklər qaralama kimi saxlanılır; hazır olduqda yenidən göndərin."
+ ],
+ "Изменено описание": [
+  "Təsvir dəyişdirildi"
+ ],
+ "Изменено": [
+  "Dəyişdirilib"
+ ],
+ "Изменить поиск": [
+  "Axtarışı dəyiş"
+ ],
+ "Изменить статус": [
+  "Statusu dəyiş"
+ ],
+ "Изменить цену": [
+  "Qiyməti dəyiş"
+ ],
+ "Изменить": [
+  "Dəyiş",
+  "Redaktə et"
+ ],
+ "Изменён заголовок": [
+  "Başlıq dəyişdirildi"
+ ],
+ "Изменён приоритет": [
+  "Prioritet dəyişdirildi"
+ ],
+ "Изменён тип": [
+  "Növ dəyişdirildi"
+ ],
+ "Изменён": [
+  "Dəyişdirilib"
+ ],
+ "Импорт XLS": [
+  "XLS idxalı"
+ ],
+ "Имя и фамилия": [
+  "Ad və soyad"
+ ],
+ "Имя": [
+  "Ad"
+ ],
+ "Индивидуальный предприниматель": [
+  "Fərdi sahibkar"
+ ],
+ "Индикаторы": [
+  "İndikatorlar"
+ ],
+ "Инициализация": [
+  "İnizializasiya"
+ ],
+ "Инициатор отмены": [
+  "Ləğv edən tərəf"
+ ],
+ "Инициировать отмену": [
+  "Ləğvi başlat"
+ ],
+ "Интеграции": [
+  "İnteqrasiyalar"
+ ],
+ "Интервал (мс)": [
+  "Aralıq (ms)"
+ ],
+ "Информация не предоставлена поставщиком": [
+  "Mılumat təchizatı tərəfindən təmin olunmayıb"
+ ],
+ "Исключения": [
+  "İstisnalar"
+ ],
+ "Исполнен": [
+  "İcra edilib"
+ ],
+ "Исполненные и закрытые заказы": [
+  "Tamamlanmış və bağlanmış sifarişlər"
+ ],
+ "Исполненный GMV": [
+  "Tamamlanmış GMV"
+ ],
+ "Исполнено": [
+  "İcra edilib"
+ ],
+ "Исполнить": [
+  "İcra et"
+ ],
+ "Используем данные вашего аккаунта. Проверьте, всё ли корректно.": [
+  "Hesabınızın məlumatlarından istifadə edirik. Hər şeyin düzgün olduğunu yoxlayın."
+ ],
+ "Используйте {brand} — при смене названия компании в шапке подставится актуальное имя.": [
+  "Şirkət adı dəyişdikdə {brand} cari adla əvəz olunur."
+ ],
+ "Истекла": [
+  "Vaxtı bitib"
+ ],
+ "Истекли": [
+  "Vaxtı bitib"
+ ],
+ "Истории нет": [
+  "Tarixçə yoxdur"
+ ],
+ "История (audit)": [
+  "Tarixçə (audit)"
+ ],
+ "История ведётся с момента включения audit-фреймворка; для старых заказов более ранние изменения не реконструируются.": [
+  "Tarixçə audit çərçivəsi aktivləşdirildikdən sonra aparılır; köhnə sifarişlər üçün daha erkən dəyişikliklər bərpa olunmur."
+ ],
+ "История возвратов": [
+  "Geri qaytarma tarixçəsi"
+ ],
+ "История изменений пуста": [
+  "Dəyişikliklər tarixi boşdur"
+ ],
+ "История изменений": [
+  "Dəyişikliklər tarixi",
+  "Dəyişiklik tarixçəsi"
+ ],
+ "История курсов": [
+  "Kurs tarixçəsi"
+ ],
+ "История назначений": [
+  "Təyinat tarixçəsi"
+ ],
+ "История платежей": [
+  "Ödəniş tarixçəsi"
+ ],
+ "История пуста": [
+  "Tarixçə boşdur"
+ ],
+ "История этапов": [
+  "Mərhələlər tarixi"
+ ],
+ "История": [
+  "Tarixçə"
+ ],
+ "Источник / канал": [
+  "Mənbə / kanal"
+ ],
+ "Источник данных": [
+  "Məlumat mənbəyi"
+ ],
+ "Источник документа": [
+  "Sənədin mənbəyi"
+ ],
+ "Источник лида": [
+  "Lid mənbəyi"
+ ],
+ "Источник привлечения": [
+  "Cəlb mənbəyi"
+ ],
+ "Источник": [
+  "Mənbə"
+ ],
+ "Истёк": [
+  "Müddəti bitib"
+ ],
+ "Исходный платёж": [
+  "Mənbə ödənişi"
+ ],
+ "Итал": [
+  "İtal"
+ ],
+ "Италия": [
+  "İtaliya"
+ ],
+ "Итого по графику": [
+  "Qrafik üzrə cəmi"
+ ],
+ "Итого по пакету": [
+  "Paket üzrə cəmi"
+ ],
+ "Итого по текущей выборке": [
+  "Cari seçim üzrə cəmi"
+ ],
+ "Ищем актуальные предложения...": [
+  "Aktual təkliflər axtarılır..."
+ ],
+ "Ищем актуальные цены у поставщиков…": [
+  "Təchizatçılarda aktual qiymətlər axtarılır…"
+ ],
+ "К возврату": [
+  "Geri qaytarılacaq"
+ ],
+ "К оплате": [
+  "Ödənilməlidir",
+  "Ödənilməmiş",
+  "Ödəniləcək"
+ ],
+ "К пользователям": [
+  "İstifadəçilərə"
+ ],
+ "К поступлению": [
+  "Daxilolma"
+ ],
+ "К списку": [
+  "Siyahıya"
+ ],
+ "К статусу": [
+  "Statusa qayıt"
+ ],
+ "КОММЕРЧЕСКОЕ УПРАВЛЕНИЕ": [
+  "KOMERSİYA İDARƏETMƏSİ"
+ ],
+ "Кабинет партнёра": [
+  "Tərəfdaş kabineti"
+ ],
+ "Каждая услуга проходит модерацию перед публикацией на витрине.": [
+  "Hər xidmət vitrinə yerləşdirilməzdən əvvəl moderasiyadan keçir."
+ ],
+ "Каждая услуга проходит проверку перед публикацией.": [
+  "Hər xidmət dərc olunmazdan əvvəl yoxlanılır."
+ ],
+ "Как вас видеть покупателям. Публикация — только после проверки модератором.": [
+  "Alıcıların sizi necə görəcəyi. Dərc yalnız moderator yoxlamasından sonra."
+ ],
+ "Как подать заявку": [
+  "Müraciəti necə göndərmək olar"
+ ],
+ "Какие категории вы планируете продавать? Это данные для заявки, не привязка продуктов.": [
+  "Hansı kateqoriyaları satmağı planlaşdırırsınız? Bu müraciət üçün məlumatdır."
+ ],
+ "Календарь цен": [
+  "Qiymət təqvimi"
+ ],
+ "Кампании не найдены": [
+  "Kampaniyalar tapılmadı"
+ ],
+ "Кампании, аудитории и атрибуция": [
+  "Kampaniyalar, auditoriyalar və atribusiya"
+ ],
+ "Кампании": [
+  "Kampaniyalar"
+ ],
+ "Кампания": [
+  "Kampaniya"
+ ],
+ "Канал продаж": [
+  "Satış kanalı"
+ ],
+ "Канал": [
+  "Kanal"
+ ],
+ "Кандидатов нет": [
+  "Namizəd yoxdur"
+ ],
+ "Кандидаты (несколько совпадений)": [
+  "Namizədlər (bir neçə uyğunluq)"
+ ],
+ "Кандидаты — только похожие названия в одном городе. Объединять можно только после проверки привязок: совпадение имени не доказывает, что это один отель.": [
+  "Namə uyğunluq şəhər daxilində yoxlanılır. Birləşdirmədən əvvəl keçidləri yoxlayın: adın oxşarlığı eyni oteli sübut etmir."
+ ],
+ "Канонические определения KPI, статусов и правил Commerce Center. Справка описывает существующую серверную бизнес-семантику и никогда её не меняет.": [
+  "Commerce Center KPI, status və qaydalarının kanonik tərifləri. Kömək mövcud server biznes semantikasını təsvir edir və onu heç vaxt dəyişmir."
+ ],
+ "Карта": [
+  "Kart"
+ ],
+ "Карточка другого менеджера — только просмотр. Действия и редактирование недоступны.": [
+  "Başqa menecerin kartı — yalnız baxış. Əməliyyatlar və redaktə əlçatan deyil."
+ ],
+ "Карточка платежа": [
+  "Ödəniş kartı"
+ ],
+ "Каталог услуг партнёра отображается в каталоге.": [
+  "Tərəfdaşın xidmət kataloqu kataloqda göstərilir."
+ ],
+ "Каталог": [
+  "Kataloq"
+ ],
+ "Категории отелей": [
+  "Otel kateqoriyaları"
+ ],
+ "Категории услуг": [
+  "Xidmət kateqoriyaları"
+ ],
+ "Категории": [
+  "Kateqoriyalar"
+ ],
+ "Категория не найдена": [
+  "Kateqoriya tapılmadı"
+ ],
+ "Категория не существует или недоступна.": [
+  "Kateqoriya mövcud deyil və ya əlçatan deyil."
+ ],
+ "Категория отеля": [
+  "Oteli kateqoriyası"
+ ],
+ "Категория услуги": [
+  "Xidmət kateqoriyası"
+ ],
+ "Категория": [
+  "Kateqoriya"
+ ],
+ "Качество продукта": [
+  "Məhsul keyfiyyəti"
+ ],
+ "Каюта": [
+  "Kabina"
+ ],
+ "Квалифицированный GMV": [
+  "Keyfiyyətli GMV"
+ ],
+ "Квитанция об оплате": [
+  "Ödəniş qəbzi"
+ ],
+ "Кем": [
+  "Kim tərəfindən"
+ ],
+ "Класс обслуживания": [
+  "Xidmət sinfi"
+ ],
+ "Класс": [
+  "Sinif"
+ ],
+ "Классы авиабилетов": [
+  "Aviabilet sinifləri"
+ ],
+ "Клиент должен ответить до": [
+  "Müştəri cavab müddəti"
+ ],
+ "Клиент не оплатил вовремя": [
+  "Müştəri vaxtında ödəmədi"
+ ],
+ "Клиент не оплатил": [
+  "Müştəri ödəmədi"
+ ],
+ "Клиент отказался от новых условий": [
+  "Müştəri yeni şərtlərdən imtina etdi"
+ ],
+ "Клиент отказался": [
+  "Müştəri imtina etdi"
+ ],
+ "Клиент отклонил условия": [
+  "Müştəri şərtləri rədd etdi"
+ ],
+ "Клиент подтвердил": [
+  "Müştəri təsdiqlədi"
+ ],
+ "Клиент привязан": [
+  "Müştəri bağlanıb",
+  "Müştəri bağlandı"
+ ],
+ "Клиент принял условия": [
+  "Müştəri şərtləri qəbul edib",
+  "Müştəri şərtləri qəbul etdi"
+ ],
+ "Клиент принял": [
+  "Müştəri qəbul etdi"
+ ],
+ "Клиент рассчитался полностью": [
+  "Müştəri tam hesablaşıb"
+ ],
+ "Клиент создан": [
+  "Müştəri yaradıldı"
+ ],
+ "Клиент уже существует": [
+  "Müştəri artıq mövcuddur"
+ ],
+ "Клиент является туристом": [
+  "Müştəri turistdir"
+ ],
+ "Клиент — решение": [
+  "Müştəri — qərar"
+ ],
+ "Клиент, поставщик, внутренний": [
+  "Müştəri, təchizatçı, daxili"
+ ],
+ "Клиент": [
+  "Müştəri"
+ ],
+ "Клиентов пока нет": [
+  "Hələ müştəri yoxdur"
+ ],
+ "Клиентская карточка": [
+  "Müştəri kartı"
+ ],
+ "Клиентских связей пока нет": [
+  "Hələ müştəri əlaqəsi yoxdur"
+ ],
+ "Клиентских связей": [
+  "Müştəri əlaqələri"
+ ],
+ "Клиенты Storefront отображаются в Partner Workspace": [
+  "Storefront müştəriləri Partner Workspace-də göstərilir"
+ ],
+ "Клиенты Storefront": [
+  "Storefront müştəriləri"
+ ],
+ "Клиенты должны компании": [
+  "Müştərilər şirkətə borcludur"
+ ],
+ "Клиенты, партнёры и коммерческие отношения": [
+  "Müştərilər, tərəfdaşlar və kommersiya münasibətləri"
+ ],
+ "Клиенты": [
+  "Müştərilər"
+ ],
+ "Когда вы оформите заказ, он появится здесь.": [
+  "Sifariş verdikdə burada görünəcək."
+ ],
+ "Когда": [
+  "Nə zaman"
+ ],
+ "Код поставщика": [
+  "Təchizatçı kodu"
+ ],
+ "Код": [
+  "Kod"
+ ],
+ "Коды": [
+  "Kodlar"
+ ],
+ "Кол. ночей": [
+  "Gecə sayı"
+ ],
+ "Кол. туристов": [
+  "Turist sayı"
+ ],
+ "Количество ночей": [
+  "Gecə sayı"
+ ],
+ "Количество туристов": [
+  "Turist sayı"
+ ],
+ "Количество": [
+  "Say",
+  "Miqdar"
+ ],
+ "Колонки": [
+  "Sütunlar"
+ ],
+ "Комиссия": [
+  "Komissiya"
+ ],
+ "Комментариев пока нет": [
+  "Hələ şərh yoxdur"
+ ],
+ "Комментарии": [
+  "Şərhlər"
+ ],
+ "Комментарий (внутренний)": [
+  "Şərh (daxili)"
+ ],
+ "Комментарий к документу": [
+  "Sənədə şərh"
+ ],
+ "Комментарий менеджера": [
+  "Menecerin şərhi"
+ ],
+ "Комментарий проверки:": [
+  "Yoxlama şərhi:"
+ ],
+ "Комментарий": [
+  "Şərh"
+ ],
+ "Коммерция": [
+  "Kommersiya"
+ ],
+ "Коммуникации появятся после создания заказа": [
+  "Kommunikasiya sifariş yaradıldıqdan sonra görünəcək"
+ ],
+ "Коммуникации": [
+  "Kommunikasiya"
+ ],
+ "Коммуникаций по заказу нет": [
+  "Sifariş üzrə kommunikasiya yoxdur"
+ ],
+ "Компании": [
+  "Şirkətlər"
+ ],
+ "Компания *": [
+  "Şirkət *"
+ ],
+ "Компания должна поставщикам": [
+  "Şirkət təchizatçılara borcludur"
+ ],
+ "Компания": [
+  "Şirkət"
+ ],
+ "Конверсия Marketplace": [
+  "Marketplace konvertsiyası"
+ ],
+ "Конверсия Storefront": [
+  "Storefront konvertsiyası"
+ ],
+ "Конверсия воронки": [
+  "Funnel konversiyası"
+ ],
+ "Конверсия": [
+  "Konversiya"
+ ],
+ "Конвертирован в заказ": [
+  "Sifarişə çevrilib"
+ ],
+ "Конвертирована в заказ": [
+  "Sifarişə çevrildi",
+  "Sifarişə keçirildi"
+ ],
+ "Конвертирована": [
+  "Keçirilib"
+ ],
+ "Конвертированы": [
+  "Keçirilib"
+ ],
+ "Конвертировать в заказ": [
+  "Sifarişə çevir"
+ ],
+ "Конец тура": [
+  "Turun sonu"
+ ],
+ "Конец услуги": [
+  "Xidmətin sonu"
+ ],
+ "Конец": [
+  "Son",
+  "Bitiş"
+ ],
+ "Конечные исходы": [
+  "Son nəticələr"
+ ],
+ "Конструктор витрины": [
+  "Vitrin konstruktoru"
+ ],
+ "Контактный email": [
+  "Əlaqə e-poçtu"
+ ],
+ "Контакты подвала берутся из шапки компании. Эти поля — запасной вариант, если в шапке контакты не заполнены.": [
+  "Footer kontaktları şirkət başlığından götürülür. Bu sahələr yalnız başlıqda əlaqə yoxdursa istifadə olunur."
+ ],
+ "Контакты": [
+  "Əlaqə",
+  "Əlaqələr"
+ ],
+ "Контент появится после запуска соответствующего раздела.": [
+  "Məzmun müvafiq bölmə işə salındıqdan sonra görünəcək."
+ ],
+ "Контент": [
+  "Məzmun"
+ ],
+ "Контроль:": [
+  "Nəzarət:"
+ ],
+ "Конфигурация вкладки восстановлена к значению по умолчанию (черновик). Не забудьте опубликовать.": [
+  "Bölmə konfiqurasiyası defolt halına qaytarıldı (qaralama). Dərc etməyi unutmayın."
+ ],
+ "Копирайт": [
+  "Müəllif hüququ"
+ ],
+ "Корзина": [
+  "Səbət"
+ ],
+ "Корректировка обязательства": [
+  "Öhdəliyin düzəlişi"
+ ],
+ "Кредиторская задолженность": [
+  "Kreditor borcu"
+ ],
+ "Критерии": [
+  "Meyarlar"
+ ],
+ "Круиз": [
+  "Kruiz"
+ ],
+ "Круизы": [
+  "Kruizlər"
+ ],
+ "Кто принял": [
+  "Kim qəbul etdi"
+ ],
+ "Кто": [
+  "Kim"
+ ],
+ "Куда вы едете?": [
+  "Haraya gedirsiniz?"
+ ],
+ "Куда": [
+  "Hara",
+  "Haraya"
+ ],
+ "Курорт": [
+  "Kurort"
+ ],
+ "Курорты": [
+  "Kurortlar"
+ ],
+ "Курс (AZN)": [
+  "Kurs (AZN)"
+ ],
+ "Курс к AZN": [
+  "AZN-ə kurs"
+ ],
+ "Курс поставщика": [
+  "Təchizatçı kursu"
+ ],
+ "Курс": [
+  "Kurs"
+ ],
+ "Курс: число > 0, до 6 знаков после запятой": [
+  "Kurs: 0-dan böyük rəqəm, 6 rəqəmə qədər"
+ ],
+ "Курсовая разница": [
+  "Məzənnə fərqi"
+ ],
+ "Курсы поставщиков": [
+  "Təchizatçı kursları"
+ ],
+ "Лента решений ИИ": [
+  "AI Qərar Lentesi"
+ ],
+ "Лид": [
+  "Lider"
+ ],
+ "Лимит": [
+  "Limit"
+ ],
+ "Личный аккаунт для покупки туристических услуг": [
+  "Turizm xidmətləri almaq üçün şəxsi hesab"
+ ],
+ "Логин *": [
+  "Login *"
+ ],
+ "Логин": [
+  "İstifadəçi adı"
+ ],
+ "Логотип": [
+  "Loqo"
+ ],
+ "Локаль": [
+  "Lokal"
+ ],
+ "Лучшая цена": [
+  "Ən yaxşı qiymət"
+ ],
+ "Лучшие отели для вашего отдыха": [
+  "Dincəlmək üçün ən yaxşı otellər"
+ ],
+ "Лучшие предложения от проверенных партнёров": [
+  "Təsdiqlənmiş tərəfdaşlardan ən yaxşı təkliflər"
+ ],
+ "Лучшие предложения прямо сейчас": [
+  "Ən yaxşı təkliflər indi"
+ ],
+ "Лучшие цены на популярные услуги": [
+  "Populyar xidmətlərdə ən yaxşı qiymətlər"
+ ],
+ "Любая категория": [
+  "İstənilən kateqoriya"
+ ],
+ "Любое питание": [
+  "İstənilən qidalanma"
+ ],
+ "Любой тип": [
+  "İstənilən tip"
+ ],
+ "Маржа за период": [
+  "Dövr üzrə marja"
+ ],
+ "Маржа отменённых сделок минус удержанные штрафы. Возвраты и штрафы отдельно, без двойного счёта.": [
+  "Ləğv edilmiş sövdələrin marjası çıxılaraq tutulmuş cərimələr. Qaytarmalar və cərimələr ayrıca, ikiqat hesabsız."
+ ],
+ "Маржа рассчитана по {known} из {total} заказов; у {unknown} нет frozen AZN-снимка.": [
+  "Marja {total} sifarişdən {known} üzrə hesablanıb; {unknown} üzrə frozen AZN snapshot-u yoxdur."
+ ],
+ "Маржа": [
+  "Marja"
+ ],
+ "Маркетинг": [
+  "Marketinq"
+ ],
+ "Маркетолог": [
+  "Marketoloq"
+ ],
+ "Маркетплейс туристических услуг в Азербайджане.": [
+  "Azərbaycanda turizm xidmətləri marketpleysi."
+ ],
+ "Маркетплейс": [
+  "Marketpleys",
+  "Bazar yeri"
+ ],
+ "Маршрут": [
+  "Marşrut"
+ ],
+ "Матрица наценок поставщиков": [
+  "Təchizatçı marja matrisi"
+ ],
+ "Междуродный или национальный формат — по нему вы будете входить": [
+  "Beynəlxalq və ya milli format — bu nömrə ilə daxil olacaqsınız"
+ ],
+ "Менеджер продаж": [
+  "Satış meneceri"
+ ],
+ "Менеджер свяжется с вами для подтверждения.": [
+  "Menecer təsdiq üçün sizinlə əlaqə saxlayacaq."
+ ],
+ "Менеджер": [
+  "Menecer"
+ ],
+ "Менеджер:": [
+  "Menecer:"
+ ],
+ "Менеджеров нет": [
+  "Menecer yoxdur"
+ ],
+ "Меню": [
+  "Menyu"
+ ],
+ "Место возврата": [
+  "Qaytarılma yeri"
+ ],
+ "Место встречи": [
+  "Görüş yeri"
+ ],
+ "Место и адрес": [
+  "Məkan və ünvan"
+ ],
+ "Место подачи": [
+  "Təqdim yeri"
+ ],
+ "Место получения": [
+  "Götürülmə yeri"
+ ],
+ "Месяц": [
+  "Ay"
+ ],
+ "Метод": [
+  "Metod"
+ ],
+ "Метрика пока не поддерживается backend": [
+  "Metrika hələ backend tərəfindən dəstəklənmir"
+ ],
+ "Метрики": [
+  "Metriklər"
+ ],
+ "Минимум: 1200×400": [
+  "Minimum: 1200×400"
+ ],
+ "Младенец {n}": [
+  "Körpə {n}"
+ ],
+ "Младенцы": [
+  "Körpələr"
+ ],
+ "Модератор": [
+  "Moderator"
+ ],
+ "Модерация": [
+  "Moderasiya"
+ ],
+ "Можно автоматически назначать заявки": [
+  "Sorğular avtomatik təyin edilə bilər"
+ ],
+ "Мои бронирования": [
+  "Bronlarım"
+ ],
+ "Мои документы": [
+  "Sənədlərim"
+ ],
+ "Мои заказы": [
+  "Sifarişlərim"
+ ],
+ "Мои клиенты": [
+  "Müştərilərim"
+ ],
+ "Мои платежи": [
+  "Ödənişlərim"
+ ],
+ "Мой статус": [
+  "Mənim statusum"
+ ],
+ "На бронировании": [
+  "Rezervasiyadadır"
+ ],
+ "На витрину": [
+  "Vitrinə"
+ ],
+ "На выбранную дату задолженности клиентов нет.": [
+  "Seçilmiş tarixə müştəri borcu yoxdur."
+ ],
+ "На выбранную дату обязательств нет.": [
+  "Seçilmiş tarixə öhdəlik yoxdur."
+ ],
+ "На главную витрины": [
+  "Vitrinin əsas səhifəsinə"
+ ],
+ "На главную": [
+  "Ana səhifəyə"
+ ],
+ "На данный момент на платформе нет поставщиков, предоставляющих эту услугу": [
+  "Hazırda platformada bu xidməti təqdim edən təchizatçı yoxdur"
+ ],
+ "На платформе с": [
+  "Platformada"
+ ],
+ "На проверке": [
+  "Yoxlanılır"
+ ],
+ "На утверждение": [
+  "Təsdiqə"
+ ],
+ "На этапе заявки запрашиваются только ФИО и дата рождения; документы собираются после создания заказа": [
+  "Sorgu mərhələsində yalnız FİA və doğum tarixi alınır, sənədlər sifariş yaradılandan sonra toplanır"
+ ],
+ "Наблюдений": [
+  "Müşahidələr"
+ ],
+ "Навигация": [
+  "Naviqasiya"
+ ],
+ "Нажмите на цену, чтобы посмотреть варианты размещения и подать заявку.": [
+  "Yerləşmə variantlarını görmək və müraciət göndərmək üçün qiymətə klikləyin."
+ ],
+ "Нажмите на ячейку, чтобы создать правило наценки": [
+  "Marja qaydası yaratmaq üçün xanaya klikləyin"
+ ],
+ "Назад": [
+  "Geri"
+ ],
+ "Название *": [
+  "Ad *"
+ ],
+ "Название бизнеса": [
+  "Biznes adı"
+ ],
+ "Название бренда наследуется из шапки сайта (единый источник истины).": [
+  "Brend adı saytın başlığından götürülür (vahid mənbə)."
+ ],
+ "Название бренда": [
+  "Brend adı"
+ ],
+ "Название компании": [
+  "Şirkət adı"
+ ],
+ "Название круиза": [
+  "Kruiz adı"
+ ],
+ "Название номера (напр. Sales)": [
+  "Nömrə adı (məs. Sales)"
+ ],
+ "Название отеля": [
+  "Otel adı"
+ ],
+ "Название партнёра": [
+  "Partnerin adı"
+ ],
+ "Название поставщика": [
+  "Təchizatçı adı"
+ ],
+ "Название услуги": [
+  "Xidmətin adı"
+ ],
+ "Название экскурсии": [
+  "Ekskursiyanın adı"
+ ],
+ "Название": [
+  "Ad",
+  "Başlıq"
+ ],
+ "Назначен ответственный": [
+  "Məsul təyin edildi"
+ ],
+ "Назначение платежа": [
+  "Ödənişin təyinatı"
+ ],
+ "Назначение": [
+  "Təyinat"
+ ],
+ "Назначение…": [
+  "Təyin edilir…"
+ ],
+ "Назначенные роли": [
+  "Təyin edilmiş rollar"
+ ],
+ "Назначено за период": [
+  "Dövrdə təyin edilib"
+ ],
+ "Назначил": [
+  "Təyin etdi"
+ ],
+ "Назначить на…": [
+  "Təyin et…"
+ ],
+ "Назначить роль": [
+  "Rolu təyin et"
+ ],
+ "Назначить": [
+  "Təyin et"
+ ],
+ "Наименование": [
+  "Ad"
+ ],
+ "Найдено частичное совпадение с отелем — подтвердите, что фото относится к нужной услуге.": [
+  "Otel ilə qismən uyğunluq tapıldı — fotonun lazımi xidmətə aid olduğunu təsdiqləyin."
+ ],
+ "Найдено": [
+  "Tapıldı"
+ ],
+ "Найдено:": [
+  "Tapıldı:"
+ ],
+ "Найдены поставщики:": [
+  "Tapılan təchizatçılar:"
+ ],
+ "Найдите или выберите отель": [
+  "Otel tapın və ya seçin"
+ ],
+ "Найти новые страны в справочнике поставщика и добавить их в список": [
+  "Təchizatçı məlumat kitabında yeni ölkələri tap və siyahıya əlavə et"
+ ],
+ "Найти туры": [
+  "Turlar tap"
+ ],
+ "Найти": [
+  "Axtar",
+  "Tap"
+ ],
+ "Накопленные денежные средства по сделкам": [
+  "Sövdələr üzrə yığılmış pul vəsaitləri"
+ ],
+ "Наличные": [
+  "Nağd"
+ ],
+ "Налоговый номер (INN/TAX ID)": [
+  "Vergi nömrəsi"
+ ],
+ "Направление": [
+  "İstiqamət"
+ ],
+ "Направления": [
+  "İstiqamətlər",
+  "Məkanlar"
+ ],
+ "Например:": [
+  "Məsələn:"
+ ],
+ "Нарушен SLA": [
+  "SLA pozulub"
+ ],
+ "Настроить": [
+  "Tənzimlə"
+ ],
+ "Настройка макета": [
+  "Tərtibat tənzimləməsi"
+ ],
+ "Настройки блока": [
+  "Blok parametrləri"
+ ],
+ "Настройки": [
+  "Tənzimləmələr"
+ ],
+ "Настройте структуру публичной главной страницы": [
+  "İctimai əsas səhifəsinin strukturunu tənzimləyin"
+ ],
+ "Наценка": [
+  "Marja"
+ ],
+ "Наценки и комиссионные": [
+  "Marjalar və komissiyalar"
+ ],
+ "Начало оформления": [
+  "Sifarişin başlanması"
+ ],
+ "Начало тура": [
+  "Turun başlanğıcı"
+ ],
+ "Начало услуги": [
+  "Xidmətin başlanğıcı"
+ ],
+ "Начало": [
+  "Başlanğıc",
+  "Başlama"
+ ],
+ "Начальник отдела продаж": [
+  "Satış şöbəsinin müdiri"
+ ],
+ "Начать обработку": [
+  "Emala başla"
+ ],
+ "Начать обслуживание": [
+  "Xidmətə başla"
+ ],
+ "Начать сейчас": [
+  "İndi başla"
+ ],
+ "Начать услугу": [
+  "Xidmətə başla"
+ ],
+ "Начните вводить город": [
+  "Şəhər adını yazın"
+ ],
+ "Начните вводить название отеля": [
+  "Otel adını yazmağa başlayın"
+ ],
+ "Начните вводить страну": [
+  "Ölkə adını yazın"
+ ],
+ "Не больше остатка к оплате, до 2 знаков после запятой": [
+  "Qalıq məbləğdən çox deyil, 2 simvola qədər"
+ ],
+ "Не включено": [
+  "Daxil deyil"
+ ],
+ "Не задан — вход по логину (legacy)": [
+  "Təyin olunmayıb — loqin ilə giriş (legacy)"
+ ],
+ "Не заполнена себестоимость": [
+  "Maya dəyəri doldurulmayıb"
+ ],
+ "Не заполнено": [
+  "Tamamlanmayıb"
+ ],
+ "Не запрашивается": [
+  "Tələb olunmur"
+ ],
+ "Не назначается ни автоматически, ни вручную": [
+  "Nə avtomatik, nə də əl ilə təyin edilmir"
+ ],
+ "Не назначен": [
+  "Təyin edilməyib"
+ ],
+ "Не найдено": [
+  "Tapılmadı"
+ ],
+ "Не оплачен": [
+  "Ödənilməyib"
+ ],
+ "Не оплачено": [
+  "Ödənilməyib"
+ ],
+ "Не определено": [
+  "Müəyyən edilməyib"
+ ],
+ "Не перешли дальше на дату отчёта:": [
+  "Hesabat tarixinə növbəti mərhələyə keçməyib:"
+ ],
+ "Не привязан": [
+  "Bağlanmayıb"
+ ],
+ "Не приняты в работу": [
+  "İşə qəbul edilməyib"
+ ],
+ "Не распределено": [
+  "Bölünməyib"
+ ],
+ "Не распределён": [
+  "Bölünməyib"
+ ],
+ "Не создан": [
+  "Yaradılmayıb"
+ ],
+ "Не создана": [
+  "Yaradılmayıb"
+ ],
+ "Не сформирован": [
+  "Hələ formalaşdırılmayıb"
+ ],
+ "Не удалось аннулировать": [
+  "Ləğv etmək mümkün olmadı"
+ ],
+ "Не удалось выполнить действие": [
+  "Əməliyyat uğursuz oldu"
+ ],
+ "Не удалось выполнить поиск": [
+  "Axtarışı icra etmək mümkün olmadı"
+ ],
+ "Не удалось загрузить данные каталога": [
+  "Kataloq məlumatları yüklənə bilmədi"
+ ],
+ "Не удалось загрузить данные туристов": [
+  "Səyahətçi məlumatları yüklənə bilmədi"
+ ],
+ "Не удалось загрузить данные": [
+  "Məlumatı yükləmək mümkün olmadı",
+  "Məlumat yüklənmədi"
+ ],
+ "Не удалось загрузить диалоги": [
+  "Söhbətləri yükləmək mümkün olmadı"
+ ],
+ "Не удалось загрузить историю изменений": [
+  "Dəyişiklik tarixçəsi yüklənmədi"
+ ],
+ "Не удалось загрузить примечания": [
+  "Qeydlər yüklənə bilmədi"
+ ],
+ "Не удалось загрузить финансовые данные заказа": [
+  "Sifarişin finans məlumatları yüklənmədi"
+ ],
+ "Не удалось изменить статус платежа": [
+  "Ödəniş statusunu dəyişmək mümkün olmadı"
+ ],
+ "Не удалось оформить бронирование.": [
+  "Rezervi rəsmiləşdirmək mümkün olmadı."
+ ],
+ "Не удалось оформить заказ. Попробуйте ещё раз.": [
+  "Sifarişi rəsmiləşdirmək mümkün olmadı. Yenidən cəhd edin."
+ ],
+ "Не удалось получить актуальные предложения. Попробуйте повторить поиск.": [
+  "Aktual təklifləri əldə etmək mümkün olmadı. Yenidən cəhd edin."
+ ],
+ "Не удалось получить статус": [
+  "Vəziyyəti almaq mümkün olmadı"
+ ],
+ "Не удалось создать заявку. Попробуйте ещё раз.": [
+  "Müraciət yaratmaq mümkün olmadı. Yenidən cəhd edin."
+ ],
+ "Не удалось создать платёж": [
+  "Ödəniş yaradılmadı"
+ ],
+ "Не удалось сохранить туриста": [
+  "Sərnişini saxlamaq mümkün olmadı"
+ ],
+ "Не указано": [
+  "Göstərilməyib"
+ ],
+ "Неактивен": [
+  "Qeyri-aktiv",
+  "Deaktiv"
+ ],
+ "Неактивный": [
+  "Qeyri-aktiv"
+ ],
+ "Неверный номер телефона": [
+  "Telefon nömrəsi yanlışdır"
+ ],
+ "Недавние отмены заказов": [
+  "Son ləğvetmələr"
+ ],
+ "Недавно опубликовано": [
+  "Yeni nəşr olunub"
+ ],
+ "Недостаточно данных для определения причины": [
+  "Səbəbi müəyyən etmək üçün kifayət qədər məlumat yoxdur"
+ ],
+ "Недостаточно данных для оценки влияния": [
+  "Təsiri qiymətləndirmək üçün kifayət qədər məlumat yoxdur"
+ ],
+ "Недостаточно информации": [
+  "Məlumat azdır"
+ ],
+ "Недостаточно прав для изменения данных туристов": [
+  "Səyahətçi məlumatlarını dəyişmək üçün icazə yoxdur"
+ ],
+ "Недостаточно прав для управления ролями": [
+  "Rolları idarə etmək üçün icazə yoxdur"
+ ],
+ "Недостаточно прав": [
+  "İcazə kifayət deyil"
+ ],
+ "Недостаточно прав: Просмотр собственных сообщений": [
+  "Kifayət qədər icazə yoxdur: öz mesajlarına baxış"
+ ],
+ "Недостаточно прав: Просмотр собственных сообщений.": [
+  "Kifayət qədər icazə yoxdur: öz mesajlarına baxış."
+ ],
+ "Недоступен": [
+  "Əlçatan deyil"
+ ],
+ "Недоступна": [
+  "Mövcud deyil"
+ ],
+ "Недоступно на этой стадии": [
+  "Bu mərhələdə əlçatan deyil"
+ ],
+ "Недоступно": [
+  "Əlçatan deyil",
+  "Mövcud deyil"
+ ],
+ "Недоступны": [
+  "Mövcud deyil"
+ ],
+ "Незакрытый GMV": [
+  "Açıq GMV"
+ ],
+ "Неизвестно": [
+  "Naməlum"
+ ],
+ "Неизвестный номер": [
+  "Naməlum nömrə"
+ ],
+ "Нельзя удалить обработанное обращение. Закройте его вместо этого.": [
+  "İşlənmiş müraciəti silmək olmur. Əvəzində bağlayın."
+ ],
+ "Неназначенные заявки": [
+  "Təyin edilməmiş sorğular"
+ ],
+ "Необходимо время для получения данных от поставщиков. Может занять 1 мин.": [
+  "Təchizatçılardan məlumat almaq vaxt tələb edir. Təxminən 1 dəqiqə."
+ ],
+ "Необходимо принять условия": [
+  "Şərtləri qəbul etmək lazımdır"
+ ],
+ "Необязательно": [
+  "Məcburi deyil"
+ ],
+ "Неоднозначные": [
+  "Qeyri-müəyyən"
+ ],
+ "Неоплаченные счета-фактуры": [
+  "Ödənilməmiş fakturalar"
+ ],
+ "Неподходящее имя": [
+  "Uyğun olmayan ad"
+ ],
+ "Неполные": [
+  "Natamam"
+ ],
+ "Нераспределённые платежи": [
+  "Bölünməmiş ödənişlər"
+ ],
+ "Несколько клиентов": [
+  "Bir neçə müştəri"
+ ],
+ "Несколько номеров одновременно: каждый со своим QR и подключением. Архивация сохраняет историю диалогов.": [
+  "Eyni vaxtda bir neçə nömrə: hər biri öz QR və qoşulması ilə. Arxivləşdirmə söhbət tarixçəsini saxlayır."
+ ],
+ "Нет AZN-данных": [
+  "AZN məlumatı yoxdur"
+ ],
+ "Нет frozen AZN-снимка (commercial snapshot) для расчёта маржи.": [
+  "Marjanın hesablanması üçün frozen AZN kommersiya snapshot-u yoxdur."
+ ],
+ "Нет аккаунта?": [
+  "Hesabınız yoxdur?"
+ ],
+ "Нет в наличии": [
+  "Mövcud deyil"
+ ],
+ "Нет данных для экспорта": [
+  "İxrac üçün məlumat yoxdur"
+ ],
+ "Нет данных за выбранный период": [
+  "Seçilmiş dövr üçün məlumat yoxdur"
+ ],
+ "Нет данных за период": [
+  "Dövr üçün məlumat yoxdur"
+ ],
+ "Нет данных о доступности": [
+  "Mövcudluq haqqında məlumat yoxdur"
+ ],
+ "Нет данных по поставщикам": [
+  "Təchizatçılar üzrə məlumat yoxdur"
+ ],
+ "Нет данных по фильтрам": [
+  "Filtreyə uyğun məlumat yoxdur"
+ ],
+ "Нет данных": [
+  "Məlumat yoxdur"
+ ],
+ "Нет доступа к активности": [
+  "Fəaliyyətə giriş yoxdur"
+ ],
+ "Нет доступа к примечаниям": [
+  "Qeydlərə giriş yoxdur"
+ ],
+ "Нет доступа к этой метрике": [
+  "Bu metrikaya giriş yoxdur"
+ ],
+ "Нет доступных разделов. Обратитесь к администратору для настройки прав доступа.": [
+  "Əlçatan bölmələr yoxdur. Giriş hüquqlarını tənzimləmək üçün administratora müraciət edin."
+ ],
+ "Нет заказов для оплаты": [
+  "Ödəniş üçün sifariş yoxdur"
+ ],
+ "Нет записей истории": [
+  "Tarixçə qeydləri yoxdur"
+ ],
+ "Нет записей": [
+  "Qeyd yoxdur"
+ ],
+ "Нет зарегистрированных поставщиков": [
+  "Qeydiyyatdan keçmiş təchizatçı yoxdur"
+ ],
+ "Нет мест на рейсе": [
+  "Uçuşda yer yoxdur"
+ ],
+ "Нет мест": [
+  "Yer yoxdur"
+ ],
+ "Нет прав на изменение состава туристов": [
+  "Sərnişin tərkibini dəyişmək üçün icazə yoxdur"
+ ],
+ "Нет прав на изменение": [
+  "Dəyişiklik icazəsi yoxdur"
+ ],
+ "Нет прав": [
+  "İcazə yoxdur"
+ ],
+ "Нет права на отправку сообщений в WhatsApp": [
+  "WhatsApp-a mesaj göndərmək hüququ yoxdur"
+ ],
+ "Нет права на отправку сообщений": [
+  "Mesaj göndərmək icazəsi yoxdur"
+ ],
+ "Нет права на управление WhatsApp-интеграцией": [
+  "WhatsApp inteqrasiyasını idarə etmək hüququ yoxdur"
+ ],
+ "Нет привязанного клиента": [
+  "Bağlı müştəri yoxdur"
+ ],
+ "Нет привязок": [
+  "Keçid yoxdur"
+ ],
+ "Нет расчётов с поставщиками": [
+  "Təchizatçılarla hesablaşma yoxdur"
+ ],
+ "Нет результатов": [
+  "Nəticə yoxdur"
+ ],
+ "Нет связи с заказом": [
+  "Sifarişlə əlaqə yoxdur"
+ ],
+ "Нет сделок за период": [
+  "Dövrdə sövdə yoxdur"
+ ],
+ "Нет ситуаций, требующих внимания": [
+  "Diqqət tələb edən vəziyyət yoxdur"
+ ],
+ "Нет финансового расчёта": [
+  "Maliyyə hesablaşması yoxdur"
+ ],
+ "Нет финансовых событий": [
+  "Maliyyə hadisələri yoxdur"
+ ],
+ "Нет фото-кандидатов, требующих проверки.": [
+  "Yoxlama tələb edən foto namizədi yoxdur."
+ ],
+ "Нет": [
+  "Xeyr"
+ ],
+ "Неудачно": [
+  "Uğursuz"
+ ],
+ "Неудачные платежи": [
+  "Ugursuz odenisler"
+ ],
+ "Неуспешные возвраты.": [
+  "Uğursuz geri qaytarmalar."
+ ],
+ "Неуспешные платежи": [
+  "Uğursuz ödənişlər"
+ ],
+ "Неуспешные платежи.": [
+  "Uğursuz ödənişlər."
+ ],
+ "Неуспешный": [
+  "Uğursuz"
+ ],
+ "Неуспешных платежей": [
+  "Uğursuz ödənişlər"
+ ],
+ "Низкая конверсия": [
+  "Asagi konversiya",
+  "Aşağı konversiya"
+ ],
+ "Низкий": [
+  "Aşağı"
+ ],
+ "Ничего не найдено — попробуйте изменить запрос": [
+  "Heç nə tapılmadı — sorğunu dəyişməyə çalışın"
+ ],
+ "Ничего не найдено": [
+  "Heç nə tapılmadı",
+  "Heç nə tapılmad"
+ ],
+ "Новая сделка": [
+  "Yeni sövdə"
+ ],
+ "Новая цена": [
+  "Yeni qiymət"
+ ],
+ "Новая": [
+  "Yeni"
+ ],
+ "Новое название": [
+  "Yeni ad"
+ ],
+ "Новое правило наценки": [
+  "Yeni marja qaydası"
+ ],
+ "Новое сообщение клиента": [
+  "Müştəridən yeni mesaj"
+ ],
+ "Новое": [
+  "Yeni"
+ ],
+ "Новые бронирования.": [
+  "Yeni bronlar."
+ ],
+ "Новые заказы.": [
+  "Yeni sifarişlər."
+ ],
+ "Новые по источнику": [
+  "Mənbə üzrə yeni"
+ ],
+ "Новые предложения наших партнёров появятся здесь.": [
+  "Tərəfdaşlarımızın yeni təklifləri burada görünəcək."
+ ],
+ "Новые предложения": [
+  "Son təkliflər"
+ ],
+ "Новые связи": [
+  "Yeni əlaqələr"
+ ],
+ "Новые": [
+  "Yeni"
+ ],
+ "Новый клиент создан": [
+  "Yeni müştəri yaradıldı"
+ ],
+ "Новый пароль пользователя (все его активные сессии будут отозваны)": [
+  "İstifadəçinin yeni şifrəsi (bütün aktiv sessiyalar ləğv olunacaq)"
+ ],
+ "Новый платёж поставщику": [
+  "Təchizatçıya yeni ödəniş"
+ ],
+ "Новый": [
+  "Yeni"
+ ],
+ "Новых": [
+  "Yeni"
+ ],
+ "Номер / Питание": [
+  "Otaq / Yemək"
+ ],
+ "Номер добавлен": [
+  "Nömrə əlavə olundu"
+ ],
+ "Номер запроса": [
+  "Sorğu nömrəsi"
+ ],
+ "Номер не определён": [
+  "Nömrə müəyyən edilmədi"
+ ],
+ "Номер паспорта": [
+  "Pasport nömrəsi",
+  "Passport nömrəsi"
+ ],
+ "Номер привязан": [
+  "Nömrə bağlandı"
+ ],
+ "Номер собеседника, например +994501234567": [
+  "Danışanın nömrəsi, məsələn +994501234567"
+ ],
+ "Номер счёта": [
+  "Hesab nömrəsi"
+ ],
+ "Номер телефона соответствует нескольким клиентам — обратитесь в поддержку.": [
+  "Telefon nömrəsi bir neçə müştəriyə uyğundur — dəstəklə əlaqə saxlayın."
+ ],
+ "Номер телефона указан неверно.": [
+  "Telefon nömrəsi yanlışdır."
+ ],
+ "Номер телефона": [
+  "Telefon nömrəsi"
+ ],
+ "Номер": [
+  "Otaq",
+  "Nömrə",
+  "Kod"
+ ],
+ "Номера WhatsApp": [
+  "WhatsApp nömrələri"
+ ],
+ "Номеров пока нет": [
+  "Hələ nömrə yoxdur"
+ ],
+ "Номеров": [
+  "Otaq sayı"
+ ],
+ "Нормы багажа": [
+  "Baqaj normaları"
+ ],
+ "Ночей": [
+  "Gecə sayı",
+  "Gecə"
+ ],
+ "Ночи": [
+  "Gecə"
+ ],
+ "Ночи: от {min} до {max}": [
+  "Gecələr: {min}–{max}"
+ ],
+ "Нужно уточнение": [
+  "Dəqiqləşdirmə tələb olunur"
+ ],
+ "О бизнесе": [
+  "Biznes haqqında"
+ ],
+ "О продукте": [
+  "Məhsul haqqında"
+ ],
+ "ОБНОВЛЕНИЕ КАТАЛОГА": [
+  "KATALOQUN YENİLƏNMƏSİ"
+ ],
+ "ОК": [
+  "OK"
+ ],
+ "ОПЕРАЦИИ": [
+  "ƏMƏLİYYATLAR"
+ ],
+ "Обзор финансов": [
+  "Maliyyə baxışı"
+ ],
+ "Обзор": [
+  "Ümumi baxış",
+  "İcmal"
+ ],
+ "Область": [
+  "Əhatə",
+  "Sahə"
+ ],
+ "Обнаружено": [
+  "Aşkar edildi"
+ ],
+ "Обновить список стран": [
+  "Ölkə siyahısını yenilə"
+ ],
+ "Обновить": [
+  "Yenilə"
+ ],
+ "Обновление каталога": [
+  "Kataloqun yenilənməsi"
+ ],
+ "Обновление услуг — Поставщики": [
+  "Xidmətlərin yenilənməsi — Təchizatçılar"
+ ],
+ "Обновление услуг": [
+  "Xidmətlərin yenilənməsi"
+ ],
+ "Обновления": [
+  "Yeniləmələr"
+ ],
+ "Обновлено": [
+  "Yeniləndi"
+ ],
+ "Обновлён": [
+  "Yeniləndi",
+  "Yenilənib"
+ ],
+ "Обработан": [
+  "İşlənib",
+  "Emal edilib"
+ ],
+ "Обработанные возвраты за период": [
+  "Dövr üçün emal olunmuş geri qaytarmalar"
+ ],
+ "Обработанные возвраты.": [
+  "Emal edilmiş geri qaytarmalar."
+ ],
+ "Обработать изменение": [
+  "Dəyişikliyi emal et"
+ ],
+ "Обработка возвратов": [
+  "Geri qaytarmaların emalı"
+ ],
+ "Обработка возобновлена": [
+  "Emal bərpa edildi"
+ ],
+ "Обработка и исполнение заказов": [
+  "Sifarişlərin emalı və icrası"
+ ],
+ "Обращение не найдено": [
+  "Müraciət tapılmadı"
+ ],
+ "Обращение создано": [
+  "Müraciət yaradıldı"
+ ],
+ "Обращение удалено": [
+  "Müraciət silindi"
+ ],
+ "Обращение": [
+  "Müraciət"
+ ],
+ "Обращений пока нет": [
+  "Hələ müraciət yoxdur"
+ ],
+ "Общая аналитика": [
+  "Ümumi analitika"
+ ],
+ "Общая информация": [
+  "Ümumi məlumat"
+ ],
+ "Общая стоимость продаж": [
+  "Satışların ümumi dəyəri"
+ ],
+ "Общее количество бронирований в глобальном scope.": [
+  "Qlobal əhatədə bronların ümumi sayı."
+ ],
+ "Общее количество бронирований, рассчитанное сервером в глобальном scope: рабочая область и общий период Operations Center. Значение приходит в aggregates серверного списка и не вычисляется на фронтенде. Клик сбрасывает фильтр статуса.": [
+  "Server tərəfindən qlobal əhatədə (iş sahəsi + Operations Center ümumi dövrü) hesablanan bronların ümumi sayı. Dəyər server siyahısının aggregates hissəsində gəlir və frontenddə hesablanmır. Klik status filtrini sıfırlayır."
+ ],
+ "Общее количество заказов в глобальном scope.": [
+  "Qlobal əhatədə sifarişlərin ümumi sayı."
+ ],
+ "Общее количество заказов, рассчитанное сервером в глобальном scope: рабочая область и общий период Operations Center. Значение приходит в aggregates серверного списка и не вычисляется на фронтенде. Клик очищает фильтры жизненного цикла и оплаты.": [
+  "Server tərəfindən qlobal əhatədə (iş sahəsi + Operations Center ümumi dövrü) hesablanan sifarişlərin ümumi sayı. Dəyər server siyahısının aggregates hissəsində gəlir və frontenddə hesablanmır. Klik lifecycle və ödəniş filtrlərini təmizləyir."
+ ],
+ "Общее количество заявок в текущем глобальном scope (рабочая область + период).": [
+  "Cari qlobal əhatədə (iş sahəsi + dövr) sorğuların ümumi sayı."
+ ],
+ "Общее количество заявок, рассчитанное сервером в глобальном scope: рабочая область и общий период Operations Center. Значение приходит с серверного KPI-эндпоинта и не вычисляется на фронтенде. Клик по карточке сбрасывает фильтр статуса и возвращает таблицу к полному списку.": [
+  "Server tərəfindən qlobal əhatədə hesablanan sorğuların ümumi sayı: iş sahəsi və Operations Center ümumi dövrü. Dəyər server KPI endpointindən gəlir və frontenddə hesablanmır. Karta klik status filtrini sıfırlayır və cədvəli tam siyahıya qaytarır."
+ ],
+ "Общее количество платежей в глобальном scope.": [
+  "Qlobal əhatədə ödənişlərin ümumi sayı."
+ ],
+ "Общее количество платежей, рассчитанное сервером в глобальном scope: рабочая область и общий период Operations Center. Значение приходит в aggregates и не вычисляется на фронтенде. Клик очищает все три table-only KPI-измерения: paymentStatus, refundStatus и currencyCard.": [
+  "Server tərəfindən qlobal əhatədə (iş sahəsi + Operations Center ümumi dövrü) hesablanan ödənişlərin ümumi sayı. Dəyər aggregates hissəsində gəlir və frontenddə hesablanmır. Klik hər üç table-only KPI ölçüsünü təmizləyir: paymentStatus, refundStatus və currencyCard."
+ ],
+ "Общение с клиентом": [
+  "Müştəri ilə əlaqə"
+ ],
+ "Общие данные": [
+  "Ümumi məlumatlar"
+ ],
+ "Общие понятия": [
+  "Ümumi anlayışlar"
+ ],
+ "Общий номер": [
+  "Ümumi nömrə"
+ ],
+ "Общий период Operations Center (Header Period)": [
+  "Operations Center ümumi dövrü (Header Period)"
+ ],
+ "Общий": [
+  "Ümumi"
+ ],
+ "Объект": [
+  "Obyekt"
+ ],
+ "Объектов": [
+  "Obyektlər"
+ ],
+ "Объём платежей за период": [
+  "Dövr üçün ödəniş həcmi"
+ ],
+ "Объём платежей": [
+  "Ödəniş həcmi"
+ ],
+ "Объём предстоящих": [
+  "Gələcək həcm"
+ ],
+ "Обязательно, 1–255 символов": [
+  "Məcburi, 1–255 simvol"
+ ],
+ "Обязательно": [
+  "Mütləq"
+ ],
+ "Обязательное поле": [
+  "Məcburi sahə"
+ ],
+ "Обязательства перед поставщиками, возникшие после подтверждения брони.": [
+  "Bron təsdiqləndikdən sonra yaranan təchizatçı öhdəlikləri."
+ ],
+ "Обязательства поставщиков": [
+  "Təchizatçı öhdəlikləri"
+ ],
+ "Обязательство (SBO-…)": [
+  "Öhdəlik (SBO-…)"
+ ],
+ "Обязательство": [
+  "Öhdəlik"
+ ],
+ "Ограниченное количество мест": [
+  "Məhdud sayda yer"
+ ],
+ "Одобрен": [
+  "Təsdiqlənib"
+ ],
+ "Одобренные возвраты.": [
+  "Təsdiqlənmiş geri qaytarmalar."
+ ],
+ "Одобрено": [
+  "Təsdiqləndi",
+  "Təsdiqlənib"
+ ],
+ "Одобрить бренд": [
+  "Brendi təsdiqlə"
+ ],
+ "Одобрить псевдоним": [
+  "Ləqəbi təsdiqlə"
+ ],
+ "Одобрить": [
+  "Təsdiqlə"
+ ],
+ "Ожидаем оплату": [
+  "Ödəniş gözləyirik"
+ ],
+ "Ожидаем первую оплату": [
+  "İlk ödənişi gözləyirik"
+ ],
+ "Ожидаемая маржа (AZN)": [
+  "Gözlənilən marja (AZN)"
+ ],
+ "Ожидаемое GMV": [
+  "Gözlənilən GMV"
+ ],
+ "Ожидаемый доход": [
+  "Gözlənilən gəlir"
+ ],
+ "Ожидает данные": [
+  "Məlumat gözləyir"
+ ],
+ "Ожидает обработки": [
+  "Emal gözlənilir"
+ ],
+ "Ожидает подтверждения": [
+  "Təsdiq gözləyir",
+  "Təsdiq gözlənilir"
+ ],
+ "Ожидает утверждения": [
+  "Təsdiq gözləyir"
+ ],
+ "Ожидает": [
+  "Gözləyir",
+  "Gözlənilir"
+ ],
+ "Ожидается туристов: {n}": [
+  "Gözlənilən səyahətçi: {n}"
+ ],
+ "Ожидание (внутр.)": [
+  "Gözlənilir (daxili)"
+ ],
+ "Ожидание данных": [
+  "Məlumat gözlənilir"
+ ],
+ "Ожидание клиента": [
+  "Müştəri gözlənilir"
+ ],
+ "Ожидание партнёра": [
+  "Tərəfdaş gözlənilir"
+ ],
+ "Ожидание подтверждения": [
+  "Təsdiq gözlənilir",
+  "Təsdiq gözləyən"
+ ],
+ "Ожидание сканирования…": [
+  "Skan gözlənilir…"
+ ],
+ "Ожидание": [
+  "Gözləmə"
+ ],
+ "Ожидать данные": [
+  "Məlumat gözlə"
+ ],
+ "Ожидают возврата": [
+  "Geri qaytarma gozleyir",
+  "Geri qaytarma gözləyir"
+ ],
+ "Ожидают обработки возвраты": [
+  "Geri qaytarma gözləyir"
+ ],
+ "Ожидают подтверждения": [
+  "Təsdiq gözləyən",
+  "Təsdiq gözləyir"
+ ],
+ "Ожидают поставщика": [
+  "Təchizatçı gözləyir"
+ ],
+ "Ожидают решения": [
+  "Qərar gözləyir"
+ ],
+ "Ожидают": [
+  "Gözləyir"
+ ],
+ "Ожидаются данные туристов": [
+  "Sərnişin məlumatları gözlənilir"
+ ],
+ "Окончание услуги": [
+  "Xidmətin bitməsi"
+ ],
+ "Окончание": [
+  "Son"
+ ],
+ "Окончательно закрыто": [
+  "Yekun bağlanmış"
+ ],
+ "Онбординг и управление партнёрами": [
+  "Onboarding və tərəfdaş idarəsi"
+ ],
+ "Онлайн": [
+  "Onlayn"
+ ],
+ "Оперативный обзор, KPI и ключевые события": [
+  "Əməliyyat icmalı, KPI və açar hadisələr"
+ ],
+ "Оператор Иванов": [
+  "Operator İvanov"
+ ],
+ "Оператор": [
+  "Operator"
+ ],
+ "Операции": [
+  "Əməliyyatlar"
+ ],
+ "Операционная деятельность": [
+  "Əməliyyat fəaliyyəti"
+ ],
+ "Операционные статусы": [
+  "Operativ vəziyyətlər"
+ ],
+ "Описание бизнеса": [
+  "Biznes təsviri"
+ ],
+ "Описание отсутствует.": [
+  "Təsvir yoxdur."
+ ],
+ "Описание": [
+  "Təsvir"
+ ],
+ "Оплата выполнена": [
+  "Ödəniş uğurla"
+ ],
+ "Оплата за заказ": [
+  "Sifariş üçün ödəniş"
+ ],
+ "Оплата инициирована": [
+  "Ödəniş başladıldı"
+ ],
+ "Оплата клиента": [
+  "Müştəri ödənişi"
+ ],
+ "Оплата немедленно": [
+  "Dərhal ödəniş"
+ ],
+ "Оплата получена": [
+  "Ödəniş qəbul edildi",
+  "Ödəniş alınıb"
+ ],
+ "Оплата поставщику": [
+  "Təchizatçıya ödəniş"
+ ],
+ "Оплата создана и ожидает подтверждения финансистом.": [
+  "Ödəniş yaradılıb və maliyyə tərəfindən təsdiq gözləyir."
+ ],
+ "Оплата": [
+  "Ödəniş"
+ ],
+ "Оплачен частично": [
+  "Qismən ödənilib"
+ ],
+ "Оплачен": [
+  "Ödənilib"
+ ],
+ "Оплачено клиентом": [
+  "Müştəri ödəyib"
+ ],
+ "Оплачено по GMV": [
+  "Ödənilmiş GMV"
+ ],
+ "Оплачено поставщикам": [
+  "Təchizatçılara ödənilib"
+ ],
+ "Оплачено поставщику": [
+  "Təchizatçıya ödənilib"
+ ],
+ "Оплачено": [
+  "Ödənilib",
+  "Ödənildi"
+ ],
+ "Оплачено: {date}": [
+  "Ödənildi: {date}"
+ ],
+ "Оповещения": [
+  "Bildirişlər"
+ ],
+ "Определяем поставщиков направления…": [
+  "İstiqamət üzrə təchizatçılar müəyyən edilir…"
+ ],
+ "Опубликован": [
+  "Dərc edilib"
+ ],
+ "Опубликованные услуги появятся после модерации": [
+  "Dərc olunmuş xidmətlər moderasiyadan sonra görünəcək"
+ ],
+ "Опубликованные услуги": [
+  "Dərc olunmuş xidmətlər",
+  "Dərc olunmus xidmetler"
+ ],
+ "Опубликовано": [
+  "Dərc olunub",
+  "Dərc edilib"
+ ],
+ "Опубликованы без настроенной доступности": [
+  "Tənzimlənmiş əlçatanlıq olmadan dərc olunub"
+ ],
+ "Опубликованы более 30 дней без продаж": [
+  "30 gündən çoxdur satılmadan dərc olunub"
+ ],
+ "Опубликованы недавно": [
+  "Yeni dərc olunub"
+ ],
+ "Опубликованы с настроенной доступностью": [
+  "Tənzimlənmiş əlçatanlıqla dərc olunub"
+ ],
+ "Опубликовать": [
+  "Dərc et"
+ ],
+ "Опционально": [
+  "Seçim"
+ ],
+ "Основная роль": [
+  "Əsas rol"
+ ],
+ "Основное фото услуги": [
+  "Xidmətin əsas şəkli"
+ ],
+ "Основной наблюдаемый фактор": [
+  "Əsas müşahidə olunan amil"
+ ],
+ "Основной номер обслуживается и через legacy-эндпоинты страницы выше.": [
+  "Əsas nömrə yuxarıdakı legacy endpointlər üzərindən də idarə olunur."
+ ],
+ "Основной номер": [
+  "Əsas nömrə"
+ ],
+ "Основной процесс": [
+  "Əsas proses"
+ ],
+ "Оставить A, слить B": [
+  "A saxla, B birləşdir"
+ ],
+ "Оставить B, слить A": [
+  "B saxla, A birləşdir"
+ ],
+ "Осталось": [
+  "Qalıq"
+ ],
+ "Остановить": [
+  "Dayandır"
+ ],
+ "Остановка продаж": [
+  "Satış dayandırılıb"
+ ],
+ "Остаток к оплате": [
+  "Ödəniş qalığı",
+  "Ödəniləcək qalıq",
+  "Ödənilməmiş qalıq"
+ ],
+ "Остаток поставщику": [
+  "Təchizatçıya qalıq"
+ ],
+ "Остаток": [
+  "Qalıq"
+ ],
+ "Ответ поставщика": [
+  "Təchizatçının cavabı"
+ ],
+ "Ответил": [
+  "Cavab verdi"
+ ],
+ "Ответственный менеджер": [
+  "Məsul menecer"
+ ],
+ "Ответственный": [
+  "Məsul"
+ ],
+ "Отели, туры, экскурсии, трансферы и другие услуги для путешествий — в одном месте. Планируйте и бронируйте всё необходимое в TravelHub.": [
+  "Otellər, turlar, ekskursiyalar, transferlər və digər səyahət xidmətləri — bir yerdə. TravelHub-da lazım olan hər şeyi planlaşdırın və bron edin."
+ ],
+ "Отели": [
+  "Otellər"
+ ],
+ "Отель A": [
+  "Otel A"
+ ],
+ "Отель B": [
+  "Otel B"
+ ],
+ "Отель": [
+  "Otel"
+ ],
+ "Отказать": [
+  "Rədd etmək"
+ ],
+ "Отклонена": [
+  "Rədd edilib"
+ ],
+ "Отклонение": [
+  "İmtina"
+ ],
+ "Отклонено Booking Center": [
+  "Booking Center tərəfindən rədd edilib"
+ ],
+ "Отклонено поставщиком": [
+  "Təchizatçı rədd edib",
+  "Təchizatçı tərəfindən rədd edildi"
+ ],
+ "Отклонено": [
+  "Rədd edildi",
+  "İmtina edildi",
+  "Rədd edilib"
+ ],
+ "Отклонены": [
+  "Rədd edilib"
+ ],
+ "Отклонить бронь": [
+  "Rezervasiyanı rədd et"
+ ],
+ "Отклонить заявку": [
+  "Müraciəti rədd et"
+ ],
+ "Отклонить отмену": [
+  "Ləğvi rədd et"
+ ],
+ "Отклонить": [
+  "Rədd et"
+ ],
+ "Отклонён": [
+  "Rədd edilib"
+ ],
+ "Отклонённые заявки.": [
+  "Rədd edilmiş sorğular."
+ ],
+ "Отключено": [
+  "Qoşulmayıb"
+ ],
+ "Отключить": [
+  "Qopart"
+ ],
+ "Откройте WhatsApp на телефоне → Настройки → Связанные устройства → Связать устройство и отсканируйте код.": [
+  "WhatsApp-da → Tənzimləmələr → Bağlı cihazlar → Cihaz bağla və QR-ı skan edin."
+ ],
+ "Открыт": [
+  "Açıq"
+ ],
+ "Открыто": [
+  "Açıq"
+ ],
+ "Открытые": [
+  "Açıq"
+ ],
+ "Открытых": [
+  "Açıq"
+ ],
+ "Открыть WhatsApp Inbox": [
+  "WhatsApp Gələnlər qutusunu aç"
+ ],
+ "Открыть бронирования": [
+  "Bronları aç"
+ ],
+ "Открыть в Реестре продаж": [
+  "Satış reyestrində aç"
+ ],
+ "Открыть возвраты": [
+  "Geri qaytarmaları aç"
+ ],
+ "Открыть заказы": [
+  "Sifarişləri aç"
+ ],
+ "Открыть календарь": [
+  "Təqvimi aç"
+ ],
+ "Открыть карточку сделки →": [
+  "Sövdə kartını aç →"
+ ],
+ "Открыть клиента": [
+  "Müştərini aç"
+ ],
+ "Открыть платежи": [
+  "Ödənişləri aç"
+ ],
+ "Открыть предстоящие": [
+  "Gələcəkləri aç"
+ ],
+ "Открыть услуги": [
+  "Xidmətləri aç"
+ ],
+ "Открыть": [
+  "Aç"
+ ],
+ "Откуда": [
+  "Haradan"
+ ],
+ "Отмен": [
+  "Ləğv edilmələr"
+ ],
+ "Отмена запрошена": [
+  "Ləğv tələb olunub"
+ ],
+ "Отмена из реестра платежей": [
+  "Ödənişlər reyestrindən ləğv"
+ ],
+ "Отмена согласована": [
+  "Ləğv təsdiqlənib"
+ ],
+ "Отмена": [
+  "Ləğv et",
+  "Ləğvetmə",
+  "Ləğv",
+  "Ləğv etmək",
+  "İmtina",
+  "Lığv et"
+ ],
+ "Отмена…": [
+  "Ləğv edilir…"
+ ],
+ "Отменена клиентом": [
+  "Müştəri ləğv etdi",
+  "Müştəri tərəfindən ləğv edilib"
+ ],
+ "Отменена": [
+  "Ləğv edilib"
+ ],
+ "Отменено бронирований": [
+  "Ləğv edilmiş rezervasiyalar"
+ ],
+ "Отменено": [
+  "Ləğv edilib",
+  "Ləğv edildi"
+ ],
+ "Отменено/отклонено": [
+  "Ləğv edilib/rədd edilib"
+ ],
+ "Отменены клиентом": [
+  "Müştəri tərəfindən ləğv"
+ ],
+ "Отменить бронь": [
+  "Rezervasiyanı ləğv et"
+ ],
+ "Отменить заказ": [
+  "Sifarişi ləğv et"
+ ],
+ "Отменить заказ? Действие терминально.": [
+  "Sifarişi ləğv etmək? Bu, son əməliyyatdır."
+ ],
+ "Отменить заявку": [
+  "Müraciəti ləğv et"
+ ],
+ "Отменить несохранённые изменения?": [
+  "Saxlanılmamış dəyişikliklər ləğv edilsin?"
+ ],
+ "Отменить платёж": [
+  "Ödənişi ləğv et"
+ ],
+ "Отменить": [
+  "Ləğv et"
+ ],
+ "Отмены (7 дн.)": [
+  "Ləğvetmələr (7 gun)"
+ ],
+ "Отменён и закрыт": [
+  "Ləğv edilib və bağlanıb"
+ ],
+ "Отменён": [
+  "Ləğv edilib"
+ ],
+ "Отменённые брони": [
+  "Ləğv edilmiş rezervasiyalar"
+ ],
+ "Отменённые бронирования.": [
+  "Ləğv edilmiş bronlar."
+ ],
+ "Отменённые заказы": [
+  "Ləğv edilmiş sifarişlər"
+ ],
+ "Отменённые заказы.": [
+  "Ləğv edilmiş sifarişlər."
+ ],
+ "Отменённые и отклонённые записи, а не незавершённые этапы.": [
+  "Ləğv edilmiş və rədd edilmiş qeydlər, tamamlanmamış mərhələlər deyil."
+ ],
+ "Отменённые платежи.": [
+  "Ləğv edilmiş ödənişlər."
+ ],
+ "Отменённые продажи": [
+  "Ləğv edilmiş satışlar"
+ ],
+ "Отменённые": [
+  "Ləğv edilmiş"
+ ],
+ "Отменённых заказов": [
+  "Ləğv edilmiş sifarişlər"
+ ],
+ "Отметить проблему": [
+  "Problem qeyd et"
+ ],
+ "Отправить заявку": [
+  "Sorğu göndər"
+ ],
+ "Отправить на бронь": [
+  "Rezervasiyaya göndər"
+ ],
+ "Отправить на проверку": [
+  "Yoxlamaya göndər"
+ ],
+ "Отправить": [
+  "Göndər"
+ ],
+ "Отправка...": [
+  "Göndərilir..."
+ ],
+ "Отправка…": [
+  "Göndərilir…"
+ ],
+ "Отправлен в бронирование": [
+  "Bronlaşdırmaya göndərilib"
+ ],
+ "Отправлен на согласование": [
+  "Razılaşdırmaya göndərilib"
+ ],
+ "Отправлен поставщику": [
+  "Təchizatçıya göndərilib"
+ ],
+ "Отправлено": [
+  "Göndərilib",
+  "Göndərildi"
+ ],
+ "Отправляется": [
+  "Göndərilir"
+ ],
+ "Отступ секций": [
+  "Bölmələr arası məsafə"
+ ],
+ "Отсутствую": [
+  "Yoxdur"
+ ],
+ "Отчество": [
+  "Ata adı"
+ ],
+ "Отчёт об обновлении списка стран": [
+  "Ölkə siyahısının yenilənmə hesabatı"
+ ],
+ "Отчёт только по справочнику стран. Цены и карточки услуг он не меняет — для этого нужен preview и подтверждение.": [
+  "Hesabat yalnız ölkə məlumat kitabı haqqındadır. Qiymətləri və xidmət kartlarını dəyişmir — bunun üçün preview və təsdiq lazımdır."
+ ],
+ "Офис": [
+  "Ofis"
+ ],
+ "Официальное подтверждение обстоятельств": [
+  "Halların rəsmi təsdiqi"
+ ],
+ "Оформите запрос. После создания он появится в Реестре продаж.": [
+  "Sorğunu rəsmiləşdirin. Yaradıldıqdan sonra Satış reyestrində görünəcək."
+ ],
+ "Оформить заказ": [
+  "Sifarişi rəsmiləşdir"
+ ],
+ "Оформить запрос": [
+  "Sorış yaratmaq",
+  "Sorğu göndər"
+ ],
+ "Оформление бронирования и кабинет покупателя появятся в следующих шагах.": [
+  "Bronlaşdırma və alıcı kabineti növbəti addımlarda olacaq."
+ ],
+ "Оформляем...": [
+  "Rəsmiləşdirilir..."
+ ],
+ "Очередь onboarding-заявок (не Product moderation)": [
+  "Onbordinq müraciət növbəsi"
+ ],
+ "Очередь предложений публичной идентичности (не Product moderation)": [
+  "İctimai kimlik təklifləri növbəsi (Product moderasiyası deyil)"
+ ],
+ "Очередь пуста": [
+  "Növbə boşdur"
+ ],
+ "Очередь решений": [
+  "Qərar növbəsi"
+ ],
+ "Очередь": [
+  "Növbə"
+ ],
+ "Очистить период": [
+  "Dövrü təmizlə"
+ ],
+ "Очистить поиск": [
+  "Axtarışı təmizlə"
+ ],
+ "Очистить": [
+  "Təmizlə"
+ ],
+ "Ошибка (повтор)": [
+  "Xəta (təkrar)"
+ ],
+ "Ошибка выполнения действия": [
+  "Əməliyyat xətası"
+ ],
+ "Ошибка загрузки активности": [
+  "Fəaliyyət yüklənmə xətası"
+ ],
+ "Ошибка загрузки аналитики": [
+  "Analitika yüklənmə xətası"
+ ],
+ "Ошибка загрузки тренда": [
+  "Trend yükləmə xətası"
+ ],
+ "Ошибка загрузки": [
+  "Yükləmə xətası"
+ ],
+ "Ошибка обновления": [
+  "Yenilənmə xətası"
+ ],
+ "Ошибка поиска": [
+  "Axtarış xətası"
+ ],
+ "Ошибка проверки данных": [
+  "Məlumat yoxlanışı xətası"
+ ],
+ "Ошибка расчёта влияния": [
+  "Təsir hesablama xətası"
+ ],
+ "Ошибка создания примечания": [
+  "Qeyd yaratmaq xətası"
+ ],
+ "Ошибка сохранения": [
+  "Saxlama xətası"
+ ],
+ "Ошибка сохранения: {msg}": [
+  "Saxlama xətası: {msg}"
+ ],
+ "Ошибка экспорта": [
+  "İxrac xətası"
+ ],
+ "Ошибка": [
+  "Xəta"
+ ],
+ "Ошибки": [
+  "Xətalar"
+ ],
+ "ПАРТНЁРСКАЯ СЕТЬ": [
+  "TƏRƏFDAŞ ŞƏBƏKƏSİ"
+ ],
+ "Параметр не поддерживается": [
+  "Parametr dəstəklənmir"
+ ],
+ "Параметры поездки": [
+  "Səfər parametrləri"
+ ],
+ "Пароли не совпадают": [
+  "Şifrələr uyğun gəlmir"
+ ],
+ "Пароль * (мин. 8)": [
+  "Şifrə * (min. 8)"
+ ],
+ "Пароль должен быть не короче 8 символов": [
+  "Şifrə ən azı 8 simvol olmalıdır"
+ ],
+ "Пароль": [
+  "Şifrə"
+ ],
+ "Партнёр одобрен": [
+  "Tərəfdaş təsdiqləndi"
+ ],
+ "Партнёр": [
+  "Tərəfdaş"
+ ],
+ "Партнёр-продавец": [
+  "Satıcı tərəfdaş"
+ ],
+ "Партнёров пока нет": [
+  "Hələ tərəfdaş yoxdur"
+ ],
+ "Партнёров": [
+  "Tərəfdaşlar"
+ ],
+ "Партнёрские связи": [
+  "Tərəfdaş əlaqələri"
+ ],
+ "Партнёрских связей нет": [
+  "Tərəfdaş əlaqəsi yoxdur"
+ ],
+ "Партнёры (онбординг)": [
+  "Tərəfdaşlar (onboarding)"
+ ],
+ "Партнёры Marketplace": [
+  "Marketplace Tərəfdaşları"
+ ],
+ "Партнёры Storefront": [
+  "Storefront Tərəfdaşları",
+  "Storefront tərəfdaşları"
+ ],
+ "Партнёры": [
+  "Tərəfdaşlar"
+ ],
+ "Паспорт истекает вскоре после окончания поездки — проверьте данные": [
+  "Passport səyahətin bitdikdən qısa müddət sonra bitir — məlumatları yoxlayın"
+ ],
+ "Паспорт": [
+  "Pasport"
+ ],
+ "Пассажиры": [
+  "Sərnişinlər",
+  "Sərniştlər"
+ ],
+ "Первый": [
+  "Birinci"
+ ],
+ "Перевести в": [
+  "Keçir"
+ ],
+ "Перевести": [
+  "Keçir"
+ ],
+ "Передан в Booking": [
+  "Booking-ə ötürüldü"
+ ],
+ "Передать в Booking": [
+  "Booking-ə ötür"
+ ],
+ "Перелет обратно": [
+  "Geri reys"
+ ],
+ "Перелет туда": [
+  "Gıliş reysi"
+ ],
+ "Переназначения": [
+  "Yenidən təyinat"
+ ],
+ "Переплата": [
+  "Artıq ödəniş"
+ ],
+ "Переподключение": [
+  "Yenidən qoşulur"
+ ],
+ "Перетаскивайте для изменения порядка. Клавиша Enter для переупорядочивания.": [
+  "Sıralamaq üçün sürükləyin. Enter düyməsi ilə dəyişin."
+ ],
+ "Перетащить": [
+  "Daşı",
+  "Sürüklə"
+ ],
+ "Период из аналитики": [
+  "Analitikadan dövr"
+ ],
+ "Период": [
+  "Dövr"
+ ],
+ "Период:": [
+  "Dövr:"
+ ],
+ "Персонал платформы (роль из матрицы RBAC)": [
+  "Platform personalı (RBAC matrisindən rol)"
+ ],
+ "Персональная витрина для ваших услуг. Представьте свой бизнес путешественникам в лучшем виде.": [
+  "Xidmətləriniz üçün şəxsi vitrin. Səyahətçilərə biznesinizi ən yaxşı şəkildə təqdim edin."
+ ],
+ "Персональный layout временно недоступен. Показан безопасный read-only режим.": [
+  "Şəxsi layout müvəqqəti olaraq əlçatan deyil. Təhlükəsiz read-only rejim göstərilir."
+ ],
+ "Письмо поставщика об отмене бронирования": [
+  "Təchizatçının rezervasiyanın ləğvi barədə məktubu"
+ ],
+ "Питание": [
+  "Yemək",
+  "Qidalanma"
+ ],
+ "План": [
+  "Plan"
+ ],
+ "Платежей клиента нет": [
+  "Müştəri ödənişləri yoxdur"
+ ],
+ "Платежей не найдено": [
+  "Ödəniş tapılmadı"
+ ],
+ "Платежей нет": [
+  "Ödəniş yoxdur"
+ ],
+ "Платежей пока нет": [
+  "Hələ ödəniş yoxdur"
+ ],
+ "Платежей пока нет. Зарегистрируйте первый платёж.": [
+  "Hələ ödəniş yoxdur. İlk ödənişi qeyd edin."
+ ],
+ "Платежей": [
+  "Ödənişlər"
+ ],
+ "Платежи и возвраты": [
+  "Ödənişlər və qaytarmalar"
+ ],
+ "Платежи клиента": [
+  "Müştəri ödənişləri"
+ ],
+ "Платежи клиентов": [
+  "Müştəri ödənişləri"
+ ],
+ "Платежи поставщикам": [
+  "Təchizatçılara ödənişlər"
+ ],
+ "Платежи — текущая финансовая capability с зоной ответственности Finance (не Finance Center).": [
+  "Ödənişlər — Finance məsuliyyəti olan cari maliyyə imkanı (Finance Center deyil)."
+ ],
+ "Платежи, ожидающие обработки.": [
+  "Emalı gözləyən ödənişlər."
+ ],
+ "Платежи": [
+  "Ödənişlər"
+ ],
+ "Платформа": [
+  "Platforma"
+ ],
+ "Платёж {code} зарегистрирован. Подтвердите исполнение после перевода.": [
+  "{code} ödənişi qeydə alındı. Köçürmədən sonra icranı təsdiqləyin."
+ ],
+ "Платёж {code} отменён (со сторно распределений).": [
+  "{code} ödənişi ləğv edildi (bölgülər geri qaytarıldı)."
+ ],
+ "Платёж {code} подтверждён: обязательства обновлены.": [
+  "{code} ödənişi təsdiqləndi: öhdəliklər yeniləndi."
+ ],
+ "Платёж зачислен": [
+  "Ödəniş qəbul edildi"
+ ],
+ "Платёж клиента изменён": [
+  "Müştəri ödənişi dəyişdirilib"
+ ],
+ "Платёж клиента": [
+  "Müştəri ödənişi"
+ ],
+ "Платёж не распределён — средства не считаются оплатой обязательств.": [
+  "Ödəniş bölünməyib — vəsait öhdəlik ödənişi sayılmır."
+ ],
+ "Платёж поставщику": [
+  "Təchizatçıya ödəniş"
+ ],
+ "Платёж создан": [
+  "Ödəniş yaradıldı"
+ ],
+ "Платёж успешно создан": [
+  "Ödəniş uğurla yaradıldı"
+ ],
+ "Платёж": [
+  "Ödəniş"
+ ],
+ "Платёжное поручение поставщику": [
+  "Təchizatçıya ödəniş tapşırığı"
+ ],
+ "По вашему запросу предложений не найдено.": [
+  "Sorğunuza uyğun təklif tapılmadı."
+ ],
+ "По вине Navitravel": [
+  "Navitravel-in günahı ilə"
+ ],
+ "По вине поставщика": [
+  "Təchizatçının günahı ilə"
+ ],
+ "По вине туриста": [
+  "Turistin günahı ilə"
+ ],
+ "По возрастанию": [
+  "Artan"
+ ],
+ "По дате завершения услуги": [
+  "Xidmətin tamamlanma tarixinə görə"
+ ],
+ "По дате закрытия сделки": [
+  "Sövdənin bağlanma tarixinə görə"
+ ],
+ "По заданным фильтрам результатов нет": [
+  "Seçilmiş filtrlər üzrə nəticə yoxdur"
+ ],
+ "По убыванию": [
+  "Azalan"
+ ],
+ "По этому номеру вы входите на сайт. Смена — через поддержку.": [
+  "Bu nömrə ilə sayta daxil olursunuz. Dəyişmək üçün dəstəyə müraciət edin."
+ ],
+ "По": [
+  "Dək",
+  "Qədər",
+  "-ə qədər",
+  "Bitiş",
+  "To"
+ ],
+ "Повторите пароль": [
+  "Şifrəni təkrarlayın"
+ ],
+ "Повторить проверку": [
+  "Yoxlamı təkrarla"
+ ],
+ "Повторить": [
+  "Yenidən cəhd et",
+  "Yenidən cəhd edin",
+  "Təkrar cəhd"
+ ],
+ "Подать заявку": [
+  "Müraciət göndərmək",
+  "Müraciət göndər"
+ ],
+ "Подбор номера": [
+  "Otaq seçimi"
+ ],
+ "Подбор тура": [
+  "Tur seçimi"
+ ],
+ "Подвал": [
+  "Alt bilgi"
+ ],
+ "Подготовить запрос": [
+  "Sorğunu hazırla"
+ ],
+ "Подготовить": [
+  "Hazırla"
+ ],
+ "Подготовка запроса": [
+  "Sorğu hazırlanır"
+ ],
+ "Подготовка заявки": [
+  "Sorğu hazırlanır"
+ ],
+ "Поддержка": [
+  "Dəstək"
+ ],
+ "Подзаголовок": [
+  "Alt başlıq"
+ ],
+ "Подключение WhatsApp-аккаунта компании через QR": [
+  "Şirkət WhatsApp hesabını QR ilə bağlama"
+ ],
+ "Подключение": [
+  "Qoşulur"
+ ],
+ "Подключение/отключение сессии требует права whatsapp.session.admin": [
+  "Bağlanma/icazə whatsapp.session.admin tələb edir"
+ ],
+ "Подключено": [
+  "Qoşulub"
+ ],
+ "Подключить через QR-код": [
+  "QR-kod ilə bağla"
+ ],
+ "Подключить": [
+  "Bağla"
+ ],
+ "Подключён": [
+  "Qoşulub"
+ ],
+ "Подключённый WhatsApp-аккаунт": [
+  "Bağlı WhatsApp hesabı"
+ ],
+ "Подписки Storefront": [
+  "Storefront abunəlikləri"
+ ],
+ "Подписчик отписался (STOP) — отправка заблокирована": [
+  "Abunəçi imtina etdi (STOP) — göndəriş bloklanıb"
+ ],
+ "Подробнее": [
+  "Ətraflı"
+ ],
+ "Подробное определение": [
+  "Ətraflı tərif"
+ ],
+ "Подтв. цена": [
+  "Təsdiq qiyməti"
+ ],
+ "Подтвердить бронирование": [
+  "Rezervi təsdiqlə"
+ ],
+ "Подтвердить бронь": [
+  "Rezervasiyanı təsdiqlə"
+ ],
+ "Подтвердить данные туристов": [
+  "Turist məlumatlarını təsdiqlə"
+ ],
+ "Подтвердить заказ": [
+  "Sifarişi təsdiqlə"
+ ],
+ "Подтвердить исполнение": [
+  "İcranı təsdiqlə"
+ ],
+ "Подтвердить обновление": [
+  "Yenilənməni təsdiqlə"
+ ],
+ "Подтвердить оплату": [
+  "Ödənişi təsdiqlə"
+ ],
+ "Подтвердить цену": [
+  "Qiyməti təsdiqlə"
+ ],
+ "Подтвердить": [
+  "Təsdiqlə",
+  "Təsdiq et"
+ ],
+ "Подтверждающие документы": [
+  "Təsdiqedici sənədlər"
+ ],
+ "Подтверждена": [
+  "Təsdiqlənib"
+ ],
+ "Подтверждение…": [
+  "Təsdiqlənir…"
+ ],
+ "Подтверждения поставщика": [
+  "Təchizatçı təsdiqləri"
+ ],
+ "Подтверждено бронирований": [
+  "Təsdiqlənmiş rezervasiyalar"
+ ],
+ "Подтверждено поставщиком": [
+  "Təchizatçı tərəfindən təsdiqlənib"
+ ],
+ "Подтверждено финально": [
+  "Son təsdiq"
+ ],
+ "Подтверждено": [
+  "Təsdiqlənib"
+ ],
+ "Подтверждены": [
+  "Təsdiqlənib"
+ ],
+ "Подтверждён": [
+  "Təsdiqlənib"
+ ],
+ "Подтверждённые бронирования": [
+  "Təsdiqlənmiş bronlar"
+ ],
+ "Подтверждённые бронирования.": [
+  "Təsdiqlənmiş bronlar."
+ ],
+ "Подтверждённые заявки.": [
+  "Təsdiqlənmiş sorğular."
+ ],
+ "Подходящих предложений не найдено": [
+  "Uyğun təklif tapılmadı"
+ ],
+ "Поездка": [
+  "Səfər"
+ ],
+ "Пожалуйста, введите корректный адрес электронной почты.": [
+  "Zəhmət olmasa, düzgün e-poçt ünvanı daxil edin."
+ ],
+ "Позиции заказа": [
+  "Sifariş mövqeləri"
+ ],
+ "Позиции": [
+  "Mövqelər"
+ ],
+ "Поиск номера": [
+  "Otaq axtarışı"
+ ],
+ "Поиск отелей, туров, экскурсий и услуг…": [
+  "Otellər, turlar, ekskursiyalar və xidmətlər üzrə axtarış…"
+ ],
+ "Поиск отеля": [
+  "Otel axtarışı"
+ ],
+ "Поиск по email, имени, коду…": [
+  "E-poçt, ad, kod üzrə axtarış…"
+ ],
+ "Поиск по имени, телефону или email": [
+  "Ad, telefon və ya e-poçtla axtar"
+ ],
+ "Поиск по коду или названию…": [
+  "Kod və ya ad üzrə axtarış…"
+ ],
+ "Поиск по коду, референсу, заказу…": [
+  "Kod, referens, sifariş axtarışı…"
+ ],
+ "Поиск по названию или коду…": [
+  "Ad və ya kod ilə axtar…"
+ ],
+ "Поиск по названию отеля": [
+  "Otel adına görə axtar"
+ ],
+ "Поиск по названию, описанию…": [
+  "Ad və təsvir üzrə axtar…"
+ ],
+ "Поиск по номеру/коду (заявка, заказ, бронь), ФИО клиента или телефону": [
+  "Nömrə/kod (müraciət, sifariş, rezervasiya), müştərinin adı və ya telefonu ilə axtarış"
+ ],
+ "Поиск по справке": [
+  "Kömək axtarışı"
+ ],
+ "Поиск по справке…": [
+  "Kömək axtarışı…"
+ ],
+ "Поиск путешествия": [
+  "Səyahət axtarışı"
+ ],
+ "Поиск услуг": [
+  "Xidmət axtarışı"
+ ],
+ "Поиск услуг…": [
+  "Xidmət axtar…"
+ ],
+ "Поиск": [
+  "Axtar",
+  "Axtarış"
+ ],
+ "Поиск...": [
+  "Axtarır..."
+ ],
+ "Поиск: MKT-BKG-…, MKT-ORD-…": [
+  "Axtar: MKT-BKG-…, MKT-ORD-…"
+ ],
+ "Поиск: MKT-REQ-*, имя клиента, CRM-*, название услуги, поставщик...": [
+  "Axtar: MKT-REQ-*, müştəri adı, CRM-*, xidmət adı, təchizatçı..."
+ ],
+ "Поиск: ORD-…, TH-…": [
+  "Axtar: ORD-…, TH-…"
+ ],
+ "Поиск: VCH-*, PPD-*, RFD-*, код брони/заказа…": [
+  "Axtar: VCH-*, PPD-*, RFD-*, bron/sifariş kodu…"
+ ],
+ "Поиск: username, email, имя…": [
+  "Axtar: username, e-poçt, ad…"
+ ],
+ "Поиск: код, имя, телефон...": [
+  "Axtarış: kod, ad, telefon..."
+ ],
+ "Поиск: код, референс, назначение": [
+  "Axtarış: kod, referans, təyinat"
+ ],
+ "Поиск: обязательство / счёт / заказ": [
+  "Axtarış: öhdəlik / hesab / sifariş"
+ ],
+ "Поиск…": [
+  "Axtar…"
+ ],
+ "Пока нет доступных отелей": [
+  "Hələ mövcud otellər yoxdur"
+ ],
+ "Пока новых предложений нет": [
+  "Hələ yeni təkliflər yoxdur"
+ ],
+ "Показ предложения": [
+  "Təklifin göstərilməsi"
+ ],
+ "Показано первые 20": [
+  "İlk 20 göstərilir"
+ ],
+ "Показано:": [
+  "Göstərilir:"
+ ],
+ "Показаны первые": [
+  "İlk göstərilən"
+ ],
+ "Показатели использования Storefront и SaaS-экономики TravelHub": [
+  "Storefront istifadəsi və TravelHub SaaS iqtisadiyyatı göstəriciləri"
+ ],
+ "Показатели продаж, трафика и эффективности TravelHub Marketplace": [
+  "TravelHub Bazar yeri satış, trafik və səmərəlilik göstəriciləri"
+ ],
+ "Показать виджет": [
+  "Vidgeti göstər"
+ ],
+ "Показать все предложения": [
+  "Bütün təklifləri göstər"
+ ],
+ "Показать все результаты": [
+  "Bütün nəticələri göstər"
+ ],
+ "Показать ещё ({n})": [
+  "Daha çox göstər ({n})"
+ ],
+ "Показать календарь цен": [
+  "Qiymət təqvimini göstər"
+ ],
+ "Показать отменённые сделки": [
+  "Ləğv edilmiş sövdələri göstər"
+ ],
+ "Покрытие": [
+  "Əhatə"
+ ],
+ "Покупатели Marketplace": [
+  "Marketplace Alıcıları"
+ ],
+ "Покупатели Storefront": [
+  "Storefront Alıcıları"
+ ],
+ "Покупатель": [
+  "Müştəri",
+  "Alıcı"
+ ],
+ "Покупки": [
+  "Alış-veriş"
+ ],
+ "Пол": [
+  "Cins"
+ ],
+ "Полная стоимость квалифицирующих заказов": [
+  "Keyfiyyətli sifarişlərin ümumi dəyəri"
+ ],
+ "Полное закрытие доступно после окончания услуги:": [
+  "Tam bağlanma xidmət bitdikdən sonra mümkündür:"
+ ],
+ "Полное": [
+  "Tam"
+ ],
+ "Полностью возвращённые платежи.": [
+  "Tam geri qaytarılmış ödənişlər."
+ ],
+ "Полностью оплаченные заказы.": [
+  "Tam ödənilmiş sifarişlər."
+ ],
+ "Полные": [
+  "Tam"
+ ],
+ "Получен": [
+  "Alınıb"
+ ],
+ "Полученные платежи": [
+  "Tutulmuş ödənişlər"
+ ],
+ "Получено от клиента": [
+  "Müştəridən alınıb"
+ ],
+ "Получено от клиентов": [
+  "Müştərilərdən alınıb"
+ ],
+ "Получено от туриста": [
+  "Turistdən alınıb"
+ ],
+ "Получено": [
+  "Toplanmış"
+ ],
+ "Пользователей не найдено": [
+  "İstifadəçi tapılmadı"
+ ],
+ "Пользователи": [
+  "İstifadəçilər"
+ ],
+ "Пользователь": [
+  "İstifadəçi"
+ ],
+ "Поля со звёздочкой обязательны": [
+  "Ulduzlu sahələr mütləqdir"
+ ],
+ "Помечено проблемным": [
+  "Problemli kimi qeyd edildi"
+ ],
+ "Помочь найти": [
+  "Tapmağa kömək edin"
+ ],
+ "Попробовать снова": [
+  "Yenidən cəhd edin"
+ ],
+ "Попробуйте изменить запрос или сбросить фильтры.": [
+  "Sorğunu dəyişməyə və ya filtrləri sıfırlamağa çalışın."
+ ],
+ "Попробуйте изменить параметры поиска или запросите помощь в подборе": [
+  "Axtarış parametrlərini dəyişin və ya kömək istəyin"
+ ],
+ "Популярные предложения": [
+  "Populyar təkliflər"
+ ],
+ "Популярные услуги": [
+  "Populyar xidmətlər"
+ ],
+ "Попытка вывода за пределы платформы": [
+  "Platformadan kənara çıxarma cəhdi"
+ ],
+ "Порог SLA": [
+  "SLA həddi"
+ ],
+ "Порядок сервисов": [
+  "Xidmətlər sırası"
+ ],
+ "Посетители Marketplace": [
+  "Marketplace ziyarətçiləri"
+ ],
+ "Посещения Marketplace": [
+  "Marketplace ziyarətləri"
+ ],
+ "Последнее наблюдение": [
+  "Son müşahidə"
+ ],
+ "Последние запуски": [
+  "Son işə salmalar"
+ ],
+ "Последний вход": [
+  "Son giriş"
+ ],
+ "Последняя активность": [
+  "Son fəaliyyət"
+ ],
+ "Последняя ошибка": [
+  "Son xəta"
+ ],
+ "Последовательность": [
+  "Sıra"
+ ],
+ "Поставщик (код)": [
+  "Təchizatçı (kod)"
+ ],
+ "Поставщик вернул": [
+  "Təchizatçı qaytardı"
+ ],
+ "Поставщик не вернул ни одной страны. Список не изменён.": [
+  "Təchizatçı heç bir ölkə qaytarmadı. Siyahı dəyişdirilmədi."
+ ],
+ "Поставщик не ответил": [
+  "Təchizatçı cavab vermədi"
+ ],
+ "Поставщик отклонил заявку": [
+  "Təchizatçı sorğunu rədd etdi"
+ ],
+ "Поставщик отклонил": [
+  "Təchizatçı rədd edib"
+ ],
+ "Поставщик подтвердил цену": [
+  "Təchizatçı qiyməti təsdiqlədi"
+ ],
+ "Поставщик услуги": [
+  "Xidmət təchizatçısı"
+ ],
+ "Поставщик — решение по цене/условиям": [
+  "Təchizatçı — qiymət/şərtlər qərarı"
+ ],
+ "Поставщик": [
+  "Təchizatçı"
+ ],
+ "Поставщик:": [
+  "Təchizatçı:"
+ ],
+ "Поставщики": [
+  "Təchizatçılar"
+ ],
+ "Поставщику оплачено полностью": [
+  "Təchizatçıya tam ödənilib"
+ ],
+ "Поступило денег": [
+  "Daxil olan pul"
+ ],
+ "Поступило заявок": [
+  "Daxil olan müraciətlər"
+ ],
+ "Поступления клиентов минус выплаты поставщикам. Не является остатком на банковском счёте.": [
+  "Müştəri daxilolmaları minus təchizatçı ödənişləri. Bank hesabı qalığı deyil."
+ ],
+ "Поступления клиентов": [
+  "Müştəri daxilolmaları"
+ ],
+ "Поступления от клиентов": [
+  "Müştərilərdən daxilolmalar"
+ ],
+ "Потенциал (не оплачено)": [
+  "Potensial (ödənilməyib)"
+ ],
+ "Потенциальный": [
+  "Perspektivli"
+ ],
+ "Потери дохода от отмен": [
+  "Ləğvlərdən gəlir itkisi"
+ ],
+ "Потери к следующему этапу:": [
+  "Növbəti mərhələyə itkilər:"
+ ],
+ "Потери": [
+  "İtkilər"
+ ],
+ "Потерь за период нет": [
+  "Dövrdə itki yoxdur"
+ ],
+ "Потерянные заявки": [
+  "İtirilmiş müraciətlər"
+ ],
+ "Почему TravelHub": [
+  "Niyə TravelHub"
+ ],
+ "Почему поставщик не возвращает деньги": [
+  "Təchizatçı pulu niyə qaytarmır"
+ ],
+ "Права роли сохранены": [
+  "Rol icazələri saxlanıldı"
+ ],
+ "Правила наценок": [
+  "Marja qaydaları"
+ ],
+ "Правила не заданы — срок оплаты вводится вручную.": [
+  "Qayda yoxdur — ödəniş müddəti əl ilə daxil edilir."
+ ],
+ "Правило поставщика": [
+  "Təchizatçı qaydası"
+ ],
+ "Правило применяется только к новым обязательствам: срок и snapshot фиксируются при создании и не меняются задним числом.": [
+  "Qayda yalnız yeni öhdəliklərə tətbiq olunur: müddət və snapshot yaradılarkən qeyd olunur və geriyə dəyişmir."
+ ],
+ "Правило сохранено": [
+  "Qayda saxlanıldı"
+ ],
+ "Правило": [
+  "Qayda"
+ ],
+ "Превышено время ожидания": [
+  "Gözləmə müddəti aşıldı"
+ ],
+ "Предварительный отчёт": [
+  "İlkin hesabat"
+ ],
+ "Предварительный расчёт": [
+  "İlkin hesablama"
+ ],
+ "Предложена новая цена": [
+  "Yeni qiymət təklif edildi"
+ ],
+ "Предложение больше недоступно.": [
+  "Təklif artıq əlçatmazdır."
+ ],
+ "Предложение не загружено": [
+  "Təklif yüklənməyib"
+ ],
+ "Предложений не найдено": [
+  "Təklif tapılmadı"
+ ],
+ "Предложений пока нет.": [
+  "Hələ təklif yoxdur."
+ ],
+ "Предложения": [
+  "Təkliflər"
+ ],
+ "Предложить изменения": [
+  "Dəyişiklik təklif et"
+ ],
+ "Предложить цену": [
+  "Qiymət təklif et"
+ ],
+ "Предпросмотр — витрина не публична": [
+  "Ön baxış — vitrin ictimai deyil"
+ ],
+ "Предпросмотр": [
+  "Önbaxış",
+  "Öncədən baxış"
+ ],
+ "Предстоящие бронирования": [
+  "Gələcək bronlar"
+ ],
+ "Предстоящих бронирований": [
+  "Gələcək bronlar"
+ ],
+ "Предыдущее фото": [
+  "Əvvəlki şəkil"
+ ],
+ "Прибытие": [
+  "Gəliş",
+  "Gıliş"
+ ],
+ "Привязаны": [
+  "Bağlı"
+ ],
+ "Привязать Lid к номеру": [
+  "Lid-i nömrəyə bağla"
+ ],
+ "Привязать клиента": [
+  "Müştərini bağla"
+ ],
+ "Привязать коммуникацию": [
+  "Əlaqəni birləşdir"
+ ],
+ "Привязать": [
+  "Birləşdir",
+  "Bağla"
+ ],
+ "Привязки A": [
+  "A keçidləri"
+ ],
+ "Привязки B": [
+  "B keçidləri"
+ ],
+ "Признать убытком и закрыть": [
+  "Zərər kimi tanı və bağla"
+ ],
+ "Признать убытком": [
+  "Zərər kimi tanı"
+ ],
+ "Прикрепить файл": [
+  "Fayl əlavə et"
+ ],
+ "Применено": [
+  "Tətbiq edilib"
+ ],
+ "Применить": [
+  "Tətbiq et"
+ ],
+ "Применяется": [
+  "Tətbiq olunur"
+ ],
+ "Примеры услуг": [
+  "Xidmət nümunələri"
+ ],
+ "Примечание добавлено": [
+  "Qeyd əlavə edildi"
+ ],
+ "Примечание поставщика": [
+  "Təchizatçı qeydi"
+ ],
+ "Примечание": [
+  "Qeyd"
+ ],
+ "Примечаний пока нет": [
+  "Hələ qeyd yoxdur"
+ ],
+ "Примечания": [
+  "Qeydlər"
+ ],
+ "Принят в работу": [
+  "İşə götürüldü"
+ ],
+ "Принят": [
+  "Qəbul edilib"
+ ],
+ "Принята клиентом": [
+  "Müştəri tərəfindən qəbul edilib"
+ ],
+ "Принято в работу": [
+  "İşə qəbul edilib"
+ ],
+ "Принято к сведению": [
+  "Qeydə alındı"
+ ],
+ "Принято клиентом": [
+  "Müştəri tərəfindən qəbul edildi"
+ ],
+ "Принято": [
+  "Qəbul edildi"
+ ],
+ "Приняты условия": [
+  "Şərtlər qəbul edilib"
+ ],
+ "Принять в работу": [
+  "İşə götür"
+ ],
+ "Принять": [
+  "Qıbul etmək",
+  "Qəbul et"
+ ],
+ "Приоритет — Все": [
+  "Prioritet — Hamısı"
+ ],
+ "Приоритет": [
+  "Prioritet"
+ ],
+ "Приостановить": [
+  "Dayandır"
+ ],
+ "Приостановлен": [
+  "Dayandırılıb",
+  "Dayandırıldı"
+ ],
+ "Приостановлена": [
+  "Dayandırılıb"
+ ],
+ "Приостановленные заказы.": [
+  "Dayandırılmış sifarişlər."
+ ],
+ "Приостановлено": [
+  "Dayandırılıb"
+ ],
+ "Причина / комментарий": [
+  "Səbəb / şərh"
+ ],
+ "Причина аннулирования": [
+  "Ləğv səbəbi"
+ ],
+ "Причина остатка": [
+  "Qalığın səbəbi"
+ ],
+ "Причина отклонения": [
+  "Rədd səbəbi"
+ ],
+ "Причина отмены брони": [
+  "Rezervasiyanın ləğv səbəbi"
+ ],
+ "Причина отмены заявки": [
+  "Müraciətin ləğv səbəbi"
+ ],
+ "Причина отмены": [
+  "Ləğv səbəbi"
+ ],
+ "Причина решения…": [
+  "Qərarın səbəbi…"
+ ],
+ "Причина удаления": [
+  "Silmə səbəbi"
+ ],
+ "Причина эскалации": [
+  "Miqrasiya səbəbi"
+ ],
+ "Причина": [
+  "Səbəb"
+ ],
+ "Причины потерь заявок": [
+  "Müraciət itkilərinin səbəbləri"
+ ],
+ "Проблема с бронью": [
+  "Rezervasiya problemi",
+  "Bron problemi"
+ ],
+ "Проблема с заказом": [
+  "Sifariş problemi"
+ ],
+ "Проблема с оплатой": [
+  "Ödəniş problemi"
+ ],
+ "Проблема с партнёром": [
+  "Tərəfdaş problemi"
+ ],
+ "Проблема": [
+  "Problem"
+ ],
+ "Проблемы и завершения": [
+  "Problemlər və nəticələr"
+ ],
+ "Провайдер": [
+  "Provayder"
+ ],
+ "Проверен": [
+  "Yoxlanılıb"
+ ],
+ "Проверенные модерацией услуги партнёров: туры, отели, экскурсии и больше.": [
+  "Moderasiyadan keçmiş tərəfdaş xidmətləri: turlar, otellər, ekskursiyalar və daha çox."
+ ],
+ "Проверенные партнёры": [
+  "Təsdiqlənmiş tərəfdaşlar"
+ ],
+ "Проверенный партнёр TravelHub": [
+  "Yoxlanmış TravelHub tərəfdaşı"
+ ],
+ "Проверено": [
+  "Təsdiqlənmiş"
+ ],
+ "Проверить доступность": [
+  "Əlçatanlığı yoxla"
+ ],
+ "Проверить привязки": [
+  "Keçidləri yoxla"
+ ],
+ "Проверить услуги": [
+  "Xidmətləri yoxla"
+ ],
+ "Проверка и подтверждение…": [
+  "Yoxlanır və təsdiqlənir…"
+ ],
+ "Проверка полноты и подтверждение перед бронированием": [
+  "Bronlaşdırmadan əvvəl tamlıq yoxlanışı və təsdiq"
+ ],
+ "Проверка цены": [
+  "Qiymət yoxlaması"
+ ],
+ "Проверка": [
+  "Yoxlama"
+ ],
+ "Проверяем актуальность...": [
+  "Aktuallıq yoxlanılır..."
+ ],
+ "Проверяем...": [
+  "Yoxlanır..."
+ ],
+ "Провести": [
+  "Keçir"
+ ],
+ "Проводок нет": [
+  "Əməliyyat yoxdur"
+ ],
+ "Программа": [
+  "Proqram"
+ ],
+ "Продавайте свои туристические услуги на глобальной витрине. TravelHub giúp bạn tiếp cận hàng nghìn khách hàng.": [
+  "Turizm xidmətlərinizi qlobal vitrində sat. TravelHub minlərlə müştəriyə çatmağa kömək edir."
+ ],
+ "Продавец": [
+  "Satıcı"
+ ],
+ "Продавцы": [
+  "Satıcılar"
+ ],
+ "Продажи и прибыль": [
+  "Satış və mənfəət"
+ ],
+ "Продажи минус себестоимость": [
+  "Satış minus maya dəyəri"
+ ],
+ "Продажи по поставщикам": [
+  "Təchizatçılar üzrə satışlar"
+ ],
+ "Продажи": [
+  "Satış"
+ ],
+ "Продолжить оформление": [
+  "Rəsmiləşdirməyə davam et"
+ ],
+ "Продуктов пока нет": [
+  "Hələ məhsul yoxdur"
+ ],
+ "Прозрачные цены": [
+  "Şəffaf qiymətlər"
+ ],
+ "Производительность партнёров": [
+  "Tərəfdaş performansı"
+ ],
+ "Произвольный период": [
+  "Sərbəst dövr"
+ ],
+ "Произошла ошибка": [
+  "Xəta baş verdi"
+ ],
+ "Пропущено": [
+  "Buraxılan"
+ ],
+ "Просмотр предложения": [
+  "Təklifin baxılması"
+ ],
+ "Просмотреть задержанные бронирования": [
+  "Gecikdirilmiş bronları nəzərdən keçirin"
+ ],
+ "Просмотреть неуспешные платежи": [
+  "Uğursuz ödənişləri nəzərdən keçirin"
+ ],
+ "Просмотреть ожидающие возвраты": [
+  "Gözləyən geri qaytarmaları nəzərdən keçirin"
+ ],
+ "Просмотреть отменённые заказы": [
+  "Ləğv edilmiş sifarişləri nəzərdən keçirin"
+ ],
+ "Просмотреть предстоящие бронирования": [
+  "Gələcək bronları nəzərdən keçirin"
+ ],
+ "Просмотреть услуги без продаж": [
+  "Satışı olmayan xidmətləri nəzərdən keçirin"
+ ],
+ "Просрочен": [
+  "Gecikmiş",
+  "Gecikib"
+ ],
+ "Просрочена оплата": [
+  "Ödəniş gecikib"
+ ],
+ "Просроченная задолженность": [
+  "Gecikmiş borc"
+ ],
+ "Просроченные": [
+  "Gecikmiş"
+ ],
+ "Просрочено": [
+  "Gecikmiş",
+  "Gecikib"
+ ],
+ "Просрочка": [
+  "Gecikmə"
+ ],
+ "Профили продавцов и верификация": [
+  "Satıcı profilləri və yoxlama"
+ ],
+ "Профиль заполнен": [
+  "Profil tamamlandı"
+ ],
+ "Профиль продавца ещё не создан.": [
+  "Satıcı profili hələ yaradılmayıb."
+ ],
+ "Профиль": [
+  "Profil"
+ ],
+ "Процент исполнения": [
+  "İcra faizi"
+ ],
+ "Процент сохранён": [
+  "Faiz saxlanıldı"
+ ],
+ "Процент, %": [
+  "Faiz, %"
+ ],
+ "Прочитано, не взято": [
+  "Oxunub, götürülməyib"
+ ],
+ "Прочитано": [
+  "Oxunub"
+ ],
+ "Прошлый месяц": [
+  "Keçən ay"
+ ],
+ "Прямой контакт": [
+  "Birbaşa əlaqə"
+ ],
+ "Прямой рейс": [
+  "Birbaşa reys"
+ ],
+ "Прямой": [
+  "Birbaşa"
+ ],
+ "Псевдоним": [
+  "Ləqəb"
+ ],
+ "Публикация": [
+  "Dərc"
+ ],
+ "Публичная идентичность модерируется. Не указывайте контакты, ссылки на внешние сайты, WhatsApp/Telegram или QR-коды — это блокируется политикой anti-disintermediation.": [
+  "İctimai kimlik moderasiya olunur. Kontaktlar, xarici sayt linkləri, WhatsApp/Telegram və ya QR-kodlar göstərilməməlidir — bu anti-disintermediasiya siyasəti ilə bloklanır."
+ ],
+ "Публичная идентичность продавцов": [
+  "Satıcıların ictimai kimliyi"
+ ],
+ "Публичная информация о продавце проверяется модерацией. Контакты не раскрываются до покупки.": [
+  "Satıcı haqqında ictimai məlumat moderasiyadan keçir. Kontaktlar satınalmadan əvvəl açıqlanmır."
+ ],
+ "Публичное имя / псевдоним": [
+  "İctimai ad / ləqəb"
+ ],
+ "Публичное описание": [
+  "İctimai təsvir"
+ ],
+ "Пусто — посчитаем по курсу поставщика": [
+  "Boş — təchizatçı kursu ilə hesablanır"
+ ],
+ "Путешественников": [
+  "Səyahətçi sayı"
+ ],
+ "Рабочая область": [
+  "İş sahəsi"
+ ],
+ "Рабочий стол": [
+  "İş masası"
+ ],
+ "Развернуть меню": [
+  "Menyunu genişləndir"
+ ],
+ "Развивайте бизнес": [
+  "Biznesinizi inkişaf etdirin"
+ ],
+ "Раздел доступен только сотрудникам с правом запуска синхронизации поставщиков.": [
+  "Bölmə yalnız təchizatçı sinxronizasiyasını işə salmaq hüququ olan əməkdaşlar üçün əlçatandır."
+ ],
+ "Раздел станет доступен в следующих шагах.": [
+  "Bölmə növbəti addımlarda əlçatan olacaq."
+ ],
+ "Разделить": [
+  "Ayır"
+ ],
+ "Разделы центра операций": [
+  "Əməliyyat mərkəzi bölmələri"
+ ],
+ "Разделы": [
+  "Bölmələr"
+ ],
+ "Размещайте свои услуги на платформе TravelHub и получайте доступ к тысячам путешественников. Присоединяйтесь к нашей сети партнёров.": [
+  "Xidmətlərinizi TravelHub platformasında yerləşdirin və minlərlə səyahətçiyə çıxış əldə edin. Bizim tərəfdaş şəbəkəmizə qoşulun."
+ ],
+ "Разнообразие": [
+  "Müxtəliflik"
+ ],
+ "Раннее бронирование": [
+  "Erkən rezervasiya"
+ ],
+ "Распознано": [
+  "Tanınan"
+ ],
+ "Распределение заявок": [
+  "Sorğuların bölgüsü"
+ ],
+ "Распределение изменено": [
+  "Bölgü dəyişdirilib"
+ ],
+ "Распределение по инициаторам": [
+  "Ləğv edənlərə görə bölgü"
+ ],
+ "Распределение сторнировано": [
+  "Bölgü ləğv edilib"
+ ],
+ "Распределений": [
+  "Bölgülər"
+ ],
+ "Распределения": [
+  "Bölgülər"
+ ],
+ "Распределено": [
+  "Bölünüb"
+ ],
+ "Распределить на обязательство": [
+  "Öhdəliyə böl"
+ ],
+ "Распределить сразу (необязательно)": [
+  "Dərhal böl (istəyə bağlı)"
+ ],
+ "Расскажите о вашем бизнесе — после проверки вы получите доступ к кабинету партнёра.": [
+  "Biznesiniz haqqında məlumat verin — yoxlamadan sonra tərəfdaş kabinetinə giriş əldə edəcəksiniz."
+ ],
+ "Рассчитать": [
+  "Hesabla"
+ ],
+ "Расхождение с финансовым расчётом": [
+  "Maliyyə hesablaşması ilə fərq"
+ ],
+ "Расхождений нет": [
+  "Fərq yoxdur"
+ ],
+ "Расчёт отклонён": [
+  "Hesablama rədd edilib"
+ ],
+ "Расчёт отправлен на утверждение": [
+  "Hesablama təsdiqə göndərilib"
+ ],
+ "Расчёт с поставщиком изменён": [
+  "Təchizatçı hesablaşması dəyişdirilib"
+ ],
+ "Расчёт с поставщиком отменён": [
+  "Təchizatçı hesablaşması ləğv edilib"
+ ],
+ "Расчёт с поставщиком подтверждён": [
+  "Təchizatçı hesablaşması təsdiqlənib"
+ ],
+ "Расчёт с поставщиком создан": [
+  "Təchizatçı hesablaşması yaradılıb"
+ ],
+ "Расчёт с поставщиком": [
+  "Təchizatçı hesablaşması"
+ ],
+ "Расчёт утверждён": [
+  "Hesablama təsdiqlənib"
+ ],
+ "Расчётов с поставщиком нет": [
+  "Təchizatçı ilə hesablaşma yoxdur"
+ ],
+ "Расчётов": [
+  "Hesablaşmalar"
+ ],
+ "Расчёты закрыты": [
+  "Hesablaşmalar bağlanıb"
+ ],
+ "Расчёты не начаты": [
+  "Hesablaşmalar başlamayıb"
+ ],
+ "Расчёты открыты": [
+  "Hesablaşmalar açıqdır"
+ ],
+ "Расчёты по поставщикам": [
+  "Təchizatçı üzrə hesablaşmalar"
+ ],
+ "Расчёты с поставщиком": [
+  "Təchizatçı ilə hesablaşmalar"
+ ],
+ "Расчёты": [
+  "Hesablaşmalar"
+ ],
+ "Реактивация": [
+  "Reaktivasiya"
+ ],
+ "Ребёнок {n}": [
+  "Uşaq {n}"
+ ],
+ "Регистрационный номер": [
+  "Qeydiyyat nömrəsi"
+ ],
+ "Регистрация партнёра": [
+  "Tərəfdaş qeydiyyatı"
+ ],
+ "Регистрация покупателя": [
+  "Alıcı qeydiyyatı"
+ ],
+ "Регистрация создаёт учётную запись покупателя (BUYER).": [
+  "Qeydiyyat alıcı (BUYER) hesabı yaradır."
+ ],
+ "Регистрация ≠ одобрение. Продажи откроются только после проверки заявки.": [
+  "Qeydiyyat ≠ təsdiq. Satış yalnız müraciət yoxlanıldıqdan sonra açılır."
+ ],
+ "Регистрация": [
+  "Qeydiyyat"
+ ],
+ "Редактирование заявки": [
+  "Müraciətin redaktəsi"
+ ],
+ "Редактирование правила": [
+  "Qaydanın redaktəsi"
+ ],
+ "Редактирование: PATCH /products/:id — требуется право «Создание и изменение турпродуктов»": [
+  "Redaktə: PATCH /products/:id — «Tur məhsullarının yaradılması və dəyişdirilməsi» hüququ tələb olunur"
+ ],
+ "Редактировать возврат": [
+  "Qaytarmanı redaktə et"
+ ],
+ "Редактировать платёж клиента": [
+  "Müştəri ödənişini redaktə et"
+ ],
+ "Редактировать расчёт с поставщиком": [
+  "Təchizatçı ilə hesablaşmanı redaktə et"
+ ],
+ "Редактировать сделку": [
+  "Sövdəni redaktə et"
+ ],
+ "Редактировать сумму продажи и себестоимость": [
+  "Satış məbləğini və maya dəyərini redaktə et"
+ ],
+ "Редактировать штрафы": [
+  "Cərimələri redaktə et"
+ ],
+ "Редактировать": [
+  "Redaktə et",
+  "Redaktə etmək"
+ ],
+ "Реестр продаж и взаиморасчётов": [
+  "Satış və hesablaşmalar reyestri"
+ ],
+ "Реестр сделок": [
+  "Sövdələr reyestri"
+ ],
+ "Реестр": [
+  "Reyestr"
+ ],
+ "Режим видимости": [
+  "Görünmə rejimi"
+ ],
+ "Режим распределения:": [
+  "Bölgü rejimi:"
+ ],
+ "Результат": [
+  "Nəticə"
+ ],
+ "Результаты поиска": [
+  "Axtarış nəticələri"
+ ],
+ "Рекомендация": [
+  "Tövsiyə"
+ ],
+ "Референс провайдера": [
+  "Provayder referansı"
+ ],
+ "Решение": [
+  "Qərar"
+ ],
+ "Решено": [
+  "Həll edildi"
+ ],
+ "Решить": [
+  "Həll et"
+ ],
+ "Решён": [
+  "Həll edilib"
+ ],
+ "Решённых": [
+  "Həll edilmiş"
+ ],
+ "Ри": [
+  "Ro"
+ ],
+ "Рим": [
+  "Roma"
+ ],
+ "Риски": [
+  "Risklər"
+ ],
+ "Родитель": [
+  "Valideyn"
+ ],
+ "Роли и права доступа": [
+  "Rollar və icazələr"
+ ],
+ "Роли": [
+  "Rollar"
+ ],
+ "Роль *": [
+  "Rol *"
+ ],
+ "Роль назначена": [
+  "Rol təyin edildi"
+ ],
+ "Роль снята": [
+  "Rol ləğv edildi"
+ ],
+ "Роль": [
+  "Rol"
+ ],
+ "Русский": [
+  "Rus dili",
+  "Azərbaycanca"
+ ],
+ "Ручная кладь": [
+  "Əl yükü"
+ ],
+ "Ручное действие": [
+  "Əl əməliyyatı"
+ ],
+ "Ручное создание": [
+  "Əl ilə yaradılıb"
+ ],
+ "Ручной": [
+  "Əl ilə"
+ ],
+ "С доступностью": [
+  "Mövcudluqla"
+ ],
+ "С": [
+  "Dan",
+  "Bitdən",
+  "-dən",
+  "Başlama",
+  "From"
+ ],
+ "СЕРВИС": [
+  "XİDMƏT"
+ ],
+ "СПРАВОЧНИКИ": [
+  "SORAQÇALAR"
+ ],
+ "Сайт (универсальный поиск)": [
+  "Sayt (universal axtarış)"
+ ],
+ "Сайт бизнеса": [
+  "Biznes saytı"
+ ],
+ "Сайт создан на": [
+  "Sayt hazırlanıb"
+ ],
+ "Сайт": [
+  "Vebsayt"
+ ],
+ "Самая старая отмена": [
+  "Ən köhnə ləğv"
+ ],
+ "Самое длительное ожидание": [
+  "Ən uzun gözləmə"
+ ],
+ "Самый длительный запрос": [
+  "Ən uzun sorğu"
+ ],
+ "Самый старый сбой": [
+  "Ən köhnə uğursuzluq"
+ ],
+ "Санатории": [
+  "Sanatoriyalar"
+ ],
+ "Санаторий": [
+  "Sanatoriya"
+ ],
+ "Сбросить все": [
+  "Hamısını sıfırla"
+ ],
+ "Сбросить сессию": [
+  "Sessiyanı sıfırla"
+ ],
+ "Сбросить сессию? Локальные данные входа будут удалены, при следующем подключении потребуется новый QR-код.": [
+  "Sessiya sıfırlansın? Lokal giriş məlumatları silinəcək və növbəti qoşulmada yeni QR tələb olunacaq."
+ ],
+ "Сбросить": [
+  "Sıfırla",
+  "Təmizlə"
+ ],
+ "Свежие предложения от наших партнёров": [
+  "Tərəfdaşlarımızdan son təkliflər"
+ ],
+ "Сверка": [
+  "Uyğunlaşma"
+ ],
+ "Свернуть меню": [
+  "Menyunu yığ"
+ ],
+ "Свернуть": [
+  "Gizlət"
+ ],
+ "Сверху вниз": [
+  "Yuxarıdan aşağı"
+ ],
+ "Свободен": [
+  "Boş"
+ ],
+ "Сводка": [
+  "Xülasə"
+ ],
+ "Сводные показатели": [
+  "İdarəetmə Xülasəsi"
+ ],
+ "Связанная заявка отсутствует": [
+  "Əlaqəli sorğu yoxdur"
+ ],
+ "Связанного заказа нет": [
+  "Əlaqəli sifariş yoxdur"
+ ],
+ "Связанные брони": [
+  "Əlaqəli bronlar"
+ ],
+ "Связанные возвраты пока не отображаются — отдельная интеграция.": [
+  "Əlaqəli geri qaytarmalar hələ göstərilmir — ayrıca inteqrasiya."
+ ],
+ "Связанные сущности": [
+  "Əlaqəli obyektlər"
+ ],
+ "Связанный заказ отсутствует": [
+  "Əlaqəli sifariş yoxdur"
+ ],
+ "Связанный заказ": [
+  "Əlaqəli sifariş"
+ ],
+ "Связей пока нет": [
+  "Hələ əlaqə yoxdur"
+ ],
+ "Связи": [
+  "Əlaqələr"
+ ],
+ "Связь с партнёром создана": [
+  "Tərəfdaş əlaqəsi yaradıldı"
+ ],
+ "Связь с партнёром уже существует": [
+  "Tərəfdaş əlaqəsi artıq mövcuddur"
+ ],
+ "Сделать текущим состоянием по умолчанию": [
+  "Cari halı defolt et"
+ ],
+ "Сделка завершена": [
+  "Sövdə tamamlandı"
+ ],
+ "Сделка закрыта": [
+  "Sövdə bağlandı"
+ ],
+ "Сделка закрыта: услуга оказана, все расчёты завершены.": [
+  "Sövdələşmə bağlandı: xidmət göstərilib, bütün hesablaşmalar tamamlanıb."
+ ],
+ "Сделка №": [
+  "Sövdə №"
+ ],
+ "Сделка": [
+  "Sövdə"
+ ],
+ "Сделки не найдены": [
+  "Sövdələr tapılmadı"
+ ],
+ "Сделку можно завершить после всех расчётов, но не закрыть раньше этой даты.": [
+  "Sövdəni bütün hesablaşmalardan sonra tamamlamaq olar, amma bu tarixdən əvvəl bağlamaq olmaz."
+ ],
+ "Сделок за выбранный период нет": [
+  "Seçilmiş dövr üçün sövdə yoxdur"
+ ],
+ "Сеансы Marketplace": [
+  "Marketplace Seansları"
+ ],
+ "Сеансы Storefront": [
+  "Storefront Seansları",
+  "Storefront seansları"
+ ],
+ "Себестоимость услуги": [
+  "Xidmətin maya dəyəri"
+ ],
+ "Себестоимость": [
+  "Maya dəyəri"
+ ],
+ "Сегмент": [
+  "Seqment"
+ ],
+ "Сегодня": [
+  "Bu gün"
+ ],
+ "Сейчас": [
+  "İndi"
+ ],
+ "Семантическая группа PaymentStatus (6 значений). PaymentStatus отделён от RefundStatus. Действует инвариант одной активной KPI: paymentStatus > refundStatus > currencyCard.": [
+  "PaymentStatus (6 dəyər) semantik qrupu. PaymentStatus RefundStatus-dan ayrıdır. Bir aktiv KPI invariantı qüvvədədir: paymentStatus > refundStatus > currencyCard."
+ ],
+ "Семантическая группа RefundStatus (4 значения), отделённая от PaymentStatus. Действует инвариант одной активной KPI: paymentStatus > refundStatus > currencyCard.": [
+  "PaymentStatus-dan ayrılmış RefundStatus (4 dəyər) semantik qrupu. Bir aktiv KPI invariantı qüvvədədir: paymentStatus > refundStatus > currencyCard."
+ ],
+ "Семантическая группа happy-path статусов жизненного цикла заказа. Группа не является статусом и не влияет на фильтрацию.": [
+  "Sifarişin həyat dövrü happy-path statuslarının semantik qrupu. Qrup status deyil və filtrasiyaya təsir etmir."
+ ],
+ "Семантическая группа payment-измерения заказа. Payment-измерение отделено от жизненного цикла. Группа не является статусом.": [
+  "Sifarişin payment ölçüsünün semantik qrupu. Payment ölçüsü həyat dövründən ayrıdır. Qrup status deyil."
+ ],
+ "Семантическая группа исключительных состояний заказа. Группа не является статусом и не влияет на фильтрацию.": [
+  "Sifarişin istisna hallarının semantik qrupu. Qrup status deyil və filtrasiyaya təsir etmir."
+ ],
+ "Семантическая группа операционных/решаемых состояний бронирования. Без последовательного пути. Группа не является статусом.": [
+  "Bronun operativ/həll edilən hallarının semantik qrupu. Ardıcıl yol yoxdur. Qrup status deyil."
+ ],
+ "Семантическая группа статусов ожидания без текущего производителя. Группа не является статусом и не влияет на фильтрацию.": [
+  "Cari istehsalçısı olmayan gözləmə statuslarının semantik qrupu. Qrup status deyil və filtrasiyaya təsir etmir."
+ ],
+ "Семантическая группа терминальных исходов бронирования. Группа не является статусом и не влияет на фильтрацию.": [
+  "Bronun son nəticələrinin semantik qrupu. Qrup status deyil və filtrasiyaya təsir etmir."
+ ],
+ "Семантическая группа фаз запроса и исполнения бронирования. Группа не является статусом и не влияет на фильтрацию.": [
+  "Bronun sorğu və icra fazalarının semantik qrupu. Qrup status deyil və filtrasiyaya təsir etmir."
+ ],
+ "Семантическая группа, объединяющая альтернативные статусы заказа. Не линейный путь, стрелок между карточками нет. Группа не является статусом.": [
+  "Sifarişin alternativ statuslarını birləşdirən semantik qrup. Xətti yol deyil, kartlar arasında oxlar yoxdur. Qrup status deyil."
+ ],
+ "Семантическая группа, объединяющая карточки исключений и завершающих исходов заявки. Группа не является статусом и не влияет на фильтрацию.": [
+  "Sorğunun istisna və son nəticə kartlarını birləşdirən semantik qrup. Qrup status deyil və filtrasiyaya təsir etmir."
+ ],
+ "Семантическая группа, объединяющая карточки статусов активного жизненного цикла заявки. Группа не является статусом и не влияет на фильтрацию.": [
+  "Sorğunun aktiv həyat dövrü status kartlarını birləşdirən semantik qrup. Qrup status deyil və filtrasiyaya təsir etmir."
+ ],
+ "Семейный": [
+  "Ailə"
+ ],
+ "Серверный счётчик бронирований со статусом AWAITING_CONFIRMATION. Статус ожидания без текущего производителя — карточка не имеет входящей стрелки. Клик активирует фильтр статуса в таблице.": [
+  "AWAITING_CONFIRMATION statuslu bronların server sayğacı. Cari istehsalçısı olmayan gözləmə statusu — kartda giriş oxu yoxdur. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик бронирований со статусом CANCELLATION_REQUESTED. Операционный статус без последовательного пути. Клик активирует фильтр статуса в таблице.": [
+  "CANCELLATION_REQUESTED statuslu bronların server sayğacı. Ardıcıl yolu olmayan operativ status. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик бронирований со статусом CANCELLED. Терминальный исход. Клик активирует фильтр статуса в таблице.": [
+  "CANCELLED statuslu bronların server sayğacı. Son nəticə. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик бронирований со статусом CHANGE_REQUESTED. Операционный статус без последовательного пути. Клик активирует фильтр статуса в таблице.": [
+  "CHANGE_REQUESTED statuslu bronların server sayğacı. Ardıcıl yolu olmayan operativ status. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик бронирований со статусом COMPLETED — услуга оказана. Клик активирует фильтр статуса в таблице.": [
+  "COMPLETED statuslu bronların server sayğacı — xidmət göstərilib. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик бронирований со статусом CONFIRMED — поставщик подтвердил бронирование. Клик активирует фильтр статуса в таблице.": [
+  "CONFIRMED statuslu bronların server sayğacı — təchizatçı bronu təsdiqləyib. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик бронирований со статусом IN_SERVICE — услуга началась. Клик активирует фильтр статуса в таблице.": [
+  "IN_SERVICE statuslu bronların server sayğacı — xidmət başlayıb. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик бронирований со статусом NEEDS_CLARIFICATION. Операционный статус без последовательного пути. Клик активирует фильтр статуса в таблице.": [
+  "NEEDS_CLARIFICATION statuslu bronların server sayğacı. Ardıcıl yolu olmayan operativ status. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик бронирований со статусом NEW. Клик активирует фильтр статуса в таблице.": [
+  "NEW statuslu bronların server sayğacı. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик бронирований со статусом PREPARING_REQUEST. Клик активирует фильтр статуса в таблице.": [
+  "PREPARING_REQUEST statuslu bronların server sayğacı. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик бронирований со статусом PROBLEM. Операционный статус без последовательного пути. Клик активирует фильтр статуса в таблице.": [
+  "PROBLEM statuslu bronların server sayğacı. Ardıcıl yolu olmayan operativ status. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик бронирований со статусом SENT_TO_SUPPLIER — запрос отправлен поставщику, ожидается ответ. Клик активирует фильтр статуса в таблице.": [
+  "SENT_TO_SUPPLIER statuslu bronların server sayğacı — sorğu təchizatçıya göndərilib, cavab gözlənilir. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик бронирований со статусом SUPPLIER_REJECTED — поставщик отклонил запрос. Терминальный исход. Клик активирует фильтр статуса в таблице.": [
+  "SUPPLIER_REJECTED statuslu bronların server sayğacı — təchizatçı sorğunu rədd edib. Son nəticə. Klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов с paymentStatus PAID — сумма оплачена полностью. Payment-измерение отделено от жизненного цикла. Клик активирует payment-фильтр в таблице.": [
+  "paymentStatus PAID olan sifarişlərin server sayğacı — məbləğ tam ödənilib. Klik cədvəldə payment filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов с paymentStatus PARTIALLY_PAID — оплачена часть суммы. Payment-измерение отделено от жизненного цикла. Клик активирует payment-фильтр в таблице.": [
+  "paymentStatus PARTIALLY_PAID olan sifarişlərin server sayğacı — məbləğin bir hissəsi ödənilib. Klik cədvəldə payment filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов с paymentStatus REFUNDED — средства возвращены. Payment-измерение отделено от жизненного цикла. Клик активирует payment-фильтр в таблице.": [
+  "paymentStatus REFUNDED olan sifarişlərin server sayğacı — vəsait geri qaytarılıb. Klik cədvəldə payment filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов с paymentStatus UNPAID — paidAmount равен нулю. Payment-измерение отделено от жизненного цикла. Клик активирует payment-фильтр в таблице.": [
+  "paymentStatus UNPAID olan sifarişlərin server sayğacı — paidAmount sıfırdır. Payment ölçüsü həyat dövründən ayrıdır. Klik cədvəldə payment filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов со статусом жизненного цикла CANCELLED. Клик активирует lifecycle-фильтр в таблице.": [
+  "CANCELLED həyat dövrü statuslu sifarişlərin server sayğacı. Klik cədvəldə lifecycle filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов со статусом жизненного цикла CLOSED. Клик активирует lifecycle-фильтр в таблице.": [
+  "CLOSED həyat dövrü statuslu sifarişlərin server sayğacı. Klik cədvəldə lifecycle filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов со статусом жизненного цикла FULFILLED — услуга исполнена. Клик активирует lifecycle-фильтр в таблице.": [
+  "FULFILLED həyat dövrü statuslu sifarişlərin server sayğacı — xidmət icra edilib. Klik cədvəldə lifecycle filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов со статусом жизненного цикла IN_PROCESSING — заказ принят и обрабатывается. Клик активирует lifecycle-фильтр в таблице.": [
+  "IN_PROCESSING həyat dövrü statuslu sifarişlərin server sayğacı — sifariş qəbul edilib və emal olunur. Klik cədvəldə lifecycle filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов со статусом жизненного цикла NEW. Клик активирует lifecycle-фильтр в таблице.": [
+  "NEW həyat dövrü statuslu sifarişlərin server sayğacı. Klik cədvəldə lifecycle filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов со статусом жизненного цикла PARTIALLY_FULFILLED. Статус относится к группе rework — это не линейный путь жизненного цикла. Клик активирует lifecycle-фильтр в таблице.": [
+  "PARTIALLY_FULFILLED həyat dövrü statuslu sifarişlərin server sayğacı. Status rework qrupuna aiddir. Klik cədvəldə lifecycle filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов со статусом жизненного цикла PROBLEM — заказ требует внимания. Клик активирует lifecycle-фильтр в таблице.": [
+  "PROBLEM həyat dövrü statuslu sifarişlərin server sayğacı — sifariş diqqət tələb edir. Klik cədvəldə lifecycle filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов со статусом жизненного цикла READY_FOR_BOOKING — данные полны, заказ готов к передаче в бронирование. Клик активирует lifecycle-фильтр в таблице.": [
+  "READY_FOR_BOOKING həyat dövrü statuslu sifarişlərin server sayğacı — məlumatlar tamdır, sifariş bronlaşdırmaya ötürülməyə hazırdır. Klik cədvəldə lifecycle filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов со статусом жизненного цикла READY_TO_CLOSE. Статус относится к группе rework — это не линейный путь жизненного цикла. Клик активирует lifecycle-фильтр в таблице.": [
+  "READY_TO_CLOSE həyat dövrü statuslu sifarişlərin server sayğacı. Status rework qrupuna aiddir. Klik cədvəldə lifecycle filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов со статусом жизненного цикла SENT_TO_BOOKING. Клик активирует lifecycle-фильтр в таблице.": [
+  "SENT_TO_BOOKING həyat dövrü statuslu sifarişlərin server sayğacı. Klik cədvəldə lifecycle filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов со статусом жизненного цикла SUSPENDED. Клик активирует lifecycle-фильтр в таблице.": [
+  "SUSPENDED həyat dövrü statuslu sifarişlərin server sayğacı. Klik cədvəldə lifecycle filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заказов со статусом жизненного цикла WAITING_FOR_DATA. Статус относится к группе rework — это не линейный путь жизненного цикла. Клик активирует lifecycle-фильтр в таблице.": [
+  "WAITING_FOR_DATA həyat dövrü statuslu sifarişlərin server sayğacı. Status rework qrupuna aiddir — bu xətti həyat dövrü yolu deyil. Klik cədvəldə lifecycle filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заявок со статусом CANCELLED_BY_CUSTOMER — заявка отменена клиентом. Клик по карточке активирует фильтр статуса в таблице.": [
+  "CANCELLED_BY_CUSTOMER statuslu sorğuların server sayğacı — sorğu müştəri tərəfindən ləğv edilib. Karta klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заявок со статусом CHECKING — заявка проверяется оператором. Клик по карточке активирует фильтр статуса в таблице.": [
+  "CHECKING statuslu sorğuların server sayğacı — sorğu operator tərəfindən yoxlanılır. Karta klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заявок со статусом CONFIRMED. Клик по карточке активирует фильтр статуса в таблице.": [
+  "CONFIRMED statuslu sorğuların server sayğacı. Karta klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заявок со статусом CONVERTED — заявка конвертирована в заказ. Клик по карточке активирует фильтр статуса в таблице.": [
+  "CONVERTED statuslu sorğuların server sayğacı — sorğu sifarişə keçirilib. Karta klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заявок со статусом CUSTOMER_ACCEPTED — клиент принял предложенные условия. Клик по карточке активирует фильтр статуса в таблице.": [
+  "CUSTOMER_ACCEPTED statuslu sorğuların server sayğacı — müştəri təklif olunan şərtləri qəbul edib. Karta klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заявок со статусом CUSTOMER_PAYMENT_TIMEOUT — истёк срок оплаты клиентом. Клик по карточке активирует фильтр статуса в таблице.": [
+  "CUSTOMER_PAYMENT_TIMEOUT statuslu sorğuların server sayğacı — müştərinin ödəniş müddəti bitib. Karta klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заявок со статусом EXPIRED. Клик по карточке активирует фильтр статуса в таблице.": [
+  "EXPIRED statuslu sorğuların server sayğacı. Karta klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заявок со статусом NEW в глобальном scope (рабочая область + период). Клик по карточке активирует фильтр статуса в таблице.": [
+  "Qlobal əhatədə (iş sahəsi + dövr) NEW statuslu sorğuların server sayğacı. Karta klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заявок со статусом PRICE_CHANGED — поставщик изменил цену, требуется решение клиента. Клик по карточке активирует фильтр статуса в таблице.": [
+  "PRICE_CHANGED statuslu sorğuların server sayğacı — təchizatçı qiyməti dəyişib, müştəri qərarı tələb olunur. Karta klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заявок со статусом REJECTED. Клик по карточке активирует фильтр статуса в таблице.": [
+  "REJECTED statuslu sorğuların server sayğacı. Karta klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заявок со статусом SUPPLIER_TIMEOUT — истёк срок ответа поставщика. Клик по карточке активирует фильтр статуса в таблице.": [
+  "SUPPLIER_TIMEOUT statuslu sorğuların server sayğacı — təchizatçının cavab müddəti bitib. Karta klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик заявок со статусом UNAVAILABLE — запрошенная услуга недоступна. Клик по карточке активирует фильтр статуса в таблице.": [
+  "UNAVAILABLE statuslu sorğuların server sayğacı — tələb olunan xidmət mövcud deyil. Karta klik cədvəldə status filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик платежей с PaymentStatus AUTHORIZED — средства авторизованы, но ещё не зачислены. Клик активирует paymentStatus-фильтр в таблице.": [
+  "PaymentStatus AUTHORIZED olan ödənişlərin server sayğacı — vəsait icazələnib, lakin hələ kapitallaşdırılmayıb. Klik cədvəldə paymentStatus filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик платежей с PaymentStatus CANCELLED. Клик активирует paymentStatus-фильтр в таблице.": [
+  "PaymentStatus CANCELLED olan ödənişlərin server sayğacı. Klik cədvəldə paymentStatus filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик платежей с PaymentStatus CAPTURED — средства зачислены, платёж завершён. Клик активирует paymentStatus-фильтр в таблице.": [
+  "PaymentStatus CAPTURED olan ödənişlərin server sayğacı — vəsait kapitallaşdırılıb, ödəniş tamamlanıb. Klik cədvəldə paymentStatus filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик платежей с PaymentStatus FAILED — попытка платежа неуспешна. Клик активирует paymentStatus-фильтр в таблице.": [
+  "PaymentStatus FAILED olan ödənişlərin server sayğacı — ödəniş cəhdi uğursuzdur. Klik cədvəldə paymentStatus filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик платежей с PaymentStatus PENDING — платёж создан и ожидает обработки. Клик активирует paymentStatus-фильтр в таблице.": [
+  "PaymentStatus PENDING olan ödənişlərin server sayğacı — ödəniş yaradılıb və emalı gözləyir. Klik cədvəldə paymentStatus filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик платежей с PaymentStatus REFUNDED — платёж полностью возвращён. Клик активирует paymentStatus-фильтр в таблице.": [
+  "PaymentStatus REFUNDED olan ödənişlərin server sayğacı — ödəniş tam geri qaytarılıb. Klik cədvəldə paymentStatus filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик платежей с RefundStatus APPROVED — возврат одобрен. RefundStatus отделён от PaymentStatus. Клик активирует refundStatus-фильтр в таблице.": [
+  "RefundStatus APPROVED olan ödənişlərin server sayğacı — geri qaytarma təsdiqlənib. Klik cədvəldə refundStatus filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик платежей с RefundStatus FAILED — попытка возврата неуспешна. RefundStatus отделён от PaymentStatus. Клик активирует refundStatus-фильтр в таблице.": [
+  "RefundStatus FAILED olan ödənişlərin server sayğacı — geri qaytarma cəhdi uğursuzdur. Klik cədvəldə refundStatus filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик платежей с RefundStatus PROCESSED — возврат обработан. RefundStatus отделён от PaymentStatus. Клик активирует refundStatus-фильтр в таблице.": [
+  "RefundStatus PROCESSED olan ödənişlərin server sayğacı — geri qaytarma emal edilib. Klik cədvəldə refundStatus filtrini aktivləşdirir."
+ ],
+ "Серверный счётчик платежей с RefundStatus REQUESTED — возврат запрошен. RefundStatus отделён от PaymentStatus. Клик активирует refundStatus-фильтр в таблице.": [
+  "RefundStatus REQUESTED olan ödənişlərin server sayğacı — geri qaytarma istənilib. RefundStatus PaymentStatus-dan ayrıdır. Klik cədvəldə refundStatus filtrini aktivləşdirir."
+ ],
+ "Сервис по умолчанию": [
+  "Defolt xidmət"
+ ],
+ "Сервис": [
+  "Xidmət"
+ ],
+ "Серия документа": [
+  "Sənəd seriyası"
+ ],
+ "Серия паспорта": [
+  "Pasport seriyası",
+  "Passport seriyası"
+ ],
+ "Сессии": [
+  "Seanslar"
+ ],
+ "Сессия разлогинена": [
+  "Sessiya ləğv edilib"
+ ],
+ "Система": [
+  "Sistem"
+ ],
+ "Системный": [
+  "Sistem"
+ ],
+ "Скачать": [
+  "Endir",
+  "Yüklə"
+ ],
+ "Скачивание": [
+  "Yükləmə"
+ ],
+ "Скидки и спецпредложения": [
+  "Endirimlər və xüsusi təkliflər"
+ ],
+ "Сконвертирован": [
+  "Çevrilib"
+ ],
+ "Скоро SLA": [
+  "SLA yaxınlaşır"
+ ],
+ "Скорректировано": [
+  "Düzəldilib"
+ ],
+ "Скрыть виджет": [
+  "Vidgeti gizlət"
+ ],
+ "Скрыть доступные": [
+  "Əlçatanları gizlət"
+ ],
+ "Скрыть идентичность": [
+  "Kimliyi gizlət"
+ ],
+ "Скрыть календарь цен": [
+  "Qiymət təqvimini gizlə"
+ ],
+ "Скрыть привязки": [
+  "Keçidləri gizlət"
+ ],
+ "Слева список входящих диалогов WhatsApp": [
+  "Solda WhatsApp daxil olan söhbətlər siyahısı"
+ ],
+ "Следующее фото": [
+  "Növbəti şəkil"
+ ],
+ "Слишком много запросов, повторная попытка…": [
+  "Çox sayda sorğu, yenidən cəhd…"
+ ],
+ "Слишком много попыток. Повторите позже.": [
+  "Çox cəhd oldu. Bir az sonra yenidən yoxlayın."
+ ],
+ "Слоган": [
+  "Slogan"
+ ],
+ "Смена пароля": [
+  "Şifrə dəyişmə"
+ ],
+ "Сменить пароль": [
+  "Şifrəni dəyiş"
+ ],
+ "Сменить статус (сейчас: ": [
+  "Statusu dəyiş (indiki: "
+ ],
+ "Смотреть все": [
+  "Hamısına bax"
+ ],
+ "Смотреть услуги": [
+  "Xidmətlərə bax"
+ ],
+ "Сначала новые": [
+  "Əvvəlcə yenilər"
+ ],
+ "Сначала сконвертируйте заявку в заказ, затем добавьте этапы оплаты и штрафы.": [
+  "Əvvəlcə müraciəti sifarişə çevirin, sonra ödəniş mərhələlərini və cərimələri əlavə edin."
+ ],
+ "Сначала создайте заказ": [
+  "Əvvəlcə sifariş yaradın"
+ ],
+ "Снять выбор": [
+  "Seçimi ləğv et"
+ ],
+ "Снять": [
+  "Ləğv et"
+ ],
+ "Собранный GMV": [
+  "Yığılmış GMV"
+ ],
+ "Собрать турпакет": [
+  "Tur paketini yığ"
+ ],
+ "Согласовано с Booking Center": [
+  "Booking Center ilə razılaşdırılıb"
+ ],
+ "Согласовать изменение": [
+  "Dəyişikliyi təsdiqlə"
+ ],
+ "Согласовать отмену": [
+  "Ləğvi təsdiqlə"
+ ],
+ "Согласовать": [
+  "Təsdiq et"
+ ],
+ "Соглашение об отмене": [
+  "Ləğv haqqında razılaşma"
+ ],
+ "Создайте свою витрину": [
+  "Öz vitrininizi yaradın"
+ ],
+ "Создан": [
+  "Yaradılıb"
+ ],
+ "Создана": [
+  "Yaradılıb",
+  "Yaradıldı"
+ ],
+ "Создание заявки": [
+  "Müraciət yaratma"
+ ],
+ "Создание...": [
+  "Yaradılır..."
+ ],
+ "Создание…": [
+  "Yaradılır…"
+ ],
+ "Создано": [
+  "Yaradılıb",
+  "Yaradıldı"
+ ],
+ "Создано:": [
+  "Yaradılıb:"
+ ],
+ "Создатель": [
+  "Yaradan"
+ ],
+ "Создать аккаунт": [
+  "Hesab yarat"
+ ],
+ "Создать выплату": [
+  "Ödəniş yarat"
+ ],
+ "Создать ещё": [
+  "Yenə yarat"
+ ],
+ "Создать заказ": [
+  "Sifariş yaradın"
+ ],
+ "Создать заявку": [
+  "Müraciət yarat"
+ ],
+ "Создать кампанию": [
+  "Kampaniya yarat"
+ ],
+ "Создать клиента": [
+  "Müştəri yaratmaq"
+ ],
+ "Создать платеж": [
+  "Ödəniş yarat"
+ ],
+ "Создать пользователя": [
+  "İstifadəçi yarat"
+ ],
+ "Создать правило": [
+  "Qayda yarat"
+ ],
+ "Создать": [
+  "Yarat"
+ ],
+ "Сообщение клиента": [
+  "Müştəri mesajı"
+ ],
+ "Сообщение от неизвестного номера": [
+  "Naməlum nömrədən mesaj"
+ ],
+ "Сообщение отправлено": [
+  "Mesaj göndərildi"
+ ],
+ "Сообщение": [
+  "Mesaj"
+ ],
+ "Сообщений пока нет": [
+  "Hələ mesaj yoxdur"
+ ],
+ "Сопоставление отелей": [
+  "Otellərin uyğunlaşdırılması"
+ ],
+ "Сортировка по": [
+  "Sıralama"
+ ],
+ "Сортировка": [
+  "Sıralama"
+ ],
+ "Состав (кол-во туристов)": [
+  "Heyət (sərnişin sayı)"
+ ],
+ "Состав туристов неполный": [
+  "Sərnişin tərkibi natamam"
+ ],
+ "Состав туристов полон": [
+  "Sərnişin tərkibi tamdır"
+ ],
+ "Состояние": [
+  "Vəziyyət"
+ ],
+ "Сохранение…": [
+  "Saxlanılır…",
+  "Yadda saxlanılır…",
+  "Saxlanır…"
+ ],
+ "Сохранено": [
+  "Saxlanıb",
+  "Saxlanıldı"
+ ],
+ "Сохранить Footer": [
+  "Footer-i Saxla"
+ ],
+ "Сохранить Header": [
+  "Header-i Saxla"
+ ],
+ "Сохранить Hero": [
+  "Hero-nu Saxla"
+ ],
+ "Сохранить Дизайн": [
+  "Dizaynı Saxla"
+ ],
+ "Сохранить Поиск": [
+  "Axtarışı Saxla"
+ ],
+ "Сохранить условия": [
+  "Şərtləri saxla"
+ ],
+ "Сохранить услугу": [
+  "Xidməti yadda saxla"
+ ],
+ "Сохранить черновик": [
+  "Qaralama saxla",
+  "Qaralamağı Saxla"
+ ],
+ "Сохранить этап": [
+  "Mərhələni saxla"
+ ],
+ "Сохранить": [
+  "Saxla",
+  "Yadda saxla",
+  "Saxlamaq"
+ ],
+ "Сохранённые услуги": [
+  "Yadda saxlanılan xidmətlər"
+ ],
+ "Списание долга клиента": [
+  "Müştəri borcunun silinməsi"
+ ],
+ "Списание долга поставщику": [
+  "Təchizatçı borcunun silinməsi"
+ ],
+ "Списание долга туриста": [
+  "Turistin borcunun silinməsi"
+ ],
+ "Списание долгов": [
+  "Borcların silinməsi"
+ ],
+ "Списание неоплаченной суммы": [
+  "Ödənilməmiş məbləğin silinməsi"
+ ],
+ "Списание…": [
+  "Silinir…"
+ ],
+ "Списания долгов": [
+  "Borcların silinməsi"
+ ],
+ "Списать долги": [
+  "Borcları sil"
+ ],
+ "Списать": [
+  "Sil"
+ ],
+ "Способ оплаты": [
+  "Ödəniş üsulu"
+ ],
+ "Способ": [
+  "Üsul"
+ ],
+ "Способы оплаты": [
+  "Ödəniş üsulları"
+ ],
+ "Справка / Бизнес-словарь": [
+  "Kömək / Biznes lüğəti"
+ ],
+ "Справка": [
+  "Kömək"
+ ],
+ "Справка: {label}": [
+  "Kömək: {label}"
+ ],
+ "Справочники": [
+  "Lüğətlər"
+ ],
+ "Ср. ответ, ч": [
+  "Orta cavab, saat"
+ ],
+ "Сравнение": [
+  "Müqayisə"
+ ],
+ "Средний чек": [
+  "Orta çek"
+ ],
+ "Средний": [
+  "Orta"
+ ],
+ "Срок в ближайшие 7 дней": [
+  "Növbəti 7 gündə ödəniş"
+ ],
+ "Срок действия паспорта истекает до конца поездки — сохранение и подтверждение заблокированы": [
+  "Passport müddəti səyahətin sonunadək bitir — saxlama və təsdiq bloklanıb"
+ ],
+ "Срок действия паспорта": [
+  "Passport müddəti"
+ ],
+ "Срок действия": [
+  "Etibarlıdır"
+ ],
+ "Срок оплаты (дата)": [
+  "Ödəniş müddəti (tarix)"
+ ],
+ "Срок оплаты": [
+  "Ödəniş müddəti"
+ ],
+ "Срок паспорта": [
+  "Pasportun etibarlılıq müddəti"
+ ],
+ "Срок": [
+  "Müddət"
+ ],
+ "Срочный": [
+  "Təcili"
+ ],
+ "Ссылка на документ": [
+  "Sənədə keçid"
+ ],
+ "Ссылка провайдера": [
+  "Provayder referansı"
+ ],
+ "Ссылок": [
+  "Keçid"
+ ],
+ "Ставка (доля)": [
+  "Stavka (fraksiya)"
+ ],
+ "Ставка": [
+  "Dərəcə"
+ ],
+ "Ставка: 0 ≤ x < 1, до 6 знаков (напр. 0.05)": [
+  "Stavka: 0 ≤ x < 1, 6 rəqəmə qədər (məs. 0.05)"
+ ],
+ "Стадия": [
+  "Mərhələ"
+ ],
+ "Стадия:": [
+  "Mərhələ:"
+ ],
+ "Стало": [
+  "İndi",
+  "Yeni"
+ ],
+ "Стандарт": [
+  "Standart"
+ ],
+ "Станьте партнёром TravelHub": [
+  "TravelHub tərəfdaşı olun"
+ ],
+ "Старый архив": [
+  "Köhnə arxiv"
+ ],
+ "Статус брони": [
+  "Bron statusu"
+ ],
+ "Статус бронирования изменён": [
+  "Bron statusu dəyişdi"
+ ],
+ "Статус бронирования": [
+  "Bron statusu"
+ ],
+ "Статус был": [
+  "Əvvəlki status"
+ ],
+ "Статус вашей заявки на регистрацию продавца.": [
+  "Satıcı qeydiyyatı müraciətinizin statusu."
+ ],
+ "Статус витрины": [
+  "Vitrin statusu"
+ ],
+ "Статус влияет на автоматическое и ручное распределение заявок.": [
+  "Status sorğuların avtomatik və əl ilə bölgüsünə təsir edir."
+ ],
+ "Статус заказа изменён": [
+  "Sifariş statusu dəyişdi"
+ ],
+ "Статус заказа": [
+  "Sifariş statusu"
+ ],
+ "Статус заявки": [
+  "Müraciətin statusu"
+ ],
+ "Статус и действия": [
+  "Status və əməliyyatlar"
+ ],
+ "Статус изменён": [
+  "Status dəyişdirildi"
+ ],
+ "Статус клиента изменён": [
+  "Müştəri statusu dəyişdi"
+ ],
+ "Статус на дату": [
+  "Tarixə görə status"
+ ],
+ "Статус оплаты": [
+  "Ödəniş statusu",
+  "Ödəniş vəziyyəti"
+ ],
+ "Статус предложения": [
+  "Təklifin statusu"
+ ],
+ "Статус сбора данных": [
+  "Məlumat toplama statusu"
+ ],
+ "Статус сделки": [
+  "Sövdə statusu"
+ ],
+ "Статус стал": [
+  "Yeni status"
+ ],
+ "Статус — Все": [
+  "Status — Hamısı"
+ ],
+ "Статус": [
+  "Status",
+  "Vəziyyət"
+ ],
+ "Статусы бронирований": [
+  "Bron vəziyyətləri"
+ ],
+ "Статусы возвратов": [
+  "Geri qaytarma statusları"
+ ],
+ "Статусы заявок": [
+  "Sorğu vəziyyətləri"
+ ],
+ "Статусы оплаты": [
+  "Ödəniş vəziyyətləri"
+ ],
+ "Статусы платежей": [
+  "Ödəniş statusları"
+ ],
+ "Статусы": [
+  "Statuslar",
+  "Vəziyyətlər"
+ ],
+ "Стать партнёром": [
+  "Partnyor olun"
+ ],
+ "Стоимость заказа": [
+  "Sifariş məbləği"
+ ],
+ "Стоимость отменённых заказов": [
+  "Ləğv edilmiş sifarişlərin dəyəri"
+ ],
+ "Сторнировано": [
+  "Geri qaytarılıb"
+ ],
+ "Сторно оплаты поставщику": [
+  "Təchizatçı ödənişinin ləğvi"
+ ],
+ "Сторно штрафа клиента": [
+  "Müştəri cəriməsinin ləğvi"
+ ],
+ "Сторно штрафа поставщика": [
+  "Təchizatçı cəriməsinin ləğvi"
+ ],
+ "Страна (системная)": [
+  "Ölkə (sistem)"
+ ],
+ "Страна действия": [
+  "Qüvvədə olan ölkə"
+ ],
+ "Страна назначения": [
+  "Təyinat ölkəsi"
+ ],
+ "Страна": [
+  "Ölkə"
+ ],
+ "Страница не загрузилась. Попробуйте повторить — данные не потеряны.": [
+  "Səhifə yüklənmədi. Yenidən cəhd edin — məlumatlar itirilməyib."
+ ],
+ "Страница": [
+  "Səhifə"
+ ],
+ "Страны": [
+  "Ölkələr"
+ ],
+ "Страховка": [
+  "Sığorta"
+ ],
+ "Стрелки": [
+  "Oxlar"
+ ],
+ "Структура": [
+  "Struktur"
+ ],
+ "Судно": [
+  "Gəmi"
+ ],
+ "Сумма (валюта)": [
+  "Məbləğ (valyuta)"
+ ],
+ "Сумма в AZN (необязательно)": [
+  "AZN məbləği (istəyə bağlı)"
+ ],
+ "Сумма возвратов за период": [
+  "Dövr üçün geri qayıtış məbləği"
+ ],
+ "Сумма возвратов": [
+  "Geri qaytarma məbləği"
+ ],
+ "Сумма заказа минус подтверждённые оплаты и возвраты на выбранную дату.": [
+  "Sifariş məbləği minus seçilmiş tarixə təsdiqlənmiş ödənişlər və qaytarmalar."
+ ],
+ "Сумма заказов": [
+  "Sifariş məbləğləri"
+ ],
+ "Сумма неуспешных попыток": [
+  "Uğursuz cəhdlərin məbləği"
+ ],
+ "Сумма неуспешных": [
+  "Uğursuzların məbləği"
+ ],
+ "Сумма обязательства": [
+  "Öhdəlik məbləği"
+ ],
+ "Сумма платежа должна быть больше 0, не превышать остаток к оплате и содержать не более 2 знаков после запятой": [
+  "Ödəniş məbləği 0-dan böyük, qalıq məbləğdən çox olmamalı və 2 simvola qədər kəsr hissəyə malik olmalıdır"
+ ],
+ "Сумма платежа покрыта, но AZN-эквивалент ниже из-за разницы курса платежа и замороженного курса обязательства; остаток можно распределить вручную.": [
+  "Ödəniş məbləği örtülüdür, lakin AZN ekvivalenti ödəniş və öhdəliyin dondurulmuş məzənnəsi fərqinə görə aşağıdır; qalığı əl ilə bölmək olar."
+ ],
+ "Сумма платежа": [
+  "Ödəniş məbləği"
+ ],
+ "Сумма позиций не совпадает": [
+  "Mövqelərin məbləği uyğun gəlmir"
+ ],
+ "Сумма позиций": [
+  "Mövqe məbləği"
+ ],
+ "Сумма продаж": [
+  "Satış məbləği"
+ ],
+ "Сумма продажи и себестоимость": [
+  "Satış məbləği və maya dəyəri"
+ ],
+ "Сумма продажи": [
+  "Satış məbləği"
+ ],
+ "Сумма распределения": [
+  "Bölgü məbləği"
+ ],
+ "Сумма списания": [
+  "Silinmə məbləği"
+ ],
+ "Сумма, AZN": [
+  "Məbləğ, AZN"
+ ],
+ "Сумма": [
+  "Məbləğ"
+ ],
+ "Существующий": [
+  "Mövcud"
+ ],
+ "Сформирован": [
+  "Formalaşdırılıb"
+ ],
+ "Сходство": [
+  "Oxşarlıq"
+ ],
+ "Считать бонус": [
+  "Bonusu hesabla"
+ ],
+ "Счёт и срок оплаты": [
+  "Hesab və ödəniş müddəti"
+ ],
+ "Счёт": [
+  "Hesab-faktura",
+  "Hesab"
+ ],
+ "Таблица": [
+  "Cədvəl"
+ ],
+ "Таймаут клиента": [
+  "Müştəri vaxtı bitib"
+ ],
+ "Таймаут оплаты клиента": [
+  "Müştəri ödəniş vaxtı bitib"
+ ],
+ "Таймаут оплаты": [
+  "Ödəniş vaxtı"
+ ],
+ "Таймаут поставщика": [
+  "Təchizatçı vaxtı",
+  "Təchizatçı vaxtı bitib"
+ ],
+ "Тариф (багаж)": [
+  "Tarif (baqaj)"
+ ],
+ "Тарифы не заданы": [
+  "Tariflər təyin edilməyib"
+ ],
+ "Тарифы уточняйте у поставщика": [
+  "Tariflər üçün təchizatçı ilə əlaqə saxlayın"
+ ],
+ "Тарифы": [
+  "Tariflər"
+ ],
+ "Теги": [
+  "Teqlər",
+  "Etiketlər"
+ ],
+ "Текст не может быть пустым": [
+  "Mətn boş ola bilməz"
+ ],
+ "Текст не может превышать 5000 символов": [
+  "Mətn 5000 simvoldan çox ola bilməz"
+ ],
+ "Текст примечания…": [
+  "Qeyd mətni…"
+ ],
+ "Текущая неделя": [
+  "Cari həftə"
+ ],
+ "Текущая": [
+  "Cari"
+ ],
+ "Текущее состояние сохранено как значение по умолчанию.": [
+  "Cari vəziyyət defolt kimi saxlanıldı."
+ ],
+ "Текущий доход": [
+  "Cari gəlir"
+ ],
+ "Текущий квартал": [
+  "Cari rüb"
+ ],
+ "Текущий этап": [
+  "Cari mərhələ"
+ ],
+ "Телефон для входа": [
+  "Giriş üçün telefon",
+  "Giriş telefonu"
+ ],
+ "Телефон": [
+  "Telefon"
+ ],
+ "Тема не найдена": [
+  "Mövzu tapılmadı"
+ ],
+ "Технический": [
+  "Texniki"
+ ],
+ "Тикеты, обращения и решение проблем": [
+  "Biletlər, sorğular və problemlərin həlli"
+ ],
+ "Тип *": [
+  "Növ *"
+ ],
+ "Тип визы": [
+  "Viza növü"
+ ],
+ "Тип документа": [
+  "Sənəd növü"
+ ],
+ "Тип заявителя": [
+  "Müraciət edənin növü"
+ ],
+ "Тип клиента": [
+  "Müştəri tipi"
+ ],
+ "Тип номера / Отель": [
+  "Otaq tipi / Otel"
+ ],
+ "Тип номера": [
+  "Otaq növü"
+ ],
+ "Тип объекта": [
+  "Obyekt növü"
+ ],
+ "Тип питания": [
+  "Qidalanma növü"
+ ],
+ "Тип проводки": [
+  "Əməliyyat növü"
+ ],
+ "Тип размещения": [
+  "Yerləşmə növü"
+ ],
+ "Тип страхования": [
+  "Sığorta növü"
+ ],
+ "Тип услуги": [
+  "Xidmətin növü",
+  "Xidmət növü"
+ ],
+ "Тип — Все": [
+  "Növ — Hamısı"
+ ],
+ "Тип": [
+  "Növ"
+ ],
+ "Типы номеров": [
+  "Otaq növləri"
+ ],
+ "Типы питания": [
+  "Qidalanma növləri"
+ ],
+ "Типы размещения": [
+  "Yerləşmə növləri"
+ ],
+ "Типы услуг": [
+  "Xidmət növləri"
+ ],
+ "Товар не найден.": [
+  "Məhsul tapılmadı."
+ ],
+ "Только мои": [
+  "Yalnız mənim"
+ ],
+ "Только нераспределённые": [
+  "Yalnız bölünməmiş"
+ ],
+ "Только отмены": [
+  "Yalnız ləğvlər"
+ ],
+ "Только просроченные": [
+  "Yalnız gecikənlər"
+ ],
+ "Только с багажом": [
+  "Yalnız baqajla"
+ ],
+ "Транспорт": [
+  "Nəqliyyat"
+ ],
+ "Трансфер": [
+  "Transfer"
+ ],
+ "Трансферы": [
+  "Transferlər"
+ ],
+ "Требует внимания": [
+  "Diqqet teleb edir"
+ ],
+ "Требует уточнения": [
+  "Açıqlama tələb olunur"
+ ],
+ "Требуется QR": [
+  "QR tələb olunur"
+ ],
+ "Требуется авторизация": [
+  "Autentifikasiya tələb olunur"
+ ],
+ "Требуются правки": [
+  "Düzəliş tələb olunur"
+ ],
+ "Туда-обратно": [
+  "Gediş-dönüş"
+ ],
+ "Тур": [
+  "Tur"
+ ],
+ "Турист {n} из {total}": [
+  "Səyahətçi {n} / {total}"
+ ],
+ "Турист добавлен": [
+  "Turist əlavə edilib"
+ ],
+ "Турист удалён": [
+  "Turist silinib"
+ ],
+ "Турист": [
+  "Turist",
+  "Səyahətçi"
+ ],
+ "Туристические услуги TravelHub": [
+  "TravelHub turizm xidmətləri"
+ ],
+ "Туристы ещё не заполнены": [
+  "Turistlər hələ doldurulmayıb"
+ ],
+ "Туристы не заполнены": [
+  "Turistlər doldurulmayıb"
+ ],
+ "Туристы отсутствуют": [
+  "Səyahətçi yoxdur"
+ ],
+ "Туристы": [
+  "Turistlər",
+  "Sərnişinlər"
+ ],
+ "Турпакет": [
+  "Tur paketi"
+ ],
+ "Туры будущего сезона — бронируйте заранее": [
+  "Gələcək mövsəm üçün turlar — əvvəli rezervasiya edin"
+ ],
+ "Туры, отели, трансферы...": [
+  "Turlar, otellər, transferlər..."
+ ],
+ "Туры, отели, экскурсии, транспорт и многое другое из одного места.": [
+  "Turlar, otellər, ekskursiyalar, nəqliyyat və daha çox bir yerdən."
+ ],
+ "Туры, отели, экскурсии, транспорт и многое другое.": [
+  "Turlar, otellər, ekskursiyalar, nəqliyyat və daha çox."
+ ],
+ "Туры": [
+  "Turlar"
+ ],
+ "У блока нет текстовых настроек.": [
+  "Blokun mətn parametrləri yoxdur."
+ ],
+ "У вас нет прав на просмотр аналитики для доступа к Command Center.": [
+  "Command Center-ə giriş üçün analitika icazəsi yoxdur."
+ ],
+ "Убраны из списка — больше нет в справочнике поставщика:": [
+  "Siyahıdan çıxarıldı — təchizatçı məlumat kitabında artıq yoxdur:"
+ ],
+ "Убрать": [
+  "Sil"
+ ],
+ "Убыток от отмен": [
+  "Ləğvlərdən itki"
+ ],
+ "Уведомления": [
+  "Bildirişlər"
+ ],
+ "Удал.": [
+  "Sil"
+ ],
+ "Удаление предназначено для ошибочно созданных обращений.": [
+  "Silmə yanlış yaradılmış müraciətlər üçündür."
+ ],
+ "Удалено": [
+  "Silinən"
+ ],
+ "Удалить виджет": [
+  "Vidgeti sil"
+ ],
+ "Удалить запись?": [
+  "Qeydi silmək?"
+ ],
+ "Удалить обращение?": [
+  "Müraciəti silmək?"
+ ],
+ "Удалить примечание?": [
+  "Qeydi silmək?"
+ ],
+ "Удалить слайд": [
+  "Slaydı sil"
+ ],
+ "Удалить": [
+  "Sil",
+  "Silmək"
+ ],
+ "Удержание": [
+  "Saxlama"
+ ],
+ "Уже есть аккаунт?": [
+  "Hesabınız var?"
+ ],
+ "Узнаваемость": [
+  "Tanınma"
+ ],
+ "Укажите email или телефон покупателя": [
+  "Müştərinin e-poçtunu və ya telefonunu daxil edin"
+ ],
+ "Укажите имя и фамилию": [
+  "Adı və soyadı göstərin"
+ ],
+ "Укажите код и название": [
+  "Kod və ad daxil edin"
+ ],
+ "Укажите код поставщика": [
+  "Təchizatçı kodunu daxil edin"
+ ],
+ "Укажите комментарий": [
+  "Şərh yazın"
+ ],
+ "Укажите корректную цену": [
+  "Düzgün qiymət göstərin"
+ ],
+ "Укажите корректный email": [
+  "Düzgün e-poçt daxil edin"
+ ],
+ "Укажите корректный email.": [
+  "Düzgün email daxil edin."
+ ],
+ "Укажите название отеля": [
+  "Otel adını daxil edin"
+ ],
+ "Укажите номер телефона": [
+  "Telefon nömrəsi göstərin"
+ ],
+ "Укажите причину (мин. 3 символа)": [
+  "Səbəb göstərin (min 3 simvol)"
+ ],
+ "Укажите причину": [
+  "Səbəbi göstərin"
+ ],
+ "Укажите публичное имя (псевдоним или бренд)": [
+  "İctimai adı göstərin (ləqəb və ya brend)"
+ ],
+ "Улучшенный": [
+  "Superior"
+ ],
+ "Управление бронированиями и подтверждениями": [
+  "Bronlamalar və təsdiqlər idarəsi"
+ ],
+ "Управление клиентами": [
+  "Müştəri idarəetməsi"
+ ],
+ "Управление обращениями": [
+  "Müraciətlərin idarəsi"
+ ],
+ "Управление пользователями и ролями": [
+  "İstifadəçi və rol idarəsi"
+ ],
+ "Управление товарами, тарифами и availability": [
+  "Məhsullar, tariflər və availability idarəsi"
+ ],
+ "Упущенный GMV": [
+  "İtirilmiş GMV"
+ ],
+ "Урегулирование": [
+  "Tənzimləmə"
+ ],
+ "Условие / штраф": [
+  "Şərt / cərimə"
+ ],
+ "Условие": [
+  "Şərt"
+ ],
+ "Условия оплаты поставщикам": [
+  "Təchizatçılara ödəniş şərtləri"
+ ],
+ "Условия отмены": [
+  "Ləğv şərtləri"
+ ],
+ "Условия по поставщикам сохранены": [
+  "Təchizatçı şərtləri saxlanılıb"
+ ],
+ "Условия приняты": [
+  "Şərtlər qəbul edilib"
+ ],
+ "Условия": [
+  "Şərtlər"
+ ],
+ "Услуг без заказов": [
+  "Satışı olmayan xidmətlər"
+ ],
+ "Услуг без продаж": [
+  "Satışı olmayan xidmətlər"
+ ],
+ "Услуг пока нет": [
+  "Hələ xidmət yoxdur"
+ ],
+ "Услуг пока нет.": [
+  "Hələ xidmət yoxdur."
+ ],
+ "Услуг": [
+  "Xidmətlər"
+ ],
+ "Услуга ещё не опубликована или не существует.": [
+  "Xidmət hələ dərc olunmayıb və ya mövcud deyil."
+ ],
+ "Услуга началась": [
+  "Xidmət başladı"
+ ],
+ "Услуга не найдена или недоступна на этой витрине.": [
+  "Xidmət tapılmadı və ya bu vitrində mövcud deyil."
+ ],
+ "Услуга не найдена": [
+  "Xidmət tapılmadı"
+ ],
+ "Услуга недоступна": [
+  "Xidmət mövcud deyil"
+ ],
+ "Услуга": [
+  "Xidmət"
+ ],
+ "Услуги без продаж": [
+  "Satis olmadan xidmetler",
+  "Satışı olmayan xidmətlər"
+ ],
+ "Услуги в заказе": [
+  "Sifarişdə xidmətlər"
+ ],
+ "Услуги и расчёты": [
+  "Xidmətlər və hesablaşmalar"
+ ],
+ "Услуги": [
+  "Xidmətlər"
+ ],
+ "Успешные платежи": [
+  "Uğurlu ödənişlər"
+ ],
+ "Утвердить": [
+  "Təsdiqlə"
+ ],
+ "Уточнить": [
+  "Dəqiqləşdir"
+ ],
+ "Участие": [
+  "İştirak"
+ ],
+ "Учётная запись": [
+  "Hesab"
+ ],
+ "Ушедший": [
+  "Uzanmış"
+ ],
+ "ФИНАНСЫ": [
+  "MALİYYƏ"
+ ],
+ "ФИО гида": [
+  "Bələdçinin adı"
+ ],
+ "Файл (PDF, Word, изображение)": [
+  "Fayl (PDF, Word, şəkil)"
+ ],
+ "Файл выбран: ": [
+  "Fayl seçildi: "
+ ],
+ "Файл": [
+  "Fayl"
+ ],
+ "Фактическая прибыль требует утверждённой политики признания по подтверждённым сервисным событиям (Phase 5); не выводится как «получено − выплаты».": [
+  "Faktiki mənfəət təsdiqlənmiş xidmət hadisələri üzrə rəsmi tanınma siyasəti tələb edir (Phase 5); «daxilolma − ödənişlər» kimi hesablanmır."
+ ],
+ "Фактическая прибыль": [
+  "Faktiki mənfəət"
+ ],
+ "Фактически оплаченная часть квалифицирующих заказов": [
+  "Keyfiyyətli sifarişlərin ödənilmiş hissəsi"
+ ],
+ "Фактически полученные платежи за период": [
+  "Dövr üçün həqiqətən alınmış ödənişlər"
+ ],
+ "Фактически полученные платежи за подписки": [
+  "Abunəliklər üzrə həqiqətən alınmış ödənişlər"
+ ],
+ "Фактические выплаты": [
+  "Faktiki ödənişlər"
+ ],
+ "Фактические поступления": [
+  "Faktiki daxilolmalar"
+ ],
+ "Фактическое GMV": [
+  "Faktiki GMV"
+ ],
+ "Фамилия и имя": [
+  "Soyad və ad"
+ ],
+ "Фамилия": [
+  "Soyad"
+ ],
+ "Физлица": [
+  "Fiziki şəxslər"
+ ],
+ "Физлицо": [
+  "Fiziki şəxs"
+ ],
+ "Фильтр по периоду": [
+  "Dövr filtri"
+ ],
+ "Фильтр по разделу": [
+  "Bölməyə görə filtr"
+ ],
+ "Фильтр по типу темы": [
+  "Mövzu növünə görə filtr"
+ ],
+ "Фильтры для этой категории недоступны": [
+  "Bu kateqoriya üçün filtrlər yoxdur"
+ ],
+ "Фильтры": [
+  "Filtrlər"
+ ],
+ "Фин. результат завершённых": [
+  "Tamamlanmış maliyyə nəticəsi"
+ ],
+ "Фин. статус": [
+  "Maliyyə statusu"
+ ],
+ "Финально подтверждено": [
+  "Son təsdiqlənib"
+ ],
+ "Финальное подтверждение данных туристов": [
+  "Sərnişin məlumatlarının son təsdiqi"
+ ],
+ "Финальное подтверждение заказа": [
+  "Sifarişin son təsdiqi"
+ ],
+ "Финальное подтверждение отклонено": [
+  "Son təsdiq rədd edildi"
+ ],
+ "Финальное подтверждение": [
+  "Son təsdiq"
+ ],
+ "Финансовая история": [
+  "Maliyyə tarixçəsi"
+ ],
+ "Финансовая корректировка": [
+  "Maliyyə düzəlişi"
+ ],
+ "Финансовая сводка по сделке": [
+  "Sövdə üzrə maliyyə icmalı"
+ ],
+ "Финансовая сводка": [
+  "Maliyyə xülasəsi"
+ ],
+ "Финансовое урегулирование подтверждено": [
+  "Maliyyə tənzimlənməsi təsdiqlənib"
+ ],
+ "Финансовое урегулирование утверждено": [
+  "Maliyyə tənzimlənməsi təsdiq edilib"
+ ],
+ "Финансовый журнал": [
+  "Maliyyə jurnalı"
+ ],
+ "Финансовый результат": [
+  "Maliyyə nəticəsi"
+ ],
+ "Финансовый центр — NOT STARTED; реализован только раздел «Платежи».": [
+  "Maliyyə mərkəzi — NOT STARTED; yalnız «Ödənişlər» bölməsi mövcuddur."
+ ],
+ "Финансы": [
+  "Maliyyə"
+ ],
+ "Форма оплаты": [
+  "Ödəniş forması",
+  "Ödəniş üsulu"
+ ],
+ "Формула": [
+  "Formula"
+ ],
+ "Форс-мажор": [
+  "Fors-major"
+ ],
+ "Фото на проверку имени": [
+  "Ad yoxlaması üçün foto"
+ ],
+ "Фото": [
+  "Foto"
+ ],
+ "Фотограф": [
+  "Fotoqraf",
+  "Fotoreporter"
+ ],
+ "Фотографии появятся позже": [
+  "Şəkillər daha sonra əlavə olunacaq"
+ ],
+ "Характеристики": [
+  "Xüsusiyyətlər"
+ ],
+ "Хлебные крошки": [
+  "Breadcrumbs"
+ ],
+ "Хронология": [
+  "Xronologiya"
+ ],
+ "Цвет акцента": [
+  "Vurğu rəngi"
+ ],
+ "Цвет текста": [
+  "Mətn rəngi"
+ ],
+ "Цвет фона": [
+  "Fon rəngi"
+ ],
+ "Цель": [
+  "Məqsəd"
+ ],
+ "Цена витрины": [
+  "Vitrin qiyməti"
+ ],
+ "Цена до": [
+  "Qiymətə qədər"
+ ],
+ "Цена изменена": [
+  "Qiymət dəyişdirilib",
+  "Qiymət dəyişdi"
+ ],
+ "Цена изменилась": [
+  "Qiymət dəyişdi"
+ ],
+ "Цена клиента": [
+  "Müştəri qiyməti"
+ ],
+ "Цена от": [
+  "Qiymət"
+ ],
+ "Цена платформы": [
+  "Platforma qiyməti"
+ ],
+ "Цена по возрастанию": [
+  "Qiymət artan"
+ ],
+ "Цена по запросу": [
+  "Qiymət sorğu əsasında"
+ ],
+ "Цена по убыванию": [
+  "Qiymət azalan"
+ ],
+ "Цена поставщика": [
+  "Təchizatçı qiyməti"
+ ],
+ "Цена предложения изменилась:": [
+  "Təklifin qiyməti dəyişdi:"
+ ],
+ "Цена продажи": [
+  "Satış qiyməti"
+ ],
+ "Цена": [
+  "Qiymət"
+ ],
+ "Цена: по возрастанию": [
+  "Qiymət: artan"
+ ],
+ "Цена: по убыванию": [
+  "Qiymət: azalan"
+ ],
+ "Центр заявок": [
+  "Sorğu Mərkəzi"
+ ],
+ "Центр операций": [
+  "Əməliyyat Mərkəzi"
+ ],
+ "Центр принятия решений": [
+  "Qərar Mərkəzi"
+ ],
+ "Цены в разных валютах — сравнение недоступно": [
+  "Fərqli valyutalarda qiymətlər — müqayisə mümkün deyil"
+ ],
+ "Цены и карточки не изменены. Обычно это означает, что у поставщика нет доступных тарифов на эти даты,": [
+  "Qiymətlər və kartlar dəyişdirilmədi. Adətən bu, təchizatçının bu tarixlər üçün tarifinin olmaması deməkdir,"
+ ],
+ "Цены и сроки услуги": [
+  "Qiymətlər və xidmət müddəti"
+ ],
+ "Цены от партнёров с наценкой платформы — финальная стоимость сразу на витрине.": [
+  "Tərəfdaşların qiymətləri platforma marjası ilə — son dəyər vitrində dərhal görünür."
+ ],
+ "Цены от партнёров уже включают наценку платформы — вы видите финальную стоимость.": [
+  "Tərəfdaşların qiymətləri platforma marjasını da ehtiva edir — son dəyəri görürsünüz."
+ ],
+ "Цены приведены к одной валюте": [
+  "Qiymətlər vahid valyutaya çevrilib"
+ ],
+ "Частично выплачено": [
+  "Qismən ödənilib"
+ ],
+ "Частично выполнен": [
+  "Qismən icra olunub"
+ ],
+ "Частично выполненные заказы.": [
+  "Qismən icra edilmiş sifarişlər."
+ ],
+ "Частично исполнен": [
+  "Qismən icra olunub"
+ ],
+ "Частично оплачен": [
+  "Qismən ödənilib"
+ ],
+ "Частично оплаченные заказы.": [
+  "Qismən ödənilmiş sifarişlər."
+ ],
+ "Частично оплачено": [
+  "Qismən ödənilib"
+ ],
+ "Частично распределён": [
+  "Qismən bölünüb"
+ ],
+ "Частично": [
+  "Qismən"
+ ],
+ "Частично: посчитано": [
+  "Qismən: hesablandı"
+ ],
+ "Частичное": [
+  "Qismən"
+ ],
+ "Частичные оплаты": [
+  "Qismi ödənişlər"
+ ],
+ "Частичный возврат": [
+  "Qismən qaytarma"
+ ],
+ "Черновик": [
+  "Qaralama"
+ ],
+ "Черновики": [
+  "Qaralamalar"
+ ],
+ "Честные цены": [
+  "Dürüst qiymətlər"
+ ],
+ "Чистые платежи": [
+  "Xalis ödənişlər"
+ ],
+ "Чистый денежный поток требует полных явных источников входящих и исходящих движений (Phase 5); здесь не выводится.": [
+  "Saf pul axını daxil olan və çıxan hərəkətlərin tam və açıq mənbələrini tələb edir (Phase 5); burada hesablanmır."
+ ],
+ "Чистый денежный поток": [
+  "Saf pul axını"
+ ],
+ "Что или куда?": [
+  "Nə və ya hara?"
+ ],
+ "Что ищете?": [
+  "Nə axtarırsınız?"
+ ],
+ "Что может подтвердить": [
+  "Nə təsdiq edə bilər"
+ ],
+ "Что оплачено": [
+  "Ödənilən"
+ ],
+ "Что-то пошло не так": [
+  "Nəsə səhv getdi"
+ ],
+ "Ширина контейнера": [
+  "Konteyner genişliyi"
+ ],
+ "Шрифт": [
+  "Şrift"
+ ],
+ "Штраф клиента — доля платформы": [
+  "Müştəri cəriməsi — platforma payı"
+ ],
+ "Штраф клиента": [
+  "Müştəri cəriməsi"
+ ],
+ "Штраф от поставщика — доля поставщика": [
+  "Təchizatçı cəriməsi — təchizatçı payı"
+ ],
+ "Штраф от поставщика": [
+  "Təchizatçı cəriməsi"
+ ],
+ "Штраф туриста": [
+  "Turist cəriməsi"
+ ],
+ "Штраф": [
+  "Cərimə"
+ ],
+ "Штрафы и возвраты": [
+  "Cərimələr və qaytarmalar"
+ ],
+ "Штрафы клиента": [
+  "Müştəri cərimələri"
+ ],
+ "Штрафы клиентам": [
+  "Müştəri cərimələri"
+ ],
+ "Штрафы от поставщика": [
+  "Təchizatçı cərimələri"
+ ],
+ "Эконом": [
+  "Ekonom"
+ ],
+ "Экскурсии": [
+  "Ekskursiyalar"
+ ],
+ "Экскурсия": [
+  "Ekskursiya"
+ ],
+ "Экспорт XLS": [
+  "XLS ixracı"
+ ],
+ "Экспорт XLSX": [
+  "XLSX ixracı"
+ ],
+ "Экспорт в CSV": [
+  "CSV-ə ixrac"
+ ],
+ "Экспорт в XLSX": [
+  "XLSX-ə ixrac"
+ ],
+ "Экспорт выбранных": [
+  "Seçilmişləri ixrac et"
+ ],
+ "Экспорт": [
+  "İxrac"
+ ],
+ "Экспорт…": [
+  "İxrac…"
+ ],
+ "Эскалация": [
+  "Miqrasiya"
+ ],
+ "Эскалирован": [
+  "Miqrasiya edilib"
+ ],
+ "Эскалированных": [
+  "Miqrasiya edilmiş"
+ ],
+ "Эскалировать": [
+  "Miqrasiya et"
+ ],
+ "Этап (например, Первоначальная оплата)": [
+  "Mərhələ (məsələn, İlkin ödəniş)"
+ ],
+ "Этап": [
+  "Mərhələ"
+ ],
+ "Этот год": [
+  "Bu il"
+ ],
+ "Этот месяц": [
+  "Bu ay"
+ ],
+ "Эфф. ставка": [
+  "Eff. dərəcə"
+ ],
+ "Эффективные разрешения": [
+  "Effektiv icazələr"
+ ],
+ "Юридическое название": [
+  "Hüquqi ad"
+ ],
+ "Я принимаю условия партнёрского соглашения TravelHub и подтверждаю достоверность данных.": [
+  "TravelHub tərəfdaşlıq şərtlərini qəbul edirəm və məlumatların doğruluğunu təsdiq edirəm."
+ ],
+ "Язык": [
+  "Dil"
+ ],
+ "автор": [
+  "tərəfindən"
+ ],
+ "без названия": [
+  "adsız"
+ ],
+ "бессрочно": [
+  "müddətsiz"
+ ],
+ "взаимное соглашение": [
+  "qarşılıqlı razılaşma"
+ ],
+ "взр.": [
+  "böyük",
+  "yetkin"
+ ],
+ "вина Navitravel": [
+  "Navitravel-in günahı"
+ ],
+ "вина поставщика": [
+  "təchizatçının günahı"
+ ],
+ "вина туриста": [
+  "müştərinin günahı"
+ ],
+ "временно недоступен": [
+  "müvəqqəti əlçatmazdır"
+ ],
+ "года": [
+  "yaş"
+ ],
+ "да": [
+  "bəli"
+ ],
+ "даты": [
+  "tarix"
+ ],
+ "дет.": [
+  "uşaq"
+ ],
+ "детей": [
+  "uşaq"
+ ],
+ "для путешествий": [
+  "səyahətlər üçün"
+ ],
+ "дн.": [
+  "gün"
+ ],
+ "дней": [
+  "gün"
+ ],
+ "до 5000 символов": [
+  "5000 simvola qədər"
+ ],
+ "до": [
+  "maks"
+ ],
+ "добавлена": [
+  "əlavə edilib"
+ ],
+ "долг": [
+  "borc"
+ ],
+ "за всех": [
+  "hamısı üçün"
+ ],
+ "за период": [
+  "dövr ərzində"
+ ],
+ "за проверяемый период": [
+  "yoxlanılan dövr üçün"
+ ],
+ "загрузка…": [
+  "yüklənir…"
+ ],
+ "записей": [
+  "qeyd"
+ ],
+ "из": [
+  "/",
+  "dən"
+ ],
+ "карточек к архивации. Проверьте список перед подтверждением.": [
+  "arxivlənməli kart var. Təsdiqdən əvvəl siyahını yoxlayın."
+ ],
+ "клиент–партнёр": [
+  "müştəri–tərəfdaş"
+ ],
+ "лет": [
+  "yaş"
+ ],
+ "либо изменился сезон/окно продаж. Повторите проверку на другой период или проверьте наличие на сайте поставщика.": [
+  "və ya mövsüm/satış pəncərəsi dəyişib. Yoxlamanı başqa dövr üçün təkrarlayın və ya təchizatçının saytında mövcudluğu yoxlayın."
+ ],
+ "мс": [
+  "ms"
+ ],
+ "не настроен": [
+  "qurulmayıb"
+ ],
+ "не создан": [
+  "yaradılmayıb"
+ ],
+ "не создана": [
+  "yaradılmayıb"
+ ],
+ "нет": [
+  "xeyr",
+  "yoxdur"
+ ],
+ "ночей": [
+  "gecə"
+ ],
+ "ночь": [
+  "gecə"
+ ],
+ "ожидает создания": [
+  "yaradılmasını gözləyir"
+ ],
+ "остаток": [
+  "qalıq"
+ ],
+ "от": [
+  "min",
+  "dən",
+  "ön"
+ ],
+ "откройте реестр продаж": [
+  "satış reyestrini açın"
+ ],
+ "предложений": [
+  "təklif"
+ ],
+ "с заказами": [
+  "sifarişləri olan"
+ ],
+ "с": [
+  "san"
+ ],
+ "совпадение": [
+  "uyğunluq"
+ ],
+ "только что": [
+  "indi"
+ ],
+ "требуется возврат или признание доходом/штрафом": [
+  "qaytarma və ya gəlir/cərimə kimi tanınma tələb olunur"
+ ],
+ "у клиента остаток": [
+  "müştəridə qalıq"
+ ],
+ "уже была": [
+  "artıq var idi"
+ ],
+ "укажите имя, фамилию и дату рождения": [
+  "ad, soyad və doğum tarixini daxil edin"
+ ],
+ "уникальных клиентов": [
+  "ünikal müştəri"
+ ],
+ "услуг": [
+  "xidmət"
+ ],
+ "форс-мажор": [
+  "fors-major"
+ ],
+ "чел.": [
+  "nəfər"
+ ],
+ "шт.": [
+  "ədəd"
+ ],
+ "— выберите заказ —": [
+  "— sifariş seçin —"
+ ],
+ "— выберите —": [
+  "— seçin —"
+ ],
+ "— не выбран —": [
+  "— seçilməyib —"
+ ],
+ "— не указывать —": [
+  "— göstərmə —"
+ ],
+ "№ Заявки": [
+  "Sorğu №"
+ ],
+ "← К списку": [
+  "← Siyahıya"
+ ],
+ "← Ко всем темам": [
+  "← Bütün mövzulara"
+ ],
+ "← Менеджеры": [
+  "← Menecerlər"
+ ],
+ "← На витрину": [
+  "← Vitrinə"
+ ],
+ "← Назад": [
+  "← Geri"
+ ],
+ "− Выплаты поставщикам": [
+  "− Təchizatçılara ödənişlər"
+ ],
+ "⚠ Расхождение": [
+  "⚠ Fərq"
+ ],
+ "✅ Опубликован — доступен для заказов": [
+  "✅ Dərc edilib — sifarişlər üçün əlçatandır"
+ ],
+ "✅ Опубликовать": [
+  "✅ Dərc et"
+ ],
+ "✏️ Редактирование: PATCH /products/:id — требуется право catalog.product.write": [
+  "✏️ Redaktə: PATCH /products/:id — catalog.product.write tələb olunur"
+ ],
+ "✏️ Редактировать": [
+  "✏️ Redaktə et"
+ ],
+ "✓ Баланс": [
+  "✓ Balans"
+ ],
+ "✓ Валидно": [
+  "✓ Keçərli"
+ ],
+ "✓ Запрос отправлен": [
+  "Əricət göndərildi"
+ ],
+ "✓ Пароль обновлён, активные сессии отозваны": [
+  "✓ Şifrə yeniləndi, aktiv sessiyalar ləğv olundu"
+ ],
+ "✗ Критическое": [
+  "✗ Kritik"
+ ],
+ "✗ Невалидно": [
+  "✗ Keçərsiz"
+ ],
+ "⟳ Обновить": [
+  "⟳ Yenilə"
+ ],
+ "💾 Сохранить": [
+  "💾 Saxla"
+ ],
+ "🔐 Смена роли и статуса аудитируется в security.AuditLog. Новые роли не создаются — только канонические из RBAC Matrix.": [
+  "🔐 Rol və status dəyişikliyi security.AuditLog-da audit edilir. Yeni rollar yaradılmır — yalnız RBAC Matrix-dən canonical."
+ ],
+ "🔐 Требуется право «Создание и изменение турпродуктов» (ADMIN, MODERATOR). Публикация — отдельным шагом.": [
+  "🔐 «Tur məhsullarının yaradılması və dəyişdirilməsi» hüququ tələb olunur (ADMIN, MODERATOR). Dərc ayrıca addımdadır."
+ ],
+ "🗄 В архив": [
+  "🗄 Arxivə"
+ ],
+ "＋ Создать обращение": [
+  "＋ Müraciət yarat"
+ ],
+ "＋ Создать пользователя": [
+  "＋ İstifadəçi yarat"
+ ],
+ "＋ Создать продукт": [
+  "＋ Məhsul yarat"
+ ]
+}

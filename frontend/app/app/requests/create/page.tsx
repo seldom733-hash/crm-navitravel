@@ -571,7 +571,7 @@ export default function CreateRequestPage() {
         <label className={label}>{tr("Фамилия", "Soyad", "Last name")}<input className={input} value={newCustomer.lastName} onChange={(e) => setNewCustomer({ ...newCustomer, lastName: e.target.value })} /></label>
         <label className={label}>{tr("Имя", "Ad", "First name")}<input className={input} value={newCustomer.firstName} onChange={(e) => setNewCustomer({ ...newCustomer, firstName: e.target.value })} /></label>
         <label className={label}>{tr("Телефон", "Telefon", "Phone")}<input className={input} value={newCustomer.phone} onChange={(e) => setNewCustomer({ ...newCustomer, phone: e.target.value })} placeholder="+994..." /></label>
-        <label className={label}>Email<input className={input} value={newCustomer.email} onChange={(e) => setNewCustomer({ ...newCustomer, email: e.target.value })} /></label>
+        <label className={label}>{tr("Email", "E-poçt", "Email")}<input className={input} value={newCustomer.email} onChange={(e) => setNewCustomer({ ...newCustomer, email: e.target.value })} /></label>
       </div>}
       <label className="mt-3 flex items-center gap-2 text-xs text-ink/70">
         <input

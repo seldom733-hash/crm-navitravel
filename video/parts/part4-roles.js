@@ -5,6 +5,7 @@
  */
 "use strict";
 const { Recorder, sleep } = require("../lib/recorder");
+const { N, ui, uiAlt, uiStart, uiLabel } = require("../lib/i18n");
 
 const PASS = process.env.DEMO_PASSWORD || "Navi2026!";
 
@@ -92,7 +93,7 @@ async function main() {
   });
   await r.say("Реестр у менеджера открывается в режиме «Только мои»: здесь его собственные сделки. Переключатель «Все сделки» рядом, если нужно подменить коллегу.", async () => {
     await open("/app/finance/deals");
-    await r.highlight(page.getByRole("button", { name: "Только мои" }), 3000);
+    await r.highlight(page.getByRole("button", { name: ui("Только мои") }), 3000);
   });
   await r.say("В «Моём статусе» менеджер отмечает, свободен он, занят или отсутствует. От этого зависит, будут ли ему автоматически назначаться новые заявки.", async () => {
     await open("/app/my-status");

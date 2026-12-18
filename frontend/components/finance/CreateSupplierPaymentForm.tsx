@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatPrice, t, useLocale } from "@/lib/i18n";
+import { dealText } from "@/lib/deals-i18n";
 import {
   financeCenterApi,
   type SupplierObligation,
@@ -154,7 +155,7 @@ export default function CreateSupplierPaymentForm({
       onCreated?.();
       setTimeout(onClose, 900);
     } catch (e) {
-      setError((e as Error).message || "Не удалось создать платёж поставщику");
+      setError((e as Error).message || dealText(locale, "Не удалось создать платёж поставщику"));
     } finally {
       setBusy(false);
     }
@@ -167,19 +168,19 @@ export default function CreateSupplierPaymentForm({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Создать платёж поставщику"
+        aria-label={dealText(locale, "Создать платёж поставщику")}
         className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <h2 className="mb-4 text-lg font-bold text-ink">Создать платёж поставщику</h2>
+        <h2 className="mb-4 text-lg font-bold text-ink">{dealText(locale, "Создать платёж поставщику")}</h2>
 
         {success ? (
           <div className="space-y-4">
             <div role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-              Платёж поставщику создан.
+              {dealText(locale, "Платёж поставщику создан.")}
             </div>
             <button type="button" onClick={onClose} className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-ink/60 hover:bg-panel">
-              Закрыть
+              {dealText(locale, "Закрыть")}
             </button>
           </div>
         ) : (
@@ -190,25 +191,25 @@ export default function CreateSupplierPaymentForm({
                 onClick={() => setDirection("EXPENSE")}
                 className={`flex-1 rounded-md px-3 py-2 font-semibold ${direction === "EXPENSE" ? "bg-rose-100 text-rose-700" : "text-ink/60"}`}
               >
-                Расход · платёж поставщику
+                {dealText(locale, "Расход · платёж поставщику")}
               </button>
               <button
                 type="button"
                 onClick={() => setDirection("INCOME")}
                 className={`flex-1 rounded-md px-3 py-2 font-semibold ${direction === "INCOME" ? "bg-emerald-100 text-emerald-800" : "text-ink/60"}`}
               >
-                Приход · возврат от поставщика
+                {dealText(locale, "Приход · возврат от поставщика")}
               </button>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60">Заказ</label>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60">{dealText(locale, "Заказ")}</label>
               <input value={`${orderCode}${bookingCode ? ` · ${bookingCode}` : ""}`} readOnly disabled className="w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm text-ink/60" />
             </div>
 
             <div>
               <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60" htmlFor="supplier-payment-supplier">
-                Поставщик
+                {dealText(locale, "Поставщик")}
               </label>
               <select
                 id="supplier-payment-supplier"
@@ -220,7 +221,7 @@ export default function CreateSupplierPaymentForm({
                 {defaultSupplierCode && !suppliers.some((supplier) => supplier.supplierCode === defaultSupplierCode) && (
                   <option value={defaultSupplierCode}>{defaultSupplierName ?? defaultSupplierCode}</option>
                 )}
-                <option value="">Выберите поставщика</option>
+                <option value="">{dealText(locale, "Выберите поставщика")}</option>
                 {suppliers.map((supplier) => (
                   <option key={supplier.supplierCode} value={supplier.supplierCode}>
                     {supplier.partnerName ? `${supplier.partnerName} (${supplier.supplierCode})` : supplier.supplierCode}
@@ -231,22 +232,22 @@ export default function CreateSupplierPaymentForm({
 
             <div className="grid grid-cols-3 gap-2 rounded-lg border border-line bg-panel px-3 py-2.5 text-xs">
               <div>
-                <div className="font-semibold uppercase tracking-wide text-ink/60">Себестоимость</div>
+                <div className="font-semibold uppercase tracking-wide text-ink/60">{dealText(locale, "Себестоимость")}</div>
                 <div className="mt-1 font-semibold text-ink">{formatPrice(cost.toFixed(2), "AZN", locale) ?? "—"}</div>
               </div>
               <div>
-                <div className="font-semibold uppercase tracking-wide text-ink/60">Оплачено</div>
+                <div className="font-semibold uppercase tracking-wide text-ink/60">{dealText(locale, "Оплачено")}</div>
                 <div className="mt-1 font-semibold text-emerald-700">{formatPrice(paid.toFixed(2), "AZN", locale) ?? "—"}</div>
               </div>
               <div>
-                <div className="font-semibold uppercase tracking-wide text-ink/60">Осталось</div>
+                <div className="font-semibold uppercase tracking-wide text-ink/60">{dealText(locale, "Осталось")}</div>
                 <div className="mt-1 font-semibold text-amber-700">{formatPrice(remaining.toFixed(2), "AZN", locale) ?? "—"}</div>
               </div>
             </div>
 
             <div>
               <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60" htmlFor="supplier-payment-amount">
-                Сумма платежа *
+                {dealText(locale, "Сумма платежа *")}
               </label>
               <input
                 id="supplier-payment-amount"
@@ -260,7 +261,7 @@ export default function CreateSupplierPaymentForm({
                 className="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm"
               />
               <div className="mt-1 text-xs text-ink/60">
-                {direction === "EXPENSE" ? "Не больше остатка к оплате поставщику" : "Сумма возврата от поставщика"}
+                {direction === "EXPENSE" ? dealText(locale, "Не больше остатка к оплате поставщику") : dealText(locale, "Сумма возврата от поставщика")}
               </div>
             </div>
 
@@ -285,7 +286,7 @@ export default function CreateSupplierPaymentForm({
 
             <div>
               <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60" htmlFor="supplier-payment-reason">
-                Причина *
+                {dealText(locale, "Причина *")}
               </label>
               <input
                 id="supplier-payment-reason"
@@ -295,12 +296,12 @@ export default function CreateSupplierPaymentForm({
                 maxLength={255}
                 className="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm"
               />
-              <div className="mt-1 text-xs text-ink/60">Обязательно, 1–255 символов</div>
+              <div className="mt-1 text-xs text-ink/60">{dealText(locale, "Обязательно, 1–255 символов")}</div>
             </div>
 
             <div>
               <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60" htmlFor="supplier-payment-note">
-                Примечание
+                {dealText(locale, "Примечание")}
               </label>
               <textarea
                 id="supplier-payment-note"
@@ -314,7 +315,7 @@ export default function CreateSupplierPaymentForm({
 
             {direction === "EXPENSE" && obligations.length === 0 && (
               <p className="text-xs text-ink/60">
-                По заказу нет обязательств — платёж будет создан без распределения, только с привязкой к заказу.
+                {dealText(locale, "По заказу нет обязательств — платёж будет создан без распределения, только с привязкой к заказу.")}
               </p>
             )}
             {error && <p className="text-xs text-rose-600">{error}</p>}
@@ -325,10 +326,10 @@ export default function CreateSupplierPaymentForm({
                 disabled={!canSubmit}
                 className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
               >
-                {busy ? "…" : "Создать"}
+                {busy ? "…" : dealText(locale, "Создать")}
               </button>
               <button type="button" onClick={onClose} disabled={busy} className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-ink/60">
-                Отмена
+                {dealText(locale, "Отмена")}
               </button>
             </div>
           </form>

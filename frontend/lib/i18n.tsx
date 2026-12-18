@@ -2384,7 +2384,7 @@ export const DICT: Record<string, Record<Locale, string>> = {
   "user.status.ACTIVE": { ru: "Активен", az: "Aktiv", en: "Active" },
   "user.status.INACTIVE": { ru: "Неактивен", az: "Deaktiv", en: "Inactive" },
   "user.status.LOCKED": { ru: "Заблокирован", az: "Kilidlenib", en: "Locked" },
-  "user.role.ADMIN": { ru: "Администратор", az: "Adminstrator", en: "Administrator" },
+  "user.role.ADMIN": { ru: "Администратор", az: "Administrator", en: "Administrator" },
   "rbac.title": { ru: "Роли и права доступа", az: "Rollar və icazələr", en: "Roles and permissions" },
   "rbac.back_to_users": { ru: "К пользователям", az: "İstifadəçilərə", en: "Back to users" },
   "rbac.roles": { ru: "Роли", az: "Rollar", en: "Roles" },

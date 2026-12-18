@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import OperationsCenterShell from "@/components/OperationsCenterShell";
 import Pagination from "@/components/Pagination";
 import { api } from "@/lib/api";
-import { useLocale, formatPrice, formatDate } from "@/lib/i18n";
+import { useLocale, formatPrice, formatDate, type Locale } from "@/lib/i18n";
 import DateTextInput from "@/components/forms/DateTextInput";
 import { useCan } from "@/lib/use-can";
 
@@ -144,9 +144,9 @@ function methodLabel(value: string | null, tr: (s: string) => string): string {
   return tr(METHOD[value] ?? value);
 }
 
-function dateLabel(value: string | null): string {
+function dateLabel(value: string | null, locale: Locale = "ru"): string {
   if (!value) return "—";
-  return formatDate(value, "ru") ?? new Date(value).toLocaleDateString("ru-RU");
+  return formatDate(value, locale) ?? new Date(value).toLocaleDateString("ru-RU");
 }
 
 export default function PaymentsAndRefundsPage() {
@@ -336,7 +336,7 @@ export default function PaymentsAndRefundsPage() {
                         {row.code}
                       </span>
                     </td>
-                    <td className="px-4 py-2.5 text-ink/60">{dateLabel(row.date)}</td>
+                    <td className="px-4 py-2.5 text-ink/60">{dateLabel(row.date, locale)}</td>
                     <td className="px-4 py-2.5 text-right font-semibold text-ink">{formatPrice(row.amount, row.currency, locale) ?? "—"}</td>
                     <td className="px-4 py-2.5 text-ink/60">{row.method}</td>
                     <td className="px-4 py-2.5">

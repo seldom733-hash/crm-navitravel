@@ -19,6 +19,8 @@ const path = require("path");
 const crypto = require("crypto");
 const { execFileSync } = require("child_process");
 const { chromium } = require("playwright");
+const { AZ, N, reportMissing } = require("./i18n");
+const azSpeak = require("./az-speak");
 
 const VOICE = process.env.TTS_VOICE || "aleksandr-hq";
 const RATE = process.env.TTS_RATE || "100";
@@ -56,12 +58,28 @@ function duration(file) {
   return parseFloat(out);
 }
 
+// AZ: Meta MMS voice through a Python venv (see lib/mms_tts.py), or, with
+// AZ_VOICE=omni, a cloned voice through OmniVoice (lib/ov_tts.py, OV_PROMPT).
+const MMS_PYTHON = process.env.MMS_PYTHON || "python3";
+const OMNI = AZ && process.env.AZ_VOICE === "omni";
+const MMS_SCRIPT = path.join(__dirname, OMNI ? "ov_tts.py" : "mms_tts.py");
+const AZ_ENGINE = OMNI ? `omni|${process.env.OV_SPEED || "0.85"}|${path.basename(process.env.OV_PROMPT || "")}` : "mms-azj";
+
 function tts(text, cacheDir) {
   fs.mkdirSync(cacheDir, { recursive: true });
-  const key = crypto.createHash("sha1").update(`${VOICE}|${RATE}|${text}`).digest("hex").slice(0, 16);
+  const engine = AZ ? AZ_ENGINE : `${VOICE}|${RATE}`;
+  const key = crypto.createHash("sha1").update(`${engine}|${text}`).digest("hex").slice(0, 16);
   const wav = path.join(cacheDir, `${key}.wav`);
   if (!fs.existsSync(wav)) {
-    execFileSync("RHVoice-test", ["-p", VOICE, "-r", RATE, "-o", wav], { input: spoken(text) });
+    if (AZ) {
+      execFileSync(MMS_PYTHON, OMNI ? [MMS_SCRIPT] : ["-I", MMS_SCRIPT], {
+        input: JSON.stringify({ text: azSpeak.spoken(text), out: wav }) + "\n",
+        env: { ...process.env, HF_HUB_DISABLE_XET: "1" },
+        stdio: ["pipe", "ignore", "inherit"],
+      });
+    } else {
+      execFileSync("RHVoice-test", ["-p", VOICE, "-r", RATE, "-o", wav], { input: spoken(text) });
+    }
   }
   return { file: wav, dur: duration(wav) };
 }
@@ -96,7 +114,7 @@ const CURSOR_SCRIPT = `
 class Recorder {
   constructor(name, opts = {}) {
     this.name = name;
-    this.outDir = opts.outDir || path.resolve(__dirname, "..", "out");
+    this.outDir = opts.outDir || path.resolve(__dirname, "..", "out", ...(AZ ? [OMNI ? "az-myvoice" : "az"] : []));
     this.workDir = path.join(this.outDir, ".work", name);
     this.cacheDir = path.resolve(this.outDir, ".tts-cache");
     this.clips = [];
@@ -106,20 +124,20 @@ class Recorder {
   async start() {
     fs.rmSync(this.workDir, { recursive: true, force: true });
     fs.mkdirSync(this.workDir, { recursive: true });
-    this.browser = await chromium.launch({ args: ["--lang=ru-RU"] });
+    this.browser = await chromium.launch({ args: [AZ ? "--lang=az-AZ" : "--lang=ru-RU"] });
     this.context = await this.browser.newContext({
       viewport: { width: W, height: H },
-      locale: "ru-RU",
+      locale: AZ ? "az-AZ" : "ru-RU",
       timezoneId: "Asia/Baku",
       recordVideo: { dir: this.workDir, size: { width: W, height: H } },
     });
-    await this.context.addInitScript(() => {
+    await this.context.addInitScript((lang) => {
       try {
-        localStorage.setItem("travelhub.locale", "ru");
+        localStorage.setItem("travelhub.locale", lang);
       } catch {
         /* ignore */
       }
-    });
+    }, AZ ? "az" : "ru");
     await this.context.addInitScript(CURSOR_SCRIPT);
     this.page = await this.context.newPage();
     this.t0 = Date.now();
@@ -136,6 +154,7 @@ class Recorder {
    * longer of the two, plus a short breathing pause.
    */
   async say(text, action, { pause = 0.45, minHold = 0 } = {}) {
+    text = N(text);
     const clip = tts(text, this.cacheDir);
     const start = this.now();
     this.clips.push({ start, ...clip, text });
@@ -162,7 +181,12 @@ class Recorder {
 
   async locate(target) {
     const loc = typeof target === "string" ? this.page.locator(target).first() : target;
-    await loc.waitFor({ state: "visible", timeout: 30000 });
+    try {
+      await loc.waitFor({ state: "visible", timeout: 30000 });
+    } catch (e) {
+      if (process.env.REC_FAIL_SHOT) await this.page.screenshot({ path: process.env.REC_FAIL_SHOT, fullPage: true }).catch(() => undefined);
+      throw e;
+    }
     await loc.scrollIntoViewIfNeeded().catch(() => undefined);
     const box = await loc.boundingBox();
     if (!box) throw new Error(`no box for ${target}`);
@@ -259,6 +283,7 @@ class Recorder {
 
   /** Full-screen title card rendered in the browser (part intro / chapter). */
   async card(title, subtitle = "", kicker = "Navitravel CRM") {
+    [title, subtitle, kicker] = [N(title), N(subtitle), N(kicker)];
     // Leave the app first: a live SPA page can re-render itself over setContent().
     await this.page.goto("about:blank").catch(() => undefined);
     await this.page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>
@@ -274,6 +299,7 @@ class Recorder {
 
   /** Small on-screen label (chapter chip) shown over the app for the current scene. */
   async chip(text) {
+    text = N(text);
     await this.page.evaluate((t) => {
       let el = document.getElementById("__rec_chip");
       if (!el) {
@@ -308,6 +334,7 @@ class Recorder {
   // ── Assembly ─────────────────────────────────────────────────────────────
 
   async finish() {
+    reportMissing();
     const video = this.page.video();
     await this.page.waitForTimeout(800);
     await this.context.close();

@@ -218,7 +218,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                     <span className="w-5 shrink-0 text-center text-base" aria-hidden="true">{item.icon}</span>
                     {(!collapsed || mobile) && <span className="truncate">{label}</span>}
                     {(!collapsed || mobile) && item.href === "/app/finance/deals" && unreadRequests > 0 && (
-                      <span className="ml-auto inline-flex min-w-5 animate-pulse items-center justify-center rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-slate-900" title={`${unreadRequests} новых назначенных заявок`}>{unreadRequests}</span>
+                      <span className="ml-auto inline-flex min-w-5 animate-pulse items-center justify-center rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-slate-900" title={locale === "az" ? `${unreadRequests} yeni təyin olunmuş müraciət` : locale === "en" ? `${unreadRequests} new assigned requests` : `${unreadRequests} новых назначенных заявок`}>{unreadRequests}</span>
                     )}
                     {(!collapsed || mobile) && item.href === "/app/payments" && pendingPayments > 0 && (
                       <span className={`${unreadRequests > 0 ? "ml-1" : "ml-auto"} inline-flex min-w-5 animate-pulse items-center justify-center rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-slate-900`} title={`${pendingPayments} платежей ждут подтверждения`}>
@@ -256,7 +256,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           <>
             <div className="truncate text-sm font-medium text-white">{user.fullName ?? user.username}</div>
             <div className="mt-0.5 inline-flex items-center gap-1 rounded-full bg-brand/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gold">
-              {user.roleTitle || user.role}
+              {locale === "ru" ? (user.roleTitle || user.role) : t(`user.role.${user.role}`, locale) === `user.role.${user.role}` ? (user.roleTitle || user.role) : t(`user.role.${user.role}`, locale)}
             </div>
           </>
         )}

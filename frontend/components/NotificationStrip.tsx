@@ -79,9 +79,10 @@ export default function NotificationStrip({ scope }: { scope: "sales" | "whatsap
       {rows.map((row) => {
         const meta = META[row.type] ?? META.DEAL_CREATED;
         const label = dealText(locale, meta.label);
-        const reference = row.title.split(":")[0]?.trim();
-        const title = row.type.startsWith("ORDER_") && reference ? `${reference}: ${label}` : row.type === "DEAL_CREATED" && reference ? `${dealText(locale, "Новая сделка")} ${reference}` : row.title;
-        const body = row.type.startsWith("ORDER_") ? label : row.body ?? label;
+        // Titles/bodies are stored in Russian by the backend: rebuild them from the type and the reference code.
+        const reference = (/[A-Z]{2,}-[A-Z]{2,}-\d+/.exec(row.title)?.[0] ?? row.title.split(":")[0])?.trim();
+        const title = row.type.startsWith("ORDER_") && reference ? `${reference}: ${label}` : row.type === "DEAL_CREATED" && reference ? `${label} ${reference}` : row.type.startsWith("WHATSAPP_") ? dealText(locale, row.title) : row.title;
+        const body = row.type.startsWith("ORDER_") ? label : (row.body ?? label).replace(" — откройте реестр продаж", ` — ${dealText(locale, "откройте реестр продаж")}`);
         return <button key={row.id} type="button" onClick={() => void open(row)} className={`flex min-w-[190px] max-w-[260px] items-start gap-2 rounded-lg border px-2 py-1.5 text-left transition hover:shadow-sm ${meta.tone}`}>
           <span className="text-sm leading-5">{meta.icon}</span>
           <span className="min-w-0">

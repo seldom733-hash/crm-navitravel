@@ -7,23 +7,24 @@
  */
 "use strict";
 const { Recorder, sleep } = require("../lib/recorder");
+const { N, ui, uiAlt, uiStart, uiLabel } = require("../lib/i18n");
 
 const PASS = process.env.DEMO_PASSWORD || "Navi2026!";
-const SETTLE_CUSTOMER = "Юсифов";
+const SETTLE_CUSTOMER = N("Юсифов");
 
 async function main() {
   const r = new Recorder("part2-deal-cycle");
   const page = await r.start();
 
   const field = (text, n = 0, tag = "input") =>
-    page.locator("main label").filter({ hasText: new RegExp(`^\\s*${text.replace(/[()]/g, "\\$&")}`) }).nth(n).locator(tag).first();
+    page.locator("main label").filter({ hasText: new RegExp(`^\\s*${uiAlt(text)}`) }).nth(n).locator(tag).first();
   const fill = async (loc, value, { typed = false } = {}) => {
     await r.click(loc, { wait: 80 });
     if (typed) await page.keyboard.type(value, { delay: 35 });
     else await loc.fill(value);
     await sleep(120);
   };
-  const button = (name, exact = true) => page.getByRole("button", { name, exact });
+  const button = (name, exact = true) => page.getByRole("button", { name: ui(name), exact });
   const act = async (name) => {
     await r.click(button(name).last(), { wait: 400 });
     await page.waitForLoadState("networkidle").catch(() => undefined);
@@ -53,14 +54,14 @@ async function main() {
 
   await r.say("Клиент новый, поэтому выбираем «Новый» и заполняем фамилию, имя, телефон и email.", async () => {
     await r.click(button("Новый"), { wait: 200 });
-    await fill(field("Фамилия"), "Гасымов", { typed: true });
-    await fill(field("Имя"), "Турал", { typed: true });
+    await fill(field("Фамилия"), N("Гасымов"), { typed: true });
+    await fill(field("Имя"), N("Турал"), { typed: true });
     await fill(field("Телефон"), "+994 55 321 45 67", { typed: true });
     await fill(field("Email"), "tural.gasymov@mail.az");
   });
 
   await r.say("Покупатель сам едет в поездку, отмечаем «Клиент является туристом»: его имя сразу переносится в первого туриста. Заполняем дату рождения и паспорт.", async () => {
-    await r.click(page.locator("main label:has-text('Клиент является туристом') input"), { wait: 300 });
+    await r.click(page.locator("main label").filter({ hasText: new RegExp(uiAlt("Клиент является туристом")) }).locator("input"), { wait: 300 });
     await fill(field("Дата рождения"), "14.03.1988");
     await fill(field("Гражданство"), "AZ");
     await fill(field("Серия документа"), "AA");
@@ -71,8 +72,8 @@ async function main() {
 
   await r.say("Добавляем второго туриста, супругу клиента, с её паспортными данными. Без полных данных туристов заказ нельзя будет подтвердить.", async () => {
     await r.click(button("+ Добавить туриста"), { wait: 400 });
-    await fill(field("Фамилия", 2), "Гасымова");
-    await fill(field("Имя", 2), "Лала");
+    await fill(field("Фамилия", 2), N("Гасымова"));
+    await fill(field("Имя", 2), N("Лала"));
     await fill(field("Дата рождения", 1), "22.07.1990");
     await fill(field("Гражданство", 1), "AZ");
     await fill(field("Серия документа", 1), "AA");
@@ -88,18 +89,18 @@ async function main() {
   });
 
   await r.say("Страна и город выбираются из справочника. Даты тура с 10 по 17 января, отель Artemide, стандартный номер на двоих, завтраки.", async () => {
-    await fill(field("Страна"), "Итал", { typed: true });
+    await fill(field("Страна"), uiLabel("Итал"), { typed: true });
     await sleep(500);
-    await r.click(page.locator("main button", { hasText: /^Италия$/ }).first(), { wait: 300 });
-    await fill(field("Город"), "Ри", { typed: true });
+    await r.click(page.locator("main button", { hasText: new RegExp(`^${uiAlt("Италия")}$`) }).first(), { wait: 300 });
+    await fill(field("Город"), uiLabel("Ри"), { typed: true });
     await sleep(500);
-    await r.click(page.locator("main .absolute button", { hasText: /^Рим/ }).first(), { wait: 300 });
+    await r.click(page.locator("main .absolute button", { hasText: new RegExp(`^${uiAlt("Рим")}`) }).first(), { wait: 300 });
     await fill(field("Начало тура"), "10.01.2027");
     await fill(field("Конец тура"), "17.01.2027");
     await fill(field("Название отеля"), "Hotel Artemide");
-    await r.select(field("Тип номера", 0, "select"), { label: "Стандарт" });
-    await r.select(field("Тип размещения", 0, "select"), { label: "DBL — двухместное" });
-    await r.select(field("Тип питания", 0, "select"), { label: "BB — завтраки" });
+    await r.select(field("Тип номера", 0, "select"), { label: uiLabel("Стандарт") });
+    await r.select(field("Тип размещения", 0, "select"), { label: uiLabel("DBL — двухместное") });
+    await r.select(field("Тип питания", 0, "select"), { label: uiLabel("BB — завтраки") });
   });
 
   await r.say("Перелёт: из Баку в Рим и обратно, с временем вылета и прилёта. Сохраняем услугу.", async () => {
@@ -117,11 +118,11 @@ async function main() {
   });
 
   await r.say("Внизу итог по пакету и сроки услуги, они подставились автоматически. Нажимаем «Создать заявку».", async () => {
-    await r.highlight(page.locator("main").getByText("Цены и сроки услуги").locator("xpath=.."), 3000).catch(() => undefined);
+    await r.highlight(page.locator("main").getByText(ui("Цены и сроки услуги")).locator("xpath=.."), 3000).catch(() => undefined);
     await r.click(button("Создать заявку"), { wait: 1500 });
   });
 
-  const dealLink = page.getByRole("link", { name: /Открыть в Реестре/ });
+  const dealLink = page.getByRole("link", { name: uiStart("Открыть в Реестре продаж") });
   await dealLink.waitFor({ timeout: 60000 });
   const href = await dealLink.getAttribute("href");
   const seq = href.split("/").pop();
@@ -161,22 +162,22 @@ async function main() {
   await r.say("Клиент вносит предоплату 30 процентов, 1035 манат картой. Менеджер регистрирует платёж.", async () => {
     await r.click(button("+ Добавить платёж").first(), { wait: 600 });
     await fill(page.locator("#create-payment-amount"), "1035");
-    await r.select("#create-payment-method", { label: "Банковская карта" });
-    await fill(page.locator("#create-payment-reason"), "Предоплата 30%", { typed: true });
-    await r.click(page.locator("[role=dialog], .fixed.inset-0").last().getByRole("button", { name: "Создать" }), { wait: 1500 });
+    await r.select("#create-payment-method", { label: uiLabel("Банковская карта") });
+    await fill(page.locator("#create-payment-reason"), N("Предоплата 30%"), { typed: true });
+    await r.click(page.locator("[role=dialog], .fixed.inset-0").last().getByRole("button", { name: ui("Создать") }), { wait: 1500 });
   });
   await r.say("Платёж создан, но пока ожидает подтверждения финансистом. Деньги не считаются полученными, пока финансист их не подтвердит.", async () => {
-    await r.point(page.getByText("Оплата создана и ожидает подтверждения финансистом.").first());
+    await r.point(page.getByText(ui("Оплата создана и ожидает подтверждения финансистом.")).first());
   });
 
   // ── 3. Финансист подтверждает оплату ──────────────────────────────────────
   await switchUser("finance", "Финансист · Севиндж Гасанова");
   await r.say("Входит финансист Севиндж Гасанова, открывает сделку и подтверждает поступление денег.", async () => {
     await openDeal(seq);
-    await r.click(page.getByRole("button", { name: /^Подтвердить оплату/ }), { wait: 1800 });
+    await r.click(page.getByRole("button", { name: uiStart("Подтвердить оплату") }), { wait: 1800 });
   });
   await r.say("Предоплата учтена: получено 1035 манат, долг клиента 2415.", async () => {
-    await r.highlight(page.getByText("Финансовая сводка по сделке").locator("xpath=../.."), 3500).catch(() => undefined);
+    await r.highlight(page.getByText(ui("Финансовая сводка по сделке")).locator("xpath=../.."), 3500).catch(() => undefined);
   });
 
   // ── 4. Менеджер передаёт на бронирование ──────────────────────────────────
@@ -203,13 +204,13 @@ async function main() {
     await r.highlight(panel, 5000);
   });
   await r.say("Поездка ещё не состоялась: окончание услуги 17 января. Клиент должен ещё 2415 манат, поставщику не оплачено 2900. Кнопка «Закрыть сделку» неактивна.", async () => {
-    await r.point(page.locator(panel).getByText("Дата окончания услуги прошла"));
+    await r.point(page.locator(panel).getByText(ui("Дата окончания услуги прошла")));
     await sleep(1500);
-    await r.point(page.locator(panel).getByText("Клиент рассчитался полностью"));
+    await r.point(page.locator(panel).getByText(ui("Клиент рассчитался полностью")));
     await sleep(1500);
-    await r.point(page.locator(panel).getByText("Поставщику оплачено полностью"));
+    await r.point(page.locator(panel).getByText(ui("Поставщику оплачено полностью")));
     await sleep(1200);
-    await r.point(page.locator(panel).getByRole("button", { name: "Закрыть сделку" }));
+    await r.point(page.locator(panel).getByRole("button", { name: ui("Закрыть сделку") }));
   });
 
   // ── 6. Закрытие сделки после поездки ──────────────────────────────────────
@@ -235,19 +236,19 @@ async function main() {
 
   await r.say("Клиент доплачивает остаток. Финансист вносит платёж на 880 манат банковским переводом.", async () => {
     await r.click(button("+ Добавить платёж").first(), { wait: 600 });
-    await r.select("#create-payment-method", { label: "Банковский перевод" });
-    await fill(page.locator("#create-payment-reason"), "Доплата после поездки", { typed: true });
-    await r.click(page.locator("[role=dialog], .fixed.inset-0").last().getByRole("button", { name: "Создать" }), { wait: 1500 });
+    await r.select("#create-payment-method", { label: uiLabel("Банковский перевод") });
+    await fill(page.locator("#create-payment-reason"), N("Доплата после поездки"), { typed: true });
+    await r.click(page.locator("[role=dialog], .fixed.inset-0").last().getByRole("button", { name: ui("Создать") }), { wait: 1500 });
   });
   await r.say("И подтверждает поступление. Пункт «Клиент рассчитался полностью» становится зелёным.", async () => {
-    await r.click(page.getByRole("button", { name: /^Подтвердить оплату/ }), { wait: 1800 });
+    await r.click(page.getByRole("button", { name: uiStart("Подтвердить оплату") }), { wait: 1800 });
     await r.highlight(page.locator(panel), 2500);
   });
 
   await r.say("Теперь долг компании перед поставщиком. Оплачиваем туроператору Anex Tour 1800 манат.", async () => {
     await r.click(button("+ Добавить платёж").last(), { wait: 600 });
-    await fill(page.locator("#supplier-payment-reason"), "Оплата туроператору", { typed: true });
-    await r.click(page.locator("[role=dialog], .fixed.inset-0").last().getByRole("button", { name: "Создать" }), { wait: 1500 });
+    await fill(page.locator("#supplier-payment-reason"), N("Оплата туроператору"), { typed: true });
+    await r.click(page.locator("[role=dialog], .fixed.inset-0").last().getByRole("button", { name: ui("Создать") }), { wait: 1500 });
   });
   await r.say("Подтверждаем выплату. Все четыре условия выполнены, кнопка «Закрыть сделку» стала активной.", async () => {
     await r.click(button("Подтвердить").first(), { wait: 1800 });
@@ -255,7 +256,7 @@ async function main() {
     await r.highlight(panel, 3500);
   });
   await r.say("Закрываем сделку.", async () => {
-    await r.click(page.locator(panel).getByRole("button", { name: "Закрыть сделку" }), { wait: 2000 });
+    await r.click(page.locator(panel).getByRole("button", { name: ui("Закрыть сделку") }), { wait: 2000 });
   });
   await r.say("Сделка закрыта: услуга оказана, клиент рассчитался полностью, компания рассчиталась с поставщиком.", async () => {
     await r.highlight(panel, 4000);

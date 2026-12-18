@@ -127,3 +127,6 @@ video-prod/tools/
 video-prod/*.png
 video-prod/*.mp3
 video-prod/*.wav
+# AZ voice venv and untranslated-string report
+.venv-tts/
+video/i18n/az-missing.json

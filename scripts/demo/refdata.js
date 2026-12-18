@@ -1,7 +1,12 @@
 const { Client } = require("./lib");
 (async () => {
   const c = new Client(); await c.login("admin", "admin123");
-  const hotels = [
+  const AZ = process.env.DEMO_LANG === "az";
+  const hotels = AZ ? [
+    ["Hotel Artemide","İtaliya","IT","Roma",4],["Hotel Quirinale","İtaliya","IT","Roma",4],
+    ["Rixos Downtown Antalya","Türkiyə","TR","Antalya",5],["Swissotel The Bosphorus","Türkiyə","TR","İstanbul",5],
+    ["Atlantis The Palm","BƏƏ","AE","Dubay",5],
+  ] : [
     ["Hotel Artemide","Италия","IT","Рим",4],["Hotel Quirinale","Италия","IT","Рим",4],
     ["Rixos Downtown Antalya","Турция","TR","Анталья",5],["Swissotel The Bosphorus","Турция","TR","Стамбул",5],
     ["Atlantis The Palm","ОАЭ","AE","Дубай",5],

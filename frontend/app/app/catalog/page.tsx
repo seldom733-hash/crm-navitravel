@@ -301,9 +301,9 @@ function CatalogContent({ initialStatus, initialUnsold, initialAvailability, ini
               })()}
             </select>
             <div className="flex items-center gap-1">
-              <span className="text-xs text-ink/60">С</span>
+              <span className="text-xs text-ink/60">{locale === "az" ? "Başlanğıc" : locale === "en" ? "From" : "С"}</span>
               <DateTextInput value={dateFrom} onChange={(v) => { setDateFrom(v); setPage(1); }} className="w-32 rounded-lg border border-line bg-white px-2 py-1.5 text-xs outline-none focus:border-brand" />
-              <span className="text-xs text-ink/60">По</span>
+              <span className="text-xs text-ink/60">{locale === "az" ? "Son" : locale === "en" ? "To" : "По"}</span>
               <DateTextInput value={dateTo} onChange={(v) => { setDateTo(v); setPage(1); }} className="w-32 rounded-lg border border-line bg-white px-2 py-1.5 text-xs outline-none focus:border-brand" />
             </div>
             {activeFilters.length > 0 && (

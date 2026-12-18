@@ -8,6 +8,7 @@
  */
 "use strict";
 const { Recorder, sleep } = require("../lib/recorder");
+const { N, ui, uiAlt, uiStart, uiLabel } = require("../lib/i18n");
 const { Client } = require("../lib/api");
 
 const PASS = process.env.DEMO_PASSWORD || "Navi2026!";
@@ -17,17 +18,17 @@ async function main() {
   const admin = await new Client().login("admin", process.env.ADMIN_PASSWORD || "admin123");
   const { accounts } = await admin.get("/whatsapp/sessions");
   const sessionId = accounts[0].id;
-  const clientSays = (text) => admin.post(`/whatsapp/sessions/${sessionId}/demo-inbound`, { phone: CLIENT_PHONE, text });
+  const clientSays = (text) => admin.post(`/whatsapp/sessions/${sessionId}/demo-inbound`, { phone: CLIENT_PHONE, text: N(text) });
 
   const r = new Recorder("part3-whatsapp");
   const page = await r.start();
-  const button = (name, exact = true) => page.getByRole("button", { name, exact });
+  const button = (name, exact = true) => page.getByRole("button", { name: ui(name), exact });
   const field = (text, n = 0, tag = "input") =>
-    page.locator("main label").filter({ hasText: new RegExp(`^\\s*${text}`) }).nth(n).locator(tag).first();
+    page.locator("main label").filter({ hasText: new RegExp(`^\\s*${uiAlt(text)}`) }).nth(n).locator(tag).first();
   const fill = async (loc, value) => { await r.click(loc, { wait: 60 }); await loc.fill(value); await sleep(100); };
   const refresh = async () => { await r.click(button("Обновить"), { wait: 1500 }); };
   const managerSays = async (text) => {
-    await r.type(page.locator("main textarea"), text, { delay: 18 });
+    await r.type(page.locator("main textarea"), N(text), { delay: 18 });
     await r.click(button("Отправить"), { wait: 1500 });
   };
 
@@ -51,12 +52,12 @@ async function main() {
   await r.say("Клиент пишет в WhatsApp компании. Сообщение сразу появляется в списке диалогов, и приходит оповещение.", async () => {
     await sleep(1500);
     await refresh();
-    await r.highlight(page.locator("main button", { hasText: "Клиент привязан" }).first(), 3000);
+    await r.highlight(page.locator("main button", { hasText: new RegExp(uiAlt("Клиент привязан")) }).first(), 3000);
   });
 
   await r.say("Отметка «Клиент привязан»: система нашла клиента по номеру телефона. Это Ильгар Новрузов, он уже ездил с нами. Открываем диалог: справа карточка клиента.", async () => {
-    await r.click(page.locator("main button", { hasText: "Клиент привязан" }).first(), { wait: 1500 });
-    await r.point(page.getByText("Ильгар Новрузов").first());
+    await r.click(page.locator("main button", { hasText: new RegExp(uiAlt("Клиент привязан")) }).first(), { wait: 1500 });
+    await r.point(page.getByText(N("Ильгар Новрузов")).first());
   });
 
   await r.say("Менеджер отвечает прямо из CRM. Сообщение уходит клиенту в WhatsApp и сохраняется в истории.", async () => {
@@ -80,27 +81,27 @@ async function main() {
   });
 
   await r.say("Под карточкой клиента кнопка «Создать заявку». Она открывает форму, где клиент уже выбран.", async () => {
-    await r.highlight(page.getByRole("link", { name: /Создать заявку/ }), 2500);
-    await r.click(page.getByRole("link", { name: /Создать заявку/ }), { wait: 400 });
+    await r.highlight(page.locator("a[href*=\"source=whatsapp\"]").first(), 2500);
+    await r.click(page.locator("a[href*=\"source=whatsapp\"]").first(), { wait: 400 });
     await page.waitForLoadState("networkidle").catch(() => undefined);
     await sleep(1500);
   });
 
   await r.say("Зелёная плашка показывает, что заявка пришла из диалога WhatsApp. Покупатель Ильгар Новрузов выбран автоматически.", async () => {
-    await r.highlight(page.getByText("Заявка из диалога WhatsApp").first(), 3000);
+    await r.highlight(page.getByText(ui("Заявка из диалога WhatsApp — клиент уже выбран")).first(), 3000);
   });
 
   await r.say("Переносим данные из переписки: клиент едет сам, ставим отметку. Добавляем паспорт клиента и вторую туристку, супругу.", async () => {
-    await r.click(page.locator("main label:has-text('Клиент является туристом') input"), { wait: 300 });
+    await r.click(page.locator("main label").filter({ hasText: new RegExp(uiAlt("Клиент является туристом")) }).locator("input"), { wait: 300 });
     await fill(field("Дата рождения"), "05.09.1985");
     await fill(field("Гражданство"), "AZ");
     await fill(field("Серия документа"), "AA");
     await fill(field("Номер паспорта"), "3328190");
     await fill(field("Срок действия"), "14.06.2030");
     await r.click(button("+ Добавить туриста"), { wait: 400 });
-    const last = (await page.locator("main label").filter({ hasText: /^\s*Фамилия/ }).count()) - 1;
-    await fill(field("Фамилия", last), "Новрузова");
-    await fill(field("Имя", last), "Севиль");
+    const last = (await page.locator("main label").filter({ hasText: uiStart("Фамилия") }).count()) - 1;
+    await fill(field("Фамилия", last), N("Новрузова"));
+    await fill(field("Имя", last), N("Севиль"));
     await fill(field("Дата рождения", 1), "19.11.1988");
     await fill(field("Гражданство", 1), "AZ");
     await fill(field("Серия документа", 1), "AA");
@@ -112,25 +113,25 @@ async function main() {
     await r.select(field("Поставщик услуги", 0, "select"), { label: "Coral Travel Baku" });
     await fill(field("Себестоимость услуги"), "3350");
     await fill(field("Цена продажи"), "3980");
-    await fill(field("Страна"), "Итал");
+    await fill(field("Страна"), uiLabel("Итал"));
     await sleep(400);
-    await r.click(page.locator("main button", { hasText: /^Италия$/ }).first(), { wait: 300 });
-    await fill(field("Город"), "Ри");
+    await r.click(page.locator("main button", { hasText: new RegExp(`^${uiAlt("Италия")}$`) }).first(), { wait: 300 });
+    await fill(field("Город"), uiLabel("Ри"));
     await sleep(400);
-    await r.click(page.locator("main .absolute button", { hasText: /^Рим/ }).first(), { wait: 300 });
+    await r.click(page.locator("main .absolute button", { hasText: new RegExp(`^${uiAlt("Рим")}`) }).first(), { wait: 300 });
     await fill(field("Начало тура"), "25.01.2027");
     await fill(field("Конец тура"), "01.02.2027");
     await fill(field("Название отеля"), "Hotel Quirinale");
-    await r.select(field("Тип номера", 0, "select"), { label: "Стандарт" });
-    await r.select(field("Тип размещения", 0, "select"), { label: "DBL — двухместное" });
-    await r.select(field("Тип питания", 0, "select"), { label: "BB — завтраки" });
+    await r.select(field("Тип номера", 0, "select"), { label: uiLabel("Стандарт") });
+    await r.select(field("Тип размещения", 0, "select"), { label: uiLabel("DBL — двухместное") });
+    await r.select(field("Тип питания", 0, "select"), { label: uiLabel("BB — завтраки") });
     await r.click(button("Сохранить услугу"), { wait: 700 });
   });
 
   await r.say("Создаём заявку.", async () => {
     await r.click(button("Создать заявку"), { wait: 1500 });
   });
-  const dealLink = page.getByRole("link", { name: /Открыть в Реестре/ });
+  const dealLink = page.getByRole("link", { name: uiStart("Открыть в Реестре продаж") });
   await dealLink.waitFor({ timeout: 60000 });
   const seq = (await dealLink.getAttribute("href")).split("/").pop();
 
@@ -140,10 +141,10 @@ async function main() {
     await sleep(1800);
   });
   await r.say("В карточке канал сделки WhatsApp, менеджер Нигяр Исмайлова, клиент Ильгар Новрузов, два туриста с паспортами.", async () => {
-    await r.highlight(page.getByText("Источник / канал", { exact: false }).first().locator("xpath=../.."), 3500).catch(() => undefined);
+    await r.highlight(page.getByText(ui("Источник / канал"), { exact: false }).first().locator("xpath=../.."), 3500).catch(() => undefined);
   });
   await r.say("А внизу блок «Общение с клиентом»: вся переписка из WhatsApp видна прямо в сделке.", async () => {
-    const box = page.getByText("Общение с клиентом", { exact: false }).first();
+    const box = page.getByText(ui("Общение с клиентом"), { exact: false }).first();
     await r.locate(box);
     await r.highlight(box.locator("xpath=../.."), 3500).catch(() => undefined);
   });
@@ -151,7 +152,7 @@ async function main() {
   await r.say("Возвращаемся в диалог и сообщаем клиенту номер заявки.", async () => {
     await r.nav("/app/whatsapp");
     await page.waitForLoadState("networkidle").catch(() => undefined);
-    await r.click(page.locator("main button", { hasText: "Клиент привязан" }).first(), { wait: 1200 });
+    await r.click(page.locator("main button", { hasText: new RegExp(uiAlt("Клиент привязан")) }).first(), { wait: 1200 });
     await managerSays(`Ильгар, заявка № ${seq} оформлена. Счёт на предоплату пришлю сегодня.`);
   });
 

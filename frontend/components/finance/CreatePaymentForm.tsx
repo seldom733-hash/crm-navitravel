@@ -361,14 +361,14 @@ export default function CreatePaymentForm({
             onClick={() => setDirection("INCOME")}
             className={`flex-1 rounded-md px-3 py-2 font-semibold ${direction === "INCOME" ? "bg-emerald-100 text-emerald-800" : "text-ink/60"}`}
           >
-            Приход · платёж клиента
+            {locale === "az" ? "Mədaxil · müştəri ödənişi" : locale === "en" ? "Income · client payment" : "Приход · платёж клиента"}
           </button>
           <button
             type="button"
             onClick={() => setDirection("EXPENSE")}
             className={`flex-1 rounded-md px-3 py-2 font-semibold ${direction === "EXPENSE" ? "bg-rose-100 text-rose-700" : "text-ink/60"}`}
           >
-            Расход · возврат клиенту
+            {locale === "az" ? "Məxaric · müştəriyə qaytarma" : locale === "en" ? "Expense · client refund" : "Расход · возврат клиенту"}
           </button>
         </div>
 

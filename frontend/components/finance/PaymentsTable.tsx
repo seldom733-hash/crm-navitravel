@@ -262,7 +262,7 @@ export default function PaymentsTable({
           <tr>
             <th className="px-4 py-2.5 font-medium">{t("payments.table.col_ordinal", locale)}</th>
             {dateTh}
-            {ledger && <th className="px-4 py-2.5 font-medium">Тип</th>}
+            {ledger && <th className="px-4 py-2.5 font-medium">{locale === "az" ? "Növ" : locale === "en" ? "Type" : "Тип"}</th>}
             {amountTh}
             {plainTh(t("payments.col.remaining", locale), true)}
             {ledger ? plainTh("Доход", true) : plainTh(t("payments.table.col_method", locale))}
@@ -340,7 +340,7 @@ export default function PaymentsTable({
                     </div>
                   )}
                   {(!ledger || row.kind === "CLIENT") && canManage && row.kind !== "SUPPLIER" && row.kind !== "SUPPLIER_REFUND" && onEdit && (row.status === "PENDING" || row.status === "CAPTURED") && (
-                    <button type="button" onClick={() => onEdit(row)} className="mt-1.5 rounded border border-line px-1.5 py-0.5 text-[10px] font-medium text-ink/60 hover:bg-panel">Редактировать</button>
+                    <button type="button" onClick={() => onEdit(row)} className="mt-1.5 rounded border border-line px-1.5 py-0.5 text-[10px] font-medium text-ink/60 hover:bg-panel">{locale === "az" ? "Redaktə et" : locale === "en" ? "Edit" : "Редактировать"}</button>
                   )}
                   {(row.kind === "SUPPLIER" || row.kind === "SUPPLIER_REFUND") && canManageSupplier && row.status === "PENDING" && (
                     <div className="mt-1.5">
