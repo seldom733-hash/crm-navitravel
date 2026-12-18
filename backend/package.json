@@ -1,0 +1,110 @@
+{
+  "name": "travelhub-backend",
+  "version": "0.18.0",
+  "private": true,
+  "description": "TravelHub Phase 1 — modular monolith (NestJS) with per-domain PostgreSQL schemas",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "dev": "node scripts/dev-minio.js --soft && ts-node --transpile-only src/main.ts",
+    "dev:app": "ts-node --transpile-only src/main.ts",
+    "storage:up": "node scripts/dev-minio.js",
+    "dev:typed": "ts-node src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --runInBand",
+    "test:e2e": "jest --config test/jest-e2e.json --runInBand",
+    "perf:run": "ts-node src/perf/run.ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
+    "prisma:studio": "prisma studio",
+    "seed:demo-2026": "ts-node src/seed/demo-seed.ts",
+    "seed:geo": "ts-node src/seed/geo-seed.ts",
+    "ingest:geo": "ts-node src/scripts/run-geo-ingest.ts",
+    "seed:hotel-directory": "ts-node src/seed/hotel-directory-seed.ts",
+    "seed:fx-rates": "ts-node src/seed/fx-rates-seed.ts",
+    "reset:platform": "ts-node src/seed/reset-platform.ts",
+    "reset:full": "ts-node src/seed/reset-platform.ts",
+    "reset:business": "ts-node src/seed/reset-business.ts",
+    "scenarios:discovery": "node test/scenarios/scenario-runner.js --mode=discovery",
+    "scenarios:regression": "node test/scenarios/scenario-runner.js --mode=regression",
+    "scenarios:change": "node test/scenarios/scenario-runner.js --mode=change",
+    "scenarios:coverage": "node test/scenarios/seed-filter-coverage.js",
+    "start:dev": "powershell -ExecutionPolicy Bypass -File .\\start-azal-chrome.ps1 && npm run dev"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1106.0",
+    "@aws-sdk/s3-request-presigner": "^3.1106.0",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/jwt": "^11.0.2",
+    "@nestjs/platform-express": "^11.0.0",
+    "@prisma/adapter-pg": "^7.9.1",
+    "@prisma/client": "^7.9.1",
+    "@react-pdf/renderer": "^4.9.0",
+    "@whiskeysockets/baileys": "6.7.24",
+    "bcryptjs": "^3.0.3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.4.2",
+    "exceljs": "^4.4.0",
+    "libphonenumber-js": "^1.13.14",
+    "playwright": "^1.64.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "sharp": "^0.35.3"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.1.28",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/multer": "^2.2.0",
+    "@types/node": "^20.17.0",
+    "@types/pg": "^8.11.10",
+    "@types/supertest": "^6.0.2",
+    "jest": "^29.7.0",
+    "pg": "^8.13.3",
+    "prisma": "^7.9.1",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0"
+  },
+  "jest": {
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts",
+      "tsx"
+    ],
+    "rootDir": "src",
+    "setupFiles": [
+      "dotenv/config"
+    ],
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": {
+      "^.+\\.tsx?$": [
+        "ts-jest",
+        {
+          "tsconfig": "<rootDir>/../tsconfig.json"
+        }
+      ]
+    },
+    "collectCoverageFrom": [
+      "**/*.(t|j)s",
+      "**/*.tsx"
+    ],
+    "coverageDirectory": "../coverage"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.9.1": true,
+    "prisma@7.9.1": true,
+    "esbuild@0.28.1": true,
+    "@whiskeysockets/baileys@6.7.24": true,
+    "protobufjs@7.6.6": true
+  }
+}

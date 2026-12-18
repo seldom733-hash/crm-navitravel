@@ -1,0 +1,459 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #3f7a36;
+  --color-brand-dark: #2f5e29;
+  --color-ink: #1d2a20;
+  --color-panel: #f1f4ec;
+  --color-line: #d5e0d2;
+  --color-gold: var(--th-accent, #3f7a36);
+  --color-gold-light: #5a9b4e;
+  --color-gold-dark: #2f5e29;
+  --color-coral: #b94f35;
+  --color-dark: var(--th-bg, #f1f4ec);
+  --color-dark-surface: var(--th-surface, #fbfcf8);
+  --color-dark-card: var(--th-card, #fbfcf8);
+  --color-dark-border: var(--th-border, #d5e0d2);
+}
+
+:root {
+  color-scheme: light;
+  --font-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --th-bg: #f1f4ec;
+  --th-surface: #fbfcf8;
+  --th-card: #fbfcf8;
+  --th-border: #d5e0d2;
+  --th-text: #1d2a20;
+  --th-muted: #000000;
+  --th-accent: #3f7a36;
+  --th-accent-ink: #ffffff;
+  --th-radius-card: 18px;
+  --th-radius-btn: 12px;
+  --th-radius-input: 12px;
+  --th-container-width: 1240px;
+  --th-padding: 24px;
+  --th-section-spacing: 64px;
+}
+
+body {
+  font-family: var(--font-body), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  background: var(--th-bg);
+  color: var(--th-text);
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: 0.012em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), "Playfair Display", ui-sans-serif, sans-serif;
+  letter-spacing: -0.012em;
+}
+
+::selection {
+  background: var(--th-accent);
+  color: var(--th-accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--th-accent);
+  outline-offset: 3px;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: 3px;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up {
+  animation: fadeInUp 0.25s ease-out;
+}
+
+/* Индетерминированный прогресс-бар загрузки офферов поставщиков */
+@keyframes progressIndeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+.progress-indeterminate {
+  animation: progressIndeterminate 1.4s ease-in-out infinite;
+}
+
+.font-serif {
+  font-family: var(--font-display), "Unbounded", ui-sans-serif, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.marketplace-dark {
+  background: var(--th-bg);
+  color: var(--th-text);
+}
+.marketplace-dark a {
+  color: inherit;
+}
+
+.text-gold-gradient {
+  color: var(--th-accent);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.hero-overlay {
+  background: none;
+}
+
+.search-glass {
+  background: color-mix(in srgb, var(--th-surface) 88%, transparent);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--th-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.card-premium {
+  border: 1px solid var(--th-border);
+  background: var(--th-card);
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+  border-radius: var(--th-radius-card);
+}
+.card-premium:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--th-accent) 55%, var(--th-border));
+  box-shadow: none;
+}
+
+/* Скелетоны карточек маркетплейса: тот же радиус, что у реальных карточек
+   (`.card-premium` → токен конструктора `--th-radius-card`), но без hover-эффектов:
+   скелетон не интерактивен. §SKELETON-PARITY (2026-10-16) — прежний `rounded-2xl`
+   давал 16px против реальных 12px (или значения конструктора). */
+.card-skeleton {
+  border-radius: var(--th-radius-card, 12px);
+}
+
+.btn-gold {
+  background: var(--th-accent);
+  color: var(--th-accent-ink);
+  font-weight: 700;
+  border-radius: var(--th-radius-btn);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+.btn-gold:hover {
+  background: var(--color-gold-light, #c6f1e2);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.category-chip {
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+  border: 1px solid var(--th-border);
+  border-radius: 999px;
+}
+.category-chip:hover {
+  border-color: color-mix(in srgb, var(--th-accent) 65%, var(--th-border));
+  background: color-mix(in srgb, var(--th-accent) 9%, transparent);
+}
+.category-chip:focus-visible {
+  outline: 2px solid var(--th-accent);
+  outline-offset: 2px;
+}
+
+.destination-overlay {
+  background: none;
+}
+
+/* Design token utilities */
+.th-container {
+  max-width: var(--th-container-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--th-padding);
+  padding-right: var(--th-padding);
+}
+
+.th-section {
+  padding-top: var(--th-section-spacing);
+  padding-bottom: var(--th-section-spacing);
+}
+
+.th-heading {
+  font-family: var(--th-font-heading, var(--font-display), "Unbounded", ui-sans-serif, sans-serif);
+  font-weight: var(--th-heading-weight, 600);
+  letter-spacing: var(--th-letter-spacing, -0.01em);
+}
+
+.th-input {
+  border-radius: var(--th-radius-input, 8px);
+}
+
+.th-accent-text {
+  color: var(--th-accent, #c9a96e);
+}
+
+.th-muted-text {
+  color: var(--th-muted, #a0a0a0);
+}
+
+.th-border-color {
+  border-color: var(--th-border, #333333);
+}
+
+.th-surface {
+  background-color: var(--th-surface, #1a1a1a);
+}
+
+/* Auth screens keep a quieter dark contrast against the light public shell. */
+.theme-dark {
+  --th-bg: #071417;
+  --th-surface: #0d2226;
+  --th-card: #122b30;
+  --th-border: #23464a;
+  --th-text: #f4f0e6;
+  --th-muted: #9bb1ae;
+  --th-accent: #a8e6cf;
+  --th-accent-ink: #06221c;
+  background: var(--th-bg);
+  color: var(--th-text);
+}
+
+/* Grove public theme: logo-green palette on a light botanical canvas. */
+.theme-grove {
+  --th-bg: #f1f4ec;
+  --th-surface: #fbfcf8;
+  --th-card: #fbfcf8;
+  --th-border: #d5e0d2;
+  --th-text: #1d2a20;
+  --th-muted: #000000;
+  --th-accent: #3f7a36;
+  --th-accent-ink: #ffffff;
+  --th-letter-spacing: 0.005em;
+  background: var(--th-bg);
+  color: var(--th-text);
+}
+.theme-grove .text-white {
+  color: var(--th-text) !important;
+}
+.theme-grove .text-neutral-100 {
+  color: var(--th-text) !important;
+}
+.theme-grove .text-neutral-200,
+.theme-grove .text-neutral-300,
+.theme-grove .text-neutral-400,
+.theme-grove .text-neutral-500,
+.theme-grove .text-neutral-600 {
+  color: var(--th-muted) !important;
+}
+.theme-grove .text-neutral-700 {
+  color: var(--th-muted) !important;
+}
+.theme-grove .bg-white\/5,
+.theme-grove .bg-white\/10 {
+  background-color: color-mix(in srgb, var(--th-text) 5%, transparent) !important;
+}
+.theme-grove .bg-neutral-900 {
+  background-color: var(--th-surface) !important;
+  color: var(--th-text) !important;
+  border-color: var(--th-border) !important;
+}
+.theme-grove .border-white\/5,
+.theme-grove .border-white\/10 {
+  border-color: var(--th-border) !important;
+}
+.theme-grove .text-dark {
+  color: var(--th-accent-ink) !important;
+}
+.theme-grove .bg-black\/15,
+.theme-grove .bg-black\/20 {
+  background: color-mix(in srgb, var(--th-ink, #1d2a20) 6%, transparent) !important;
+}
+.theme-grove .search-glass {
+  background: var(--th-surface);
+  border-color: var(--th-border);
+  box-shadow: 0 24px 60px rgba(45, 65, 44, 0.12);
+}
+.theme-grove .card-premium {
+  box-shadow: none;
+}
+.theme-grove .hero-overlay {
+  background: none;
+}
+
+/* Legacy public pages (PDP, partner onboarding) still use slate utility
+   classes. Keep them inside the same dark visual system without duplicating
+   every JSX branch. */
+.public-shell {
+  color-scheme: dark;
+}
+.public-shell header {
+  border-color: var(--th-border);
+  background: color-mix(in srgb, var(--th-bg) 92%, transparent);
+}
+.public-shell .bg-white,
+.public-shell .bg-slate-50,
+.public-shell .bg-slate-100,
+.public-shell .bg-slate-200 {
+  background-color: var(--th-surface) !important;
+}
+.public-shell .border-slate-200,
+.public-shell .border-slate-300 {
+  border-color: var(--th-border) !important;
+}
+.public-shell .text-slate-900,
+.public-shell .text-slate-800 {
+  color: var(--th-text) !important;
+}
+.public-shell .text-slate-700,
+.public-shell .text-slate-600,
+.public-shell .text-slate-500,
+.public-shell .text-slate-400 {
+  color: var(--th-muted) !important;
+}
+.public-shell .bg-blue-600,
+.public-shell .bg-blue-500 {
+  background-color: var(--th-accent) !important;
+  color: var(--th-accent-ink) !important;
+}
+.public-shell .text-blue-600,
+.public-shell .text-blue-700 {
+  color: var(--th-accent) !important;
+}
+.public-shell .border-blue-200,
+.public-shell .border-blue-300 {
+  border-color: color-mix(in srgb, var(--th-accent) 45%, var(--th-border)) !important;
+}
+.public-shell input,
+.public-shell select,
+.public-shell textarea {
+  background-color: var(--th-surface) !important;
+  border-color: var(--th-border) !important;
+  color: var(--th-text) !important;
+}
+.public-shell input::placeholder,
+.public-shell textarea::placeholder {
+  color: color-mix(in srgb, var(--th-muted) 70%, transparent) !important;
+}
+/* Legacy slate/blue variants with opacity suffixes (bg-blue-50/70 etc.). */
+.public-shell [class*="bg-blue-50"],
+.public-shell [class*="bg-blue-100"] {
+  background-color: color-mix(in srgb, var(--th-accent) 8%, var(--th-surface)) !important;
+}
+.public-shell [class*="text-blue-"] {
+  color: var(--th-accent) !important;
+}
+.public-shell [class*="border-blue-100"],
+.public-shell [class*="border-blue-200"] {
+  border-color: color-mix(in srgb, var(--th-accent) 35%, var(--th-border)) !important;
+}
+.public-shell [class*="bg-slate-"] {
+  background-color: var(--th-surface) !important;
+}
+.public-shell [class*="text-slate-"] {
+  color: var(--th-muted) !important;
+}
+.public-shell [class*="border-slate-"] {
+  border-color: var(--th-border) !important;
+}
+.public-shell .text-slate-900,
+.public-shell .text-slate-800 {
+  color: var(--th-text) !important;
+}
+
+
+/* Global readability: every muted/grey UI label is rendered in black.
+   Only text colours are overridden; backgrounds, borders and semantic
+   success/warning/danger colours remain untouched. */
+:where(
+  [class*="text-slate-"],
+  [class*="text-gray-"],
+  [class*="text-zinc-"],
+  [class*="text-neutral-"],
+  [class*="text-stone-"],
+  [class*="text-[#667085]"],
+  [class*="text-[#98a2b3]"],
+  [class*="text-[#475467]"],
+  [class*="text-[#344054]"],
+  [class*="text-[#101828]"],
+  [class*="text-[#6b7280]"],
+  [class*="text-[#9ca3af]"],
+  [class*="text-[#94a3b8]"],
+  [class*="text-[#64748b]"],
+  [class*="text-[#475569]"],
+  [class*="text-[#334155]"],
+  [class*="text-[#0f172a]"],
+  [class*="text-[#1f2937]"],
+  [class*="text-[#374151]"]
+) {
+  color: #000 !important;
+}
+
+/* Dark left navigation: all labels must stay white after the global black-text pass. */
+.app-sidebar,
+.app-sidebar * {
+  color: #ffffff !important;
+}.app-sidebar .bg-blue-500,
+.app-sidebar .bg-blue-600 {
+  color: #ffffff !important;
+}
+
+/* Native date fields: hide locale text, DateInputFormat paints dd.mm.yy. */
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+  color: transparent;
+}
+
+/* Hero copy is placed on the photo, not on the light page background. */
+.theme-grove .hero-overlay-copy h1,
+.theme-grove .hero-overlay-copy p,
+.hero-overlay-copy h1,
+.hero-overlay-copy p {
+  color: #ffffff !important;
+}
+.hero-overlay-copy .text-gold-gradient {
+  color: #d8efc9 !important;
+}
+
+/* Sales analytics: labels and values are black; only placeholders stay muted. */
+.analytics-sales :is(h1, h2, h3, th, td, label, p, span, div, button, a, select, option) {
+  color: #1d2a20;
+}
+.analytics-sales input,
+.analytics-sales select,
+.analytics-sales textarea {
+  color: #1d2a20;
+}
+.analytics-sales input::placeholder,
+.analytics-sales textarea::placeholder {
+  color: #98a2b3;
+  opacity: 1;
+}
+
+
+/* Field and filter labels must be black and clearly readable. */
+label {
+  color: var(--color-ink) !important;
+}
+label > span:first-child {
+  color: var(--color-ink) !important;
+}

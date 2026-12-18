@@ -1,0 +1,129 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Prisma generated client (regenerated via `prisma generate`)
+backend/src/generated/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Databases & logs
+*.db
+*.db.bak
+*.log
+*.log.err
+backend/backend-dev.log
+backend/backend-dev.err.log
+backend_run.log.err
+frontend/frontend-dev.log
+frontend_run.log.err
+frontend/frontend_run.log.err
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Stray root artifacts (╨╜╨╡ ╨┐╤Ç╨╛╨╡╨║╤é ΓÇö ╤é╨╛╨╗╤î╨║╨╛ ╨║╨╛╤Ç╨╡╨╜╤î, ╨╜╨╡ backend/frontend src)
+/src/
+/public/
+skills-lock.json
+~$*.docx
+~$*.xlsx
+
+# Freebuff local artifacts
+.freebuff/
+.freebuff-preview.log
+
+# Local S3-compatible tooling (standalone MinIO binary for e2e) + uploads
+.tools/
+backend/uploads/
+uploads/
+
+# DR backup artifacts (Step 2.17A) ΓÇö never commit dumps/checksums/evidence
+backend/.backups/
+*.dump
+*.dump.sha256
+
+# Step 2.17B perf harness run artifacts (generated, bulk) ΓÇö never commit by default
+backend/artifacts/performance/
+login.json
+
+# KazUnion supplier session/captcha artifacts
+.kazunion-session.json
+.kazunion-captcha.jpg
+
+# Local supplier debug/session artifacts (secrets and one-off probes) - never commit
+backend/.fstravel-*
+backend/.kazunion-*
+backend/.kz*
+backend/.probe-*
+backend/.s[0-9]*
+backend/*.probe.js
+backend/*.probe.py
+backend/*-probe*.py
+backend/probe-*.txt
+
+# Archived unused files (moved out of backend/frontend/root with paths preserved)
+/unneeded/
+
+# Hotel photos (707 MB, downloaded separately ΓÇö referenced by lib/hotel-photo.ts)
+frontend/public/hotels/
+
+# ╨ò╨┤╨╕╨╜╤ï╨╣ ╨║╨░╤é╨░╨╗╨╛╨│ ╤ä╨╛╤é╨╛ ╨╛╤é╨╡╨╗╨╡╨╣: ╤ü╨│╨╡╨╜╨╡╤Ç╨╕╤Ç╨╛╨▓╨░╨╜╨╜╤ï╨╡ ╤Ç╨╡╨╡╤ü╤é╤Ç ╨╕ ╨╢╤â╤Ç╨╜╨░╨╗ ╨╖╨░╨│╤Ç╤â╨╖╨╛╨║
+# (╨┐╨╡╤Ç╨╡╤ü╨╛╨╖╨┤╨░╤Ä╤é╤ü╤Å scripts/hotel-registry.ts ╨╕ scripts/hotel-photo-catalog.ts)
+backend/data/
+
+# WhatsApp runtime artifacts: Baileys session (secrets ΓÇö NEVER commit) + media
+backend/.whatsapp-session/
+backend/.whatsapp-media/
+
+# local DB snapshot
+travelhub_test_dump.sql
+
+# Local production DB backups / cleanup SQL (never commit)
+reports/backups/
+
+# Generated production audit snapshots / screenshots (do not commit)
+docs/audit/tours-hotels-reference-audit/
+docs/audit/tours-hotels-reference-audit-v2/
+docs/audit/ui-baseline/
+docs/audit/catalog-review-state.json
+
+# Graphify local virtualenv / generated graph
+.venv-graphify/
+graphify-out/
+
+# Local runtime artifacts — never commit (secrets, browser profiles, heavy reports)
+.chrome-azal-cdp/
+.chrome-aviasales-cdp/
+backend/.env.*.bak
+backend/whatsapp-session/
+backend/.kompas-captcha-auto.jpg
+backend/kompas-buttons.json
+backend/kompas-search.html
+backend/summertour-results.html
+/reports/
+video-prod/build/
+video-prod/__pycache__/
+diffstat.txt
+*.bak
+backend/kompas-selects.json
+frontend/public/*.png
+!frontend/public/navitravel-icon.png
+video-prod/check/
+video-prod/shots/
+video-prod/tools/
+video-prod/*.png
+video-prod/*.mp3
+video-prod/*.wav
