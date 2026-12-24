@@ -182,7 +182,7 @@ export function deskDate(now: Date, locale: "ru" | "az" | "en"): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/* ---------- "Ждут ответа в WhatsApp" ---------- */
+/* ---------- "Без ответа в WhatsApp" (data: GET /dashboard/whatsapp-waiting) ---------- */
 
 export interface DeskChat {
   id: string;
@@ -194,45 +194,6 @@ export interface DeskChat {
   lastMessagePreview: string | null;
   unreadCount: number;
   suppressed?: boolean;
-}
-
-/** Who works with a customer: manager ids of the customer's deals, and one deal of the viewer. */
-export interface ChatOwners {
-  managers: Map<string, Set<string>>;
-  viewerDeal: Map<string, string>;
-}
-
-export function chatOwners(deals: Array<{ customerId?: string | null; managerId?: string | null; sequence: string; isCancelledDeal?: boolean; status?: string }>, viewerId: string): ChatOwners {
-  const managers = new Map<string, Set<string>>();
-  const viewerDeal = new Map<string, string>();
-  for (const deal of deals) {
-    if (!deal.customerId) continue;
-    const set = managers.get(deal.customerId) ?? new Set<string>();
-    if (deal.managerId) set.add(deal.managerId);
-    managers.set(deal.customerId, set);
-    if (deal.managerId === viewerId && !viewerDeal.has(deal.customerId) && !["CLOSED", "CANCELLED", "CANCELLED_CLOSED"].includes(deal.status ?? "")) {
-      viewerDeal.set(deal.customerId, deal.sequence);
-    }
-  }
-  return { managers, viewerDeal };
-}
-
-/**
- * Dialogs waiting for an answer: unread messages from the client, oldest
- * first. A sales manager gets the clients of their own deals and numbers no
- * manager works with yet (new, unknown or without a deal); clients whose
- * deals all belong to other managers are left to those managers.
- */
-export function waitingChats(chats: DeskChat[], owners: ChatOwners, viewer: { id: string; role?: string }): DeskChat[] {
-  const own = viewer.role === "SALES_MANAGER";
-  return chats
-    .filter((chat) => chat.unreadCount > 0 && !chat.suppressed)
-    .filter((chat) => {
-      if (!own || !chat.customerId) return true;
-      const managers = owners.managers.get(chat.customerId);
-      return !managers || managers.size === 0 || managers.has(viewer.id);
-    })
-    .sort((a, b) => (a.lastMessageAt ?? "").localeCompare(b.lastMessageAt ?? ""));
 }
 
 /** "+994557770018" → "+994 55 777 00 18". */

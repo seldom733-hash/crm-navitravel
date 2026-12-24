@@ -17,10 +17,12 @@ import { ImpactAttributionService } from "./impact-attribution.service";
 import { ActionDerivationService } from "./action-derivation.service";
 import { AnalyticsModule } from "../analytics/analytics.module";
 import { PrismaService } from "../../prisma/prisma.service";
+import { WhatsAppWaitingController } from "./whatsapp-waiting.controller";
+import { WhatsAppWaitingService } from "./whatsapp-waiting.service";
 
 @Module({
   imports: [AnalyticsModule],
-  controllers: [DashboardController, DecisionSignalController],
+  controllers: [DashboardController, DecisionSignalController, WhatsAppWaitingController],
   providers: [
     PrismaService,
     DecisionSignalService,
@@ -28,6 +30,7 @@ import { PrismaService } from "../../prisma/prisma.service";
     ImpactAttributionService,
     ActionDerivationService,
     DashboardService,
+    WhatsAppWaitingService,
   ],
   exports: [DashboardService, DecisionSignalService, WhyAttributionService, ImpactAttributionService, ActionDerivationService],
 })

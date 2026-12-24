@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  chatOwners,
   formatPhone,
-  waitingChats,
   waitingFor,
-  type DeskChat,
   awaitingPayment,
   blocksForRole,
   daysUntil,
@@ -116,41 +113,7 @@ describe("desk date", () => {
   });
 });
 
-describe("waiting WhatsApp chats", () => {
-  const chat = (id: string, over: Partial<DeskChat> = {}): DeskChat => ({
-    id, matchingStatus: "MATCHED", customerId: null, canonicalPhone: "+994557770018", remoteJid: "x",
-    lastMessageAt: "2026-12-24T09:00:00Z", lastMessagePreview: "hi", unreadCount: 1, ...over,
-  });
-  const deals = [
-    { sequence: "00000011", customerId: "mine", managerId: "m1", status: "IN_PROCESSING" },
-    { sequence: "00000012", customerId: "theirs", managerId: "m2", status: "IN_PROCESSING" },
-    { sequence: "00000003", customerId: "shared", managerId: "m1", status: "CLOSED" },
-    { sequence: "00000004", customerId: "shared", managerId: "m2", status: "CONFIRMED" },
-  ];
-  const owners = chatOwners(deals, "m1");
-  const chats = [
-    chat("a", { customerId: "mine", lastMessageAt: "2026-12-24T09:05:00Z" }),
-    chat("b", { customerId: "theirs" }),
-    chat("c", { matchingStatus: "UNMATCHED", lastMessageAt: "2026-12-24T08:00:00Z" }),
-    chat("d", { customerId: "nodeal" }),
-    chat("e", { customerId: "shared" }),
-    chat("f", { customerId: "mine", unreadCount: 0 }),
-    chat("g", { matchingStatus: "UNMATCHED", suppressed: true }),
-  ];
-
-  it("a sales manager gets own clients, unknown numbers and clients without a deal, oldest first", () => {
-    expect(waitingChats(chats, owners, { id: "m1", role: "SALES_MANAGER" }).map((c) => c.id)).toEqual(["c", "d", "e", "a"]);
-  });
-
-  it("other roles get every unread dialog", () => {
-    expect(waitingChats(chats, owners, { id: "h1", role: "SALES_HEAD" }).map((c) => c.id)).toEqual(["c", "b", "d", "e", "a"]);
-  });
-
-  it("the viewer's open deal is linked, a closed one is not", () => {
-    expect(owners.viewerDeal.get("mine")).toBe("00000011");
-    expect(owners.viewerDeal.get("shared")).toBeUndefined();
-  });
-
+describe("WhatsApp waiting labels", () => {
   it("formats phones and waiting time", () => {
     expect(formatPhone("+994557770018")).toBe("+994 55 777 00 18");
     expect(formatPhone(null)).toBe("—");

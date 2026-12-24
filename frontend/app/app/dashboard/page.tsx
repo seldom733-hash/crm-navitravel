@@ -22,9 +22,7 @@ import { useLocale, type Locale } from "@/lib/i18n";
 import {
   awaitingPayment,
   blocksForRole,
-  chatOwners,
   formatPhone,
-  waitingChats,
   waitingFor,
   daysUntil,
   deskDate,
@@ -56,15 +54,18 @@ const TEXT = {
   all: T("Все", "Hamısı", "All"),
   empty: T("Сейчас здесь пусто", "Hələlik boşdur", "Nothing here right now"),
   chats: {
-    title: T("Ждут ответа в WhatsApp", "WhatsApp-da cavab gözləyir", "Waiting for a reply on WhatsApp"),
+    title: T("Без ответа в WhatsApp", "WhatsApp-da cavabsız", "Unanswered on WhatsApp"),
     open: T("Открыть WhatsApp", "WhatsApp-ı aç", "Open WhatsApp"),
-    empty: T("Все сообщения прочитаны", "Bütün mesajlar oxunub", "All messages are read"),
+    empty: T("Все клиенты получили ответ", "Bütün müştərilərə cavab verilib", "Every client got an answer"),
     matched: T("Клиент найден", "Müştəri tapıldı", "Client found"),
     unmatched: T("Неизвестный номер", "Naməlum nömrə", "Unknown number"),
     ambiguous: T("Несколько клиентов", "Bir neçə müştəri", "Several clients"),
     deal: T("Сделка", "Sövdələşmə", "Deal"),
     noDeal: T("Сделки нет", "Sövdələşmə yoxdur", "No deal yet"),
     more: T("Ещё", "Daha", "More"),
+    longest: T("Дольше всех ждёт", "Ən uzun gözləyən", "Longest wait"),
+    waits: T("ждёт", "gözləyir", "waits"),
+    noManager: T("Не распределено", "Təyin edilməyib", "Not assigned"),
   },
   failed: T("Не удалось загрузить", "Yükləmək alınmadı", "Could not load"),
   loading: T("Загрузка…", "Yüklənir…", "Loading…"),
@@ -138,41 +139,43 @@ function useDeals(path: string | null): { rows: DeskDeal[]; state: "loading" | "
   return { rows, state };
 }
 
-interface ChatRow extends DeskChat { name: string | null; deal: string | null }
+interface WaitingDialog {
+  conversationId: string;
+  phone: string | null;
+  matchingStatus: DeskChat["matchingStatus"];
+  customerId: string | null;
+  customerName: string | null;
+  preview: string | null;
+  waitingSince: string;
+  messages: number;
+  managerId: string | null;
+  managerName: string | null;
+  dealSequence: string | null;
+}
+interface WaitingReport {
+  total: number;
+  oldestSince: string | null;
+  byManager: Array<{ managerId: string | null; managerName: string | null; count: number; oldestSince: string }>;
+  items: WaitingDialog[];
+}
 
 /**
- * Dialogs waiting for an answer, for the "Ждут ответа в WhatsApp" block.
- * Reads the existing conversation list (GET /whatsapp/conversations) and
- * the deal registry; refreshes every 30 s while the tab is visible.
+ * Dialogs waiting for an answer (GET /dashboard/whatsapp-waiting): the
+ * client wrote after our last answer. Opening a dialog does not count as an
+ * answer. Refreshes every 30 s while the tab is visible.
  */
-function useWaitingChats(user: { id: string; role?: string } | null, enabled: boolean) {
-  const [rows, setRows] = useState<ChatRow[]>([]);
-  const [total, setTotal] = useState(0);
+function useWaitingChats(enabled: boolean) {
+  const [report, setReport] = useState<WaitingReport | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "failed">("loading");
   const [at, setAt] = useState(() => new Date());
-  const userId = user?.id;
-  const role = user?.role;
   useEffect(() => {
-    if (!enabled || !userId) return;
+    if (!enabled) return;
     let alive = true;
     const load = async () => {
       if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
       try {
-        const [chats, deals] = await Promise.all([
-          api.get<DeskChat[]>("/whatsapp/conversations?limit=100"),
-          api.get<DealsPage>("/finance/deals?pageSize=100").then((p) => p.items ?? []).catch(() => [] as DeskDeal[]),
-        ]);
-        const owners = chatOwners(deals, userId);
-        const names = new Map(deals.filter((d) => d.customerId).map((d) => [d.customerId as string, d.customerName]));
-        const waiting = waitingChats(chats, owners, { id: userId, role });
-        const shown = await Promise.all(waiting.slice(0, 5).map(async (chat): Promise<ChatRow> => {
-          let name = chat.customerId ? names.get(chat.customerId) ?? null : null;
-          if (chat.customerId && !name) {
-            name = await api.get<{ customer: { name: string } | null }>(`/whatsapp/conversations/${chat.id}`).then((d) => d.customer?.name ?? null).catch(() => null);
-          }
-          return { ...chat, name, deal: chat.customerId ? owners.viewerDeal.get(chat.customerId) ?? null : null };
-        }));
-        if (alive) { setRows(shown); setTotal(waiting.length); setAt(new Date()); setState("ok"); }
+        const res = await api.get<WaitingReport>("/dashboard/whatsapp-waiting");
+        if (alive) { setReport(res); setAt(new Date()); setState("ok"); }
       } catch {
         if (alive) setState("failed");
       }
@@ -180,8 +183,8 @@ function useWaitingChats(user: { id: string; role?: string } | null, enabled: bo
     void load();
     const timer = setInterval(() => void load(), 30_000);
     return () => { alive = false; clearInterval(timer); };
-  }, [enabled, userId, role]);
-  return { rows, total, state, at };
+  }, [enabled]);
+  return { report, total: report?.total ?? 0, state, at };
 }
 
 export default function WorkDeskPage() {
@@ -191,9 +194,10 @@ export default function WorkDeskPage() {
   const [now] = useState(() => new Date());
   const canDeals = Boolean(user?.permissions.includes("finance.overview.read"));
   const own = user?.role === "SALES_MANAGER";
-  // Who answers clients sees the block: the permission to send in WhatsApp.
-  const canAnswer = Boolean(user?.permissions.includes("whatsapp.send"));
-  const chats = useWaitingChats(user ?? null, canAnswer);
+  // The block is for those who answer clients and for those who supervise them.
+  const supervisor = ["SALES_HEAD", "DIRECTOR", "ADMIN"].includes(user?.role ?? "");
+  const canAnswer = Boolean(user?.permissions.includes("whatsapp.read")) && (supervisor || Boolean(user?.permissions.includes("whatsapp.send")));
+  const chats = useWaitingChats(canAnswer);
   // A sales manager reads every deal, but the desk shows the work assigned to them.
   const mine = own ? "&scope=my" : "";
   const blocks = blocksForRole(user?.role);
@@ -274,7 +278,7 @@ export default function WorkDeskPage() {
             <Kpi label={L(TEXT.kpi.supplierDebt)} value={summary ? formatMoney(summary.supplierDebt, summary.currency) : "—"} hint={L(own ? TEXT.kpi.byMine : TEXT.kpi.byAll)} />
           </section>
 
-          {canAnswer && <WaitingChats rows={chats.rows} total={chats.total} state={chats.state} now={chats.at} locale={locale} />}
+          {canAnswer && <WaitingChats report={chats.report} state={chats.state} now={chats.at} locale={locale} supervisor={supervisor} />}
 
           <div className="grid gap-4 lg:grid-cols-2">
             {blocks.map((block) => (
@@ -297,20 +301,40 @@ const CHAT_BADGE: Record<DeskChat["matchingStatus"], { text: keyof typeof TEXT.c
   AMBIGUOUS: { text: "ambiguous", cls: "bg-sky-50 text-sky-800" },
 };
 
-function WaitingChats({ rows, total, state, now, locale }: { rows: ChatRow[]; total: number; state: "loading" | "ok" | "failed"; now: Date; locale: Locale }) {
+function WaitingChats({ report, state, now, locale, supervisor }: { report: WaitingReport | null; state: "loading" | "ok" | "failed"; now: Date; locale: Locale; supervisor: boolean }) {
   const L = (text: Text) => text[locale];
+  const total = report?.total ?? 0;
+  const rows = (report?.items ?? []).slice(0, supervisor ? 8 : 5);
   return (
     <section className="mb-4 rounded-xl border border-line bg-white shadow-sm" data-testid="desk-whatsapp">
-      <div className="flex items-center justify-between gap-3 border-b border-line/70 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/70 px-4 py-3">
         <h2 className="flex items-center gap-2 text-sm font-semibold">
           <MessageCircle className="size-4 text-emerald-700" aria-hidden="true" />
           {L(TEXT.chats.title)}
           {state === "ok" && total > 0 && <span className="rounded-full bg-amber-400 px-1.5 text-[11px] font-semibold leading-5 tabular-nums">{total}</span>}
         </h2>
-        <Link href="/app/whatsapp" className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand hover:underline">
-          {L(TEXT.chats.open)}<ArrowRight className="size-3.5" aria-hidden="true" />
-        </Link>
+        <div className="flex items-center gap-4">
+          {state === "ok" && report?.oldestSince && (
+            <span className="text-xs text-ink/60">{L(TEXT.chats.longest)}: <b className="font-semibold text-rose-700 tabular-nums">{waitingFor(report.oldestSince, now, locale)}</b></span>
+          )}
+          <Link href="/app/whatsapp" className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand hover:underline">
+            {L(TEXT.chats.open)}<ArrowRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
+      {supervisor && state === "ok" && report && report.byManager.length > 0 && (
+        <div className="flex flex-wrap gap-2 border-b border-line/70 px-4 py-3" data-testid="desk-whatsapp-managers">
+          {report.byManager.map((m) => (
+            <div key={m.managerId ?? "none"} className="rounded-lg border border-line bg-canvas/40 px-3 py-2">
+              <div className="text-xs text-ink/60">{m.managerName ?? L(TEXT.chats.noManager)}</div>
+              <div className="mt-0.5 flex items-baseline gap-2">
+                <span className="text-lg font-semibold tabular-nums">{m.count}</span>
+                <span className="text-xs text-ink/55">{L(TEXT.chats.waits)} <b className="font-semibold text-ink/80 tabular-nums">{waitingFor(m.oldestSince, now, locale)}</b></span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
       <div className="divide-y divide-line/60">
         {state === "loading" && <p className="px-4 py-5 text-sm text-ink/50">{L(TEXT.loading)}</p>}
         {state === "failed" && <p className="px-4 py-5 text-sm text-rose-700">{L(TEXT.failed)}</p>}
@@ -318,21 +342,22 @@ function WaitingChats({ rows, total, state, now, locale }: { rows: ChatRow[]; to
         {state === "ok" && rows.map((chat) => {
           const badge = CHAT_BADGE[chat.matchingStatus];
           return (
-            <Link key={chat.id} href={`/app/whatsapp?c=${encodeURIComponent(chat.id)}`} className="flex items-start gap-3 px-4 py-3 hover:bg-canvas/60 focus-visible:bg-canvas/60 focus-visible:outline-none">
+            <Link key={chat.conversationId} href={`/app/whatsapp?c=${encodeURIComponent(chat.conversationId)}`} className="flex items-start gap-3 px-4 py-3 hover:bg-canvas/60 focus-visible:bg-canvas/60 focus-visible:outline-none">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-sm font-semibold">{chat.name ?? formatPhone(chat.canonicalPhone)}</span>
-                  {chat.name && <span className="text-xs text-ink/50 tabular-nums">{formatPhone(chat.canonicalPhone)}</span>}
+                  <span className="text-sm font-semibold">{chat.customerName ?? formatPhone(chat.phone)}</span>
+                  {chat.customerName && <span className="text-xs text-ink/50 tabular-nums">{formatPhone(chat.phone)}</span>}
                 </div>
-                <p className="mt-0.5 truncate text-sm text-ink/75">{chat.lastMessagePreview ?? "—"}</p>
+                <p className="mt-0.5 truncate text-sm text-ink/75">{chat.preview ?? "—"}</p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
                   <span className={`rounded-full px-2 py-0.5 font-medium ${badge.cls}`}>{L(TEXT.chats[badge.text])}</span>
-                  {chat.matchingStatus === "MATCHED" && <span className="text-ink/55">{chat.deal ? `${L(TEXT.chats.deal)} ${chat.deal}` : L(TEXT.chats.noDeal)}</span>}
+                  {chat.matchingStatus === "MATCHED" && <span className="text-ink/55">{chat.dealSequence ? `${L(TEXT.chats.deal)} ${chat.dealSequence}` : L(TEXT.chats.noDeal)}</span>}
+                  {supervisor && <span className="text-ink/55">· {chat.managerName ?? L(TEXT.chats.noManager)}</span>}
                 </div>
               </div>
               <div className="flex shrink-0 flex-col items-end gap-1">
-                <span className="text-xs text-ink/55 tabular-nums">{waitingFor(chat.lastMessageAt, now, locale)}</span>
-                {chat.unreadCount > 1 && <span className="rounded-full bg-emerald-600 px-1.5 text-[11px] font-semibold leading-5 text-white tabular-nums">{chat.unreadCount}</span>}
+                <span className="text-xs font-medium text-ink/70 tabular-nums">{waitingFor(chat.waitingSince, now, locale)}</span>
+                {chat.messages > 1 && <span className="rounded-full bg-emerald-600 px-1.5 text-[11px] font-semibold leading-5 text-white tabular-nums">{chat.messages}</span>}
               </div>
             </Link>
           );
