@@ -1,13 +1,14 @@
 /**
  * Personal work desk (/app/dashboard): which deals go into which list.
  * Pure functions over the deal registry rows, so they are easy to test.
- * The server already limits the rows to what the user may see (a sales
- * manager gets only their own deals).
+ * A sales manager's desk asks the registry for scope "my" (own deals).
  */
 
 export interface DeskDeal {
   sequence: string;
   stage: string;
+  customerId?: string | null;
+  managerId?: string | null;
   status: string;
   customerName: string;
   productTitle?: string | null;
@@ -179,4 +180,80 @@ export function deskDate(now: Date, locale: "ru" | "az" | "en"): string {
   if (locale === "az") return `${now.getDate()} ${AZ_MONTHS[now.getMonth()]}, ${AZ_WEEKDAYS[now.getDay()]}`;
   const text = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(now);
   return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/* ---------- "Ждут ответа в WhatsApp" ---------- */
+
+export interface DeskChat {
+  id: string;
+  matchingStatus: "UNMATCHED" | "MATCHED" | "AMBIGUOUS";
+  customerId: string | null;
+  canonicalPhone: string | null;
+  remoteJid: string;
+  lastMessageAt: string | null;
+  lastMessagePreview: string | null;
+  unreadCount: number;
+  suppressed?: boolean;
+}
+
+/** Who works with a customer: manager ids of the customer's deals, and one deal of the viewer. */
+export interface ChatOwners {
+  managers: Map<string, Set<string>>;
+  viewerDeal: Map<string, string>;
+}
+
+export function chatOwners(deals: Array<{ customerId?: string | null; managerId?: string | null; sequence: string; isCancelledDeal?: boolean; status?: string }>, viewerId: string): ChatOwners {
+  const managers = new Map<string, Set<string>>();
+  const viewerDeal = new Map<string, string>();
+  for (const deal of deals) {
+    if (!deal.customerId) continue;
+    const set = managers.get(deal.customerId) ?? new Set<string>();
+    if (deal.managerId) set.add(deal.managerId);
+    managers.set(deal.customerId, set);
+    if (deal.managerId === viewerId && !viewerDeal.has(deal.customerId) && !["CLOSED", "CANCELLED", "CANCELLED_CLOSED"].includes(deal.status ?? "")) {
+      viewerDeal.set(deal.customerId, deal.sequence);
+    }
+  }
+  return { managers, viewerDeal };
+}
+
+/**
+ * Dialogs waiting for an answer: unread messages from the client, oldest
+ * first. A sales manager gets the clients of their own deals and numbers no
+ * manager works with yet (new, unknown or without a deal); clients whose
+ * deals all belong to other managers are left to those managers.
+ */
+export function waitingChats(chats: DeskChat[], owners: ChatOwners, viewer: { id: string; role?: string }): DeskChat[] {
+  const own = viewer.role === "SALES_MANAGER";
+  return chats
+    .filter((chat) => chat.unreadCount > 0 && !chat.suppressed)
+    .filter((chat) => {
+      if (!own || !chat.customerId) return true;
+      const managers = owners.managers.get(chat.customerId);
+      return !managers || managers.size === 0 || managers.has(viewer.id);
+    })
+    .sort((a, b) => (a.lastMessageAt ?? "").localeCompare(b.lastMessageAt ?? ""));
+}
+
+/** "+994557770018" → "+994 55 777 00 18". */
+export function formatPhone(phone: string | null | undefined): string {
+  const digits = (phone ?? "").replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("994")) {
+    return `+994 ${digits.slice(3, 5)} ${digits.slice(5, 8)} ${digits.slice(8, 10)} ${digits.slice(10)}`;
+  }
+  return phone ? phone : "—";
+}
+
+/** How long the client has been waiting: "5 мин", "2 ч", "3 дн." (az: "5 dəq", "2 saat", "3 gün"). */
+export function waitingFor(iso: string | null, now: Date, locale: "ru" | "az" | "en"): string {
+  if (!iso) return "";
+  const minutes = Math.max(0, Math.floor((now.getTime() - new Date(iso).getTime()) / 60000));
+  const unit = {
+    ru: ["мин", "ч", "дн."],
+    az: ["dəq", "saat", "gün"],
+    en: ["min", "h", "d"],
+  }[locale];
+  if (minutes < 60) return `${Math.max(1, minutes)} ${unit[0]}`;
+  if (minutes < 60 * 24) return `${Math.floor(minutes / 60)} ${unit[1]}`;
+  return `${Math.floor(minutes / (60 * 24))} ${unit[2]}`;
 }

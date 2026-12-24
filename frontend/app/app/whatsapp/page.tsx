@@ -228,6 +228,17 @@ export default function WhatsappInboxPage() {
     void loadThread(id);
   };
 
+  // Opened from the work desk (/app/whatsapp?c=<conversation id>): show that
+  // dialog at once, without searching the list.
+  const openedFromLink = useRef(false);
+  useEffect(() => {
+    if (openedFromLink.current) return;
+    openedFromLink.current = true;
+    const id = new URLSearchParams(window.location.search).get("c");
+    if (id) select(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function handleAttach(file: File) {
     setUploading(true);
     setSendError(null);

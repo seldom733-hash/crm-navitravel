@@ -22,6 +22,10 @@ import { useLocale, type Locale } from "@/lib/i18n";
 import {
   awaitingPayment,
   blocksForRole,
+  chatOwners,
+  formatPhone,
+  waitingChats,
+  waitingFor,
   daysUntil,
   deskDate,
   formatMoney,
@@ -35,6 +39,7 @@ import {
   upcomingTrips,
   type AttentionItem,
   type DeskBlock,
+  type DeskChat,
   type DeskDeal,
 } from "@/lib/dashboard";
 
@@ -50,6 +55,17 @@ const TEXT = {
   help: T("Справка", "Kömək", "Help"),
   all: T("Все", "Hamısı", "All"),
   empty: T("Сейчас здесь пусто", "Hələlik boşdur", "Nothing here right now"),
+  chats: {
+    title: T("Ждут ответа в WhatsApp", "WhatsApp-da cavab gözləyir", "Waiting for a reply on WhatsApp"),
+    open: T("Открыть WhatsApp", "WhatsApp-ı aç", "Open WhatsApp"),
+    empty: T("Все сообщения прочитаны", "Bütün mesajlar oxunub", "All messages are read"),
+    matched: T("Клиент найден", "Müştəri tapıldı", "Client found"),
+    unmatched: T("Неизвестный номер", "Naməlum nömrə", "Unknown number"),
+    ambiguous: T("Несколько клиентов", "Bir neçə müştəri", "Several clients"),
+    deal: T("Сделка", "Sövdələşmə", "Deal"),
+    noDeal: T("Сделки нет", "Sövdələşmə yoxdur", "No deal yet"),
+    more: T("Ещё", "Daha", "More"),
+  },
   failed: T("Не удалось загрузить", "Yükləmək alınmadı", "Could not load"),
   loading: T("Загрузка…", "Yüklənir…", "Loading…"),
   kpi: {
@@ -122,6 +138,52 @@ function useDeals(path: string | null): { rows: DeskDeal[]; state: "loading" | "
   return { rows, state };
 }
 
+interface ChatRow extends DeskChat { name: string | null; deal: string | null }
+
+/**
+ * Dialogs waiting for an answer, for the "Ждут ответа в WhatsApp" block.
+ * Reads the existing conversation list (GET /whatsapp/conversations) and
+ * the deal registry; refreshes every 30 s while the tab is visible.
+ */
+function useWaitingChats(user: { id: string; role?: string } | null, enabled: boolean) {
+  const [rows, setRows] = useState<ChatRow[]>([]);
+  const [total, setTotal] = useState(0);
+  const [state, setState] = useState<"loading" | "ok" | "failed">("loading");
+  const [at, setAt] = useState(() => new Date());
+  const userId = user?.id;
+  const role = user?.role;
+  useEffect(() => {
+    if (!enabled || !userId) return;
+    let alive = true;
+    const load = async () => {
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+      try {
+        const [chats, deals] = await Promise.all([
+          api.get<DeskChat[]>("/whatsapp/conversations?limit=100"),
+          api.get<DealsPage>("/finance/deals?pageSize=100").then((p) => p.items ?? []).catch(() => [] as DeskDeal[]),
+        ]);
+        const owners = chatOwners(deals, userId);
+        const names = new Map(deals.filter((d) => d.customerId).map((d) => [d.customerId as string, d.customerName]));
+        const waiting = waitingChats(chats, owners, { id: userId, role });
+        const shown = await Promise.all(waiting.slice(0, 5).map(async (chat): Promise<ChatRow> => {
+          let name = chat.customerId ? names.get(chat.customerId) ?? null : null;
+          if (chat.customerId && !name) {
+            name = await api.get<{ customer: { name: string } | null }>(`/whatsapp/conversations/${chat.id}`).then((d) => d.customer?.name ?? null).catch(() => null);
+          }
+          return { ...chat, name, deal: chat.customerId ? owners.viewerDeal.get(chat.customerId) ?? null : null };
+        }));
+        if (alive) { setRows(shown); setTotal(waiting.length); setAt(new Date()); setState("ok"); }
+      } catch {
+        if (alive) setState("failed");
+      }
+    };
+    void load();
+    const timer = setInterval(() => void load(), 30_000);
+    return () => { alive = false; clearInterval(timer); };
+  }, [enabled, userId, role]);
+  return { rows, total, state, at };
+}
+
 export default function WorkDeskPage() {
   const user = useCurrentUser();
   const locale = useLocale();
@@ -129,6 +191,9 @@ export default function WorkDeskPage() {
   const [now] = useState(() => new Date());
   const canDeals = Boolean(user?.permissions.includes("finance.overview.read"));
   const own = user?.role === "SALES_MANAGER";
+  // Who answers clients sees the block: the permission to send in WhatsApp.
+  const canAnswer = Boolean(user?.permissions.includes("whatsapp.send"));
+  const chats = useWaitingChats(user ?? null, canAnswer);
   // A sales manager reads every deal, but the desk shows the work assigned to them.
   const mine = own ? "&scope=my" : "";
   const blocks = blocksForRole(user?.role);
@@ -189,6 +254,7 @@ export default function WorkDeskPage() {
           {canWhatsApp && (
             <Link href="/app/whatsapp" className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-medium hover:border-brand">
               <MessageCircle className="size-4" aria-hidden="true" />WhatsApp
+              {canAnswer && chats.total > 0 && <span className="rounded-full bg-amber-400 px-1.5 text-[11px] font-semibold leading-5 text-ink tabular-nums">{chats.total}</span>}
             </Link>
           )}
           <Link href="/app/help" className="inline-flex size-9 items-center justify-center rounded-full border border-line bg-white text-ink/70 hover:border-brand hover:text-ink" title={L(TEXT.help)} aria-label={L(TEXT.help)}>
@@ -208,6 +274,8 @@ export default function WorkDeskPage() {
             <Kpi label={L(TEXT.kpi.supplierDebt)} value={summary ? formatMoney(summary.supplierDebt, summary.currency) : "—"} hint={L(own ? TEXT.kpi.byMine : TEXT.kpi.byAll)} />
           </section>
 
+          {canAnswer && <WaitingChats rows={chats.rows} total={chats.total} state={chats.state} now={chats.at} locale={locale} />}
+
           <div className="grid gap-4 lg:grid-cols-2">
             {blocks.map((block) => (
               <DeskList key={block} block={block} title={L(TEXT.block[block])} allLabel={L(TEXT.all)} state={lists[block].state} empty={L(TEXT.empty)} failed={L(TEXT.failed)} loading={L(TEXT.loading)} count={lists[block].items.length}>
@@ -220,6 +288,60 @@ export default function WorkDeskPage() {
         </>
       )}
     </div>
+  );
+}
+
+const CHAT_BADGE: Record<DeskChat["matchingStatus"], { text: keyof typeof TEXT.chats; cls: string }> = {
+  MATCHED: { text: "matched", cls: "bg-emerald-50 text-emerald-800" },
+  UNMATCHED: { text: "unmatched", cls: "bg-amber-50 text-amber-800" },
+  AMBIGUOUS: { text: "ambiguous", cls: "bg-sky-50 text-sky-800" },
+};
+
+function WaitingChats({ rows, total, state, now, locale }: { rows: ChatRow[]; total: number; state: "loading" | "ok" | "failed"; now: Date; locale: Locale }) {
+  const L = (text: Text) => text[locale];
+  return (
+    <section className="mb-4 rounded-xl border border-line bg-white shadow-sm" data-testid="desk-whatsapp">
+      <div className="flex items-center justify-between gap-3 border-b border-line/70 px-4 py-3">
+        <h2 className="flex items-center gap-2 text-sm font-semibold">
+          <MessageCircle className="size-4 text-emerald-700" aria-hidden="true" />
+          {L(TEXT.chats.title)}
+          {state === "ok" && total > 0 && <span className="rounded-full bg-amber-400 px-1.5 text-[11px] font-semibold leading-5 tabular-nums">{total}</span>}
+        </h2>
+        <Link href="/app/whatsapp" className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand hover:underline">
+          {L(TEXT.chats.open)}<ArrowRight className="size-3.5" aria-hidden="true" />
+        </Link>
+      </div>
+      <div className="divide-y divide-line/60">
+        {state === "loading" && <p className="px-4 py-5 text-sm text-ink/50">{L(TEXT.loading)}</p>}
+        {state === "failed" && <p className="px-4 py-5 text-sm text-rose-700">{L(TEXT.failed)}</p>}
+        {state === "ok" && rows.length === 0 && <p className="px-4 py-5 text-sm text-ink/50">{L(TEXT.chats.empty)}</p>}
+        {state === "ok" && rows.map((chat) => {
+          const badge = CHAT_BADGE[chat.matchingStatus];
+          return (
+            <Link key={chat.id} href={`/app/whatsapp?c=${encodeURIComponent(chat.id)}`} className="flex items-start gap-3 px-4 py-3 hover:bg-canvas/60 focus-visible:bg-canvas/60 focus-visible:outline-none">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="text-sm font-semibold">{chat.name ?? formatPhone(chat.canonicalPhone)}</span>
+                  {chat.name && <span className="text-xs text-ink/50 tabular-nums">{formatPhone(chat.canonicalPhone)}</span>}
+                </div>
+                <p className="mt-0.5 truncate text-sm text-ink/75">{chat.lastMessagePreview ?? "—"}</p>
+                <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
+                  <span className={`rounded-full px-2 py-0.5 font-medium ${badge.cls}`}>{L(TEXT.chats[badge.text])}</span>
+                  {chat.matchingStatus === "MATCHED" && <span className="text-ink/55">{chat.deal ? `${L(TEXT.chats.deal)} ${chat.deal}` : L(TEXT.chats.noDeal)}</span>}
+                </div>
+              </div>
+              <div className="flex shrink-0 flex-col items-end gap-1">
+                <span className="text-xs text-ink/55 tabular-nums">{waitingFor(chat.lastMessageAt, now, locale)}</span>
+                {chat.unreadCount > 1 && <span className="rounded-full bg-emerald-600 px-1.5 text-[11px] font-semibold leading-5 text-white tabular-nums">{chat.unreadCount}</span>}
+              </div>
+            </Link>
+          );
+        })}
+        {state === "ok" && total > rows.length && (
+          <Link href="/app/whatsapp" className="block px-4 py-2.5 text-xs font-medium text-brand hover:underline">{L(TEXT.chats.more)}: {total - rows.length}</Link>
+        )}
+      </div>
+    </section>
   );
 }
 
