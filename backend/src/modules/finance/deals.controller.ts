@@ -1,4 +1,4 @@
-import { Body, Controller, ForbiddenException, Get, Param, Patch, Post, Query, Res } from "@nestjs/common";
+import { Body, Controller, Get, Param, Patch, Post, Query, Res } from "@nestjs/common";
 import type { Response } from "express";
 import ExcelJS from "exceljs";
 import { CurrentUser, RequirePermissions } from "../../security/auth/decorators";
@@ -39,20 +39,14 @@ function queryFrom(raw: Record<string, string | undefined>) {
 export class DealsController {
   constructor(private readonly deals: DealsService, private readonly ownDeals: OwnDealsService) {}
 
-  /**
-   * Query as the user may run it: a sales manager always gets scope "my"
-   * (own-deals policy, enforced here, not only as a default in the UI).
-   */
+  /** Query with the viewer, so scope "my" means the user's own deals. */
   private scoped(raw: Record<string, string | undefined>, user: AuthedRequest["user"]) {
-    const query = { ...queryFrom(raw), viewerId: user.id };
-    return this.ownDeals.restricted(user) ? { ...query, scope: "my" } : query;
+    return { ...queryFrom(raw), viewerId: user.id };
   }
 
-  /** 404 for a deal the user may not see. */
-  private async visibleDeal(sequence: string, user: AuthedRequest["user"]) {
-    const deal = await this.deals.bySequence(sequence);
-    this.ownDeals.assertDeal(user, deal);
-    return deal;
+  /** 403 when a sales manager changes another manager's deal (read stays open). */
+  private async editableDeal(sequence: string, user: AuthedRequest["user"]) {
+    this.ownDeals.assertDeal(user, await this.deals.bySequence(sequence));
   }
 
   @Get()
@@ -69,15 +63,13 @@ export class DealsController {
     @Body() body: { salePrice?: number; costPrice?: number },
     @CurrentUser() user: AuthedRequest["user"],
   ) {
-    await this.visibleDeal(sequence, user);
+    await this.editableDeal(sequence, user);
     return this.deals.updateServiceAmounts(sequence, serviceId, body, user);
   }
 
   @Get("decision-context")
   @RequirePermissions("finance.overview.read")
-  decisionContext(@CurrentUser() user: AuthedRequest["user"]) {
-    // Company-wide decision signals: not for roles that see only their own deals.
-    if (this.ownDeals.restricted(user)) throw new ForbiddenException("Not available for this role");
+  decisionContext() {
     return this.deals.decisionContext();
   }
 
@@ -89,8 +81,7 @@ export class DealsController {
 
   @Get(":sequence/history")
   @RequirePermissions("finance.overview.read")
-  async history(@Param("sequence") sequence: string, @CurrentUser() user: AuthedRequest["user"]) {
-    await this.visibleDeal(sequence, user);
+  history(@Param("sequence") sequence: string) {
     return this.deals.history(sequence);
   }
 
@@ -118,28 +109,27 @@ export class DealsController {
 
   @Get(":sequence/schedule")
   @RequirePermissions("finance.overview.read")
-  async schedule(@Param("sequence") sequence: string, @CurrentUser() user: AuthedRequest["user"]) {
-    await this.visibleDeal(sequence, user);
+  schedule(@Param("sequence") sequence: string) {
     return this.deals.paymentSchedule(sequence);
   }
 
   @Post(":sequence/schedule")
   @RequirePermissions("finance.settlement.manage")
   async createSchedule(@Param("sequence") sequence: string, @Body() body: { stage?: string; dueDate?: string; amount?: number | string; percent?: number; condition?: string; note?: string }, @CurrentUser() user: AuthedRequest["user"]) {
-    await this.visibleDeal(sequence, user);
+    await this.editableDeal(sequence, user);
     return this.deals.createSchedule(sequence, body);
   }
 
   @Patch(":sequence/schedule/:id")
   @RequirePermissions("finance.settlement.manage")
   async updateSchedule(@Param("sequence") sequence: string, @Param("id") id: string, @Body() body: { status?: string; amount?: number | string; condition?: string }, @CurrentUser() user: AuthedRequest["user"]) {
-    await this.visibleDeal(sequence, user);
+    await this.editableDeal(sequence, user);
     return this.deals.updateSchedule(sequence, id, body);
   }
 
   @Get(":sequence")
   @RequirePermissions("finance.overview.read")
-  one(@Param("sequence") sequence: string, @CurrentUser() user: AuthedRequest["user"]) {
-    return this.visibleDeal(sequence, user);
+  one(@Param("sequence") sequence: string) {
+    return this.deals.bySequence(sequence);
   }
 }

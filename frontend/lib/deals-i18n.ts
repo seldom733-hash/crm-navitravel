@@ -409,6 +409,7 @@ const AZ: Record<string, string> = {
   "Причина отмены брони": "Rezervasiyanın ləğv səbəbi",
   "Загрузка сделки…": "Sövdə yüklənir…",
   "Карточка другого менеджера — только просмотр. Действия и редактирование недоступны.": "Başqa menecerin kartı — yalnız baxış. Əməliyyatlar və redaktə əlçatan deyil.",
+  "Сделка другого менеджера — только просмотр.": "Başqa menecerin sövdələşməsi — yalnız baxış.",
   "Редактировать": "Redaktə et",
   "Экскурсия": "Ekskursiya",
   "Редактировать сумму продажи и себестоимость": "Satış məbləğini və maya dəyərini redaktə et",

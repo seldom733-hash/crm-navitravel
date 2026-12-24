@@ -21,7 +21,6 @@
  *   - распределения между разными поставщиками запрещены;
  *   - providerRef — идемпотентность replay; CANCELLED не удаляется.
  */
-import { intersectOrderIds } from "../../security/own-deals";
 import { Injectable } from "@nestjs/common";
 import { Prisma } from "../../generated/prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
@@ -729,16 +728,14 @@ export class SupplierPaymentService {
     unallocated?: boolean;
     page?: number;
     pageSize?: number;
-  }, allowedOrderIds: string[] | null = null): Promise<{ items: SupplierPaymentDto[]; page: number; pageSize: number; total: number }> {
+  }): Promise<{ items: SupplierPaymentDto[]; page: number; pageSize: number; total: number }> {
     const page = Math.max(1, query.page ?? 1);
     const pageSize = Math.min(200, Math.max(1, query.pageSize ?? 20));
     const where: Prisma.SupplierPayoutWhereInput = {};
-    // Own-deals policy: a sales manager sees only supplier payments of their deals.
-    if (allowedOrderIds !== null) where.orderId = { in: allowedOrderIds };
     if (query.status) where.status = query.status;
     if (query.supplierCode) where.supplierCode = query.supplierCode;
     if (query.partnerId) where.partnerId = query.partnerId;
-    if ((query as { orderId?: string }).orderId) where.orderId = { in: intersectOrderIds([(query as { orderId?: string }).orderId!], allowedOrderIds) };
+    if ((query as { orderId?: string }).orderId) where.orderId = (query as { orderId?: string }).orderId;
     if ((query as { bookingId?: string }).bookingId) where.bookingId = (query as { bookingId?: string }).bookingId;
     if (query.currency) where.currency = query.currency.toUpperCase();
     if (query.from || query.to) {
@@ -797,13 +794,12 @@ export class SupplierPaymentService {
     from?: string;
     to?: string;
     search?: string;
-  }, allowedOrderIds: string[] | null = null): Promise<Array<Record<string, string | null>>> {
+  }): Promise<Array<Record<string, string | null>>> {
     const where: Prisma.SupplierPayoutWhereInput = {};
-    if (allowedOrderIds !== null) where.orderId = { in: allowedOrderIds };
     if (query.status) where.status = query.status;
     if (query.supplierCode) where.supplierCode = query.supplierCode;
     if (query.partnerId) where.partnerId = query.partnerId;
-    if ((query as { orderId?: string }).orderId) where.orderId = { in: intersectOrderIds([(query as { orderId?: string }).orderId!], allowedOrderIds) };
+    if ((query as { orderId?: string }).orderId) where.orderId = (query as { orderId?: string }).orderId;
     if ((query as { bookingId?: string }).bookingId) where.bookingId = (query as { bookingId?: string }).bookingId;
     if (query.currency) where.currency = query.currency.toUpperCase();
     if (query.from || query.to) {

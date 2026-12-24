@@ -466,3 +466,12 @@ table,
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* Another manager's deal: everything readable, no control to change it. */
+fieldset.deal-readonly:disabled button,
+fieldset.deal-readonly:disabled input,
+fieldset.deal-readonly:disabled select,
+fieldset.deal-readonly:disabled textarea,
+fieldset.deal-readonly:disabled label:has(input[type="file"]) {
+  display: none !important;
+}

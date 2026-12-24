@@ -35,7 +35,6 @@
  *    (outbox, correlation/causation/actor server-authoritative);
  *  - milestones server-owned UTC, первый переход wins, атомарны с CAS.
  */
-import { intersectOrderIds } from "../../security/own-deals";
 import { Injectable } from "@nestjs/common";
 import { Prisma } from "../../generated/prisma/client";
 import { PaymentStatus, RefundStatus } from "../../generated/prisma/enums";
@@ -564,7 +563,7 @@ export class PaymentService {
     page?: number;
     pageSize?: number;
     acquisitionSource?: string;
-  }, allowedOrderIds: string[] | null = null) {
+  }) {
     const page = Math.max(1, query.page ?? 1);
     const pageSize = Math.min(100, Math.max(1, query.pageSize ?? 20));
     const n = this.normalizeRegistryQuery(query);
@@ -574,8 +573,7 @@ export class PaymentService {
     if (n.denied) {
       return { items: [], total: 0, page, pageSize, hasMore: false, aggregates: this.emptyRegistryAggregates() };
     }
-    // Own-deals policy (security/own-deals): a sales manager sees only the payments of their deals.
-    const channelOrderIds = intersectOrderIds(await this.resolveChannelOrderIds(n.source), allowedOrderIds);
+    const channelOrderIds = await this.resolveChannelOrderIds(n.source);
     if (channelOrderIds.length === 0) {
       return { items: [], total: 0, page, pageSize, hasMore: false, aggregates: this.emptyRegistryAggregates() };
     }
@@ -732,10 +730,10 @@ export class PaymentService {
     dateTo?: string;
     dateField?: string;
     acquisitionSource?: string;
-  }, allowedOrderIds: string[] | null = null) {
+  }) {
     const n = this.normalizeRegistryQuery(query);
     if (n.denied) return { rows: [], total: 0 };
-    const channelOrderIds = intersectOrderIds(await this.resolveChannelOrderIds(n.source), allowedOrderIds);
+    const channelOrderIds = await this.resolveChannelOrderIds(n.source);
     if (channelOrderIds.length === 0) return { rows: [], total: 0 };
     const searchOrderIds = n.search ? await this.resolveOrderSearchIds(n.search, n.source) : [];
     const scopeInput = {

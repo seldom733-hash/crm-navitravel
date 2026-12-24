@@ -459,8 +459,8 @@ export class FinanceController {
 
   @Get("supplier-payments")
   @RequirePermissions("finance.supplier_payout.read")
-  async listSupplierPayments(@Query() query: SupplierPaymentListQueryDto, @CurrentUser() user: AuthedRequest["user"]) {
-    return this.supplierPayments.list(query, await this.ownDeals.orderIds(user));
+  async listSupplierPayments(@Query() query: SupplierPaymentListQueryDto) {
+    return this.supplierPayments.list(query);
   }
 
   @Get("supplier-payments/export")
@@ -468,9 +468,8 @@ export class FinanceController {
   async exportSupplierPayments(
     @Query() query: SupplierPaymentListQueryDto & { format?: string },
     @Res() res: Response,
-    @CurrentUser() user: AuthedRequest["user"],
   ) {
-    const rows = await this.supplierPayments.exportRows(query, await this.ownDeals.orderIds(user));
+    const rows = await this.supplierPayments.exportRows(query);
     const columns = [
       { header: "Code", key: "code", width: 18 },
       { header: "Status", key: "status", width: 12 },
@@ -495,8 +494,7 @@ export class FinanceController {
 
   @Get("supplier-payments/:code")
   @RequirePermissions("finance.supplier_payout.read")
-  async getSupplierPayment(@Param("code") code: string, @CurrentUser() user: AuthedRequest["user"]) {
-    await this.ownDeals.assertSupplierPayment(user, code);
+  async getSupplierPayment(@Param("code") code: string) {
     return this.supplierPayments.getByCodeOrId(code);
   }
 
@@ -509,8 +507,7 @@ export class FinanceController {
 
   @Get("supplier-payments/:code/documents")
   @RequirePermissions("finance.supplier_payout.read")
-  async listSupplierPaymentDocuments(@Param("code") code: string, @CurrentUser() user: AuthedRequest["user"]) {
-    await this.ownDeals.assertSupplierPayment(user, code);
+  async listSupplierPaymentDocuments(@Param("code") code: string) {
     return this.supplierEvidence.list(code);
   }
 
@@ -531,9 +528,7 @@ export class FinanceController {
   async downloadSupplierPaymentDocument(
     @Param("code") code: string,
     @Param("documentId") documentId: string,
-    @CurrentUser() user: AuthedRequest["user"],
   ) {
-    await this.ownDeals.assertSupplierPayment(user, code);
     return this.supplierEvidence.download(code, documentId);
   }
 
@@ -550,8 +545,7 @@ export class FinanceController {
 
   @Get("supplier-payments/:code/history")
   @RequirePermissions("finance.supplier_payout.read")
-  async getSupplierPaymentHistory(@Param("code") code: string, @CurrentUser() user: AuthedRequest["user"]) {
-    await this.ownDeals.assertSupplierPayment(user, code);
+  async getSupplierPaymentHistory(@Param("code") code: string) {
     return this.supplierPayments.getHistory(code);
   }
 
@@ -731,8 +725,8 @@ export class FinanceController {
 
   @Get("payments")
   @RequirePermissions("finance.payment.read")
-  async listPayments(@Query() query: PaymentListQueryDto, @CurrentUser() user: AuthedRequest["user"]) {
-    return this.payments.list(query, await this.ownDeals.orderIds(user));
+  async listPayments(@Query() query: PaymentListQueryDto) {
+    return this.payments.list(query);
   }
 
   @Get("payments/export")
@@ -754,7 +748,7 @@ export class FinanceController {
       dateTo: query.dateTo,
       acquisitionSource: query.acquisitionSource,
       dateField: query.dateField,
-    }, await this.ownDeals.orderIds(actor));
+    });
     const columns = [
       { header: 'ID', key: 'id', width: 38 },
       { header: 'Code', key: 'code', width: 22 },
@@ -795,8 +789,7 @@ export class FinanceController {
 
   @Get("payments/:code")
   @RequirePermissions("finance.payment.read")
-  async getPayment(@Param("code") code: string, @CurrentUser() user: AuthedRequest["user"]) {
-    await this.ownDeals.assertPayment(user, code);
+  async getPayment(@Param("code") code: string) {
     return this.payments.getByCode(code);
   }
 
@@ -857,14 +850,13 @@ export class FinanceController {
 
   @Get("refunds")
   @RequirePermissions("finance.refund.read")
-  async listRefunds(@Query() query: RefundListQueryDto, @CurrentUser() user: AuthedRequest["user"]) {
-    return this.refunds.list(query, await this.ownDeals.orderIds(user));
+  async listRefunds(@Query() query: RefundListQueryDto) {
+    return this.refunds.list(query);
   }
 
   @Get("refunds/:code")
   @RequirePermissions("finance.refund.read")
-  async getRefund(@Param("code") code: string, @CurrentUser() user: AuthedRequest["user"]) {
-    await this.ownDeals.assertRefund(user, code);
+  async getRefund(@Param("code") code: string) {
     return this.refunds.getByCode(code);
   }
 

@@ -1,7 +1,6 @@
-import { NotFoundException } from "@nestjs/common";
-import { of, lastValueFrom } from "rxjs";
-import { intersectOrderIds, seesOnlyOwnDeals, visibleOrderIds } from "./own-deals";
-import { OwnDealsGuard, OwnDealsListInterceptor } from "./own-deals.guard";
+import { ForbiddenException } from "@nestjs/common";
+import { seesOnlyOwnDeals, visibleOrderIds } from "./own-deals";
+import { OwnDealsGuard } from "./own-deals.guard";
 
 const manager = { id: "m1", role: "SALES_MANAGER" };
 const head = { id: "h1", role: "SALES_HEAD" };
@@ -37,45 +36,43 @@ function httpContext(req: Record<string, unknown>) {
   return { getType: () => "http", switchToHttp: () => ({ getRequest: () => req }) } as never;
 }
 
-describe("own-deals policy", () => {
-  it("only sales managers are limited to their own deals", () => {
+describe("own-deals policy: read all, change own", () => {
+  it("only sales managers are limited", () => {
     expect(seesOnlyOwnDeals(manager)).toBe(true);
     expect(seesOnlyOwnDeals(head)).toBe(false);
     expect(seesOnlyOwnDeals({ id: "a", role: "ADMIN" })).toBe(false);
     expect(seesOnlyOwnDeals(null)).toBe(false);
   });
 
-  it("visible orders come from assigned requests (converted order and shared sequence)", async () => {
+  it("own orders come from assigned requests (converted order and shared sequence)", async () => {
     const prisma = fakePrisma();
     expect((await visibleOrderIds(prisma as never, manager))!.sort()).toEqual(["o1", "o3"]);
     expect(await visibleOrderIds(prisma as never, head)).toBeNull();
-    expect(intersectOrderIds(["o1", "o2"], ["o1"])).toEqual(["o1"]);
-    expect(intersectOrderIds(["o1", "o2"], null)).toEqual(["o1", "o2"]);
   });
 
-  it("guard answers 404 for another manager's order, booking or request", async () => {
-    const guard = new OwnDealsGuard(fakePrisma() as never);
-    const call = (path: string, id: string, user = manager) => guard.canActivate(httpContext({ user, route: { path }, params: { id } }));
-    await expect(call("/api/v1/orders/:id", "o1")).resolves.toBe(true);
-    await expect(call("/api/v1/orders/:id/travelers", "ORD-3")).resolves.toBe(true);
-    await expect(call("/api/v1/orders/:id", "o2")).rejects.toBeInstanceOf(NotFoundException);
-    await expect(call("/api/v1/bookings/:id", "b2")).rejects.toBeInstanceOf(NotFoundException);
-    await expect(call("/api/v1/requests/:id", "r2")).rejects.toBeInstanceOf(NotFoundException);
-    await expect(call("/api/v1/requests/:id", "r1")).resolves.toBe(true);
-    await expect(call("/api/v1/orders/:id", "o2", head)).resolves.toBe(true);
-    await expect(call("/api/v1/customers/:id", "anything")).resolves.toBe(true);
+  const guard = () => new OwnDealsGuard(fakePrisma() as never);
+  const call = (method: string, path: string, id: string, user = manager) =>
+    guard().canActivate(httpContext({ user, method, route: { path }, params: { id } }));
+
+  it("reading another manager's deal is allowed", async () => {
+    await expect(call("GET", "/api/v1/orders/:id", "o2")).resolves.toBe(true);
+    await expect(call("GET", "/api/v1/bookings/:id", "b2")).resolves.toBe(true);
+    await expect(call("GET", "/api/v1/requests/:id", "REQ-2")).resolves.toBe(true);
   });
 
-  it("list interceptor keeps only the manager's rows and corrects the total", async () => {
-    const interceptor = new OwnDealsListInterceptor(fakePrisma() as never);
-    const body = { items: [{ id: "o1" }, { id: "o2" }, { id: "o3" }], total: 3 };
-    const out = await lastValueFrom(
-      interceptor.intercept(httpContext({ user: manager, method: "GET", route: { path: "/api/v1/orders" } }), { handle: () => of(body) }) as never,
-    );
-    expect(out).toEqual({ items: [{ id: "o1" }, { id: "o3" }], total: 2 });
-    const untouched = await lastValueFrom(
-      interceptor.intercept(httpContext({ user: head, method: "GET", route: { path: "/api/v1/orders" } }), { handle: () => of(body) }) as never,
-    );
-    expect(untouched).toBe(body);
+  it("changing another manager's order, booking or request answers 403", async () => {
+    await expect(call("POST", "/api/v1/orders/:id/close", "ORD-2")).rejects.toBeInstanceOf(ForbiddenException);
+    await expect(call("PATCH", "/api/v1/bookings/:id", "B2")).rejects.toBeInstanceOf(ForbiddenException);
+    await expect(call("POST", "/api/v1/requests/:id/accept", "00000002")).rejects.toBeInstanceOf(ForbiddenException);
+    await expect(call("DELETE", "/api/v1/orders/:id/travelers/:travelerId", "o2")).rejects.toBeInstanceOf(ForbiddenException);
+  });
+
+  it("changing an own deal, an unknown id, or as another role is allowed", async () => {
+    await expect(call("POST", "/api/v1/orders/:id/close", "o1")).resolves.toBe(true);
+    await expect(call("PATCH", "/api/v1/orders/:id/travelers", "ORD-3")).resolves.toBe(true);
+    await expect(call("POST", "/api/v1/requests/:id/accept", "r1")).resolves.toBe(true);
+    await expect(call("POST", "/api/v1/orders/:id/close", "missing")).resolves.toBe(true);
+    await expect(call("POST", "/api/v1/orders/:id/close", "o2", head)).resolves.toBe(true);
+    await expect(call("POST", "/api/v1/customers/:id", "x")).resolves.toBe(true);
   });
 });

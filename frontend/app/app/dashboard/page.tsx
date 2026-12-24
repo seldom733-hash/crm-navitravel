@@ -129,25 +129,27 @@ export default function WorkDeskPage() {
   const [now] = useState(() => new Date());
   const canDeals = Boolean(user?.permissions.includes("finance.overview.read"));
   const own = user?.role === "SALES_MANAGER";
+  // A sales manager reads every deal, but the desk shows the work assigned to them.
+  const mine = own ? "&scope=my" : "";
   const blocks = blocksForRole(user?.role);
   const needs = (block: DeskBlock) => canDeals && blocks.includes(block);
 
   const today = isoDay(now);
   const in30 = isoDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 30));
-  const qNew = useDeals(needs("new") ? "/finance/deals?stage=REQUEST&status=NEW&pageSize=20" : null);
-  const qPay = useDeals(needs("awaitingPayment") ? "/finance/deals?hasClientDebt=1&sortBy=serviceDate&sortDirection=asc&pageSize=50" : null);
-  const qSup = useDeals(needs("supplierDebt") ? "/finance/deals?sortBy=serviceDate&sortDirection=asc&pageSize=100" : null);
-  const qTrips = useDeals(needs("trips") ? `/finance/deals?dateField=serviceDate&dateFrom=${today}&dateTo=${in30}&sortBy=serviceDate&sortDirection=asc&pageSize=50` : null);
-  const qNeg = useDeals(needs("attention") ? "/finance/deals?marginRisk=negative&pageSize=50" : null);
-  const qDone = useDeals(needs("attention") ? "/finance/deals?status=COMPLETED&pageSize=50" : null);
+  const qNew = useDeals(needs("new") ? `/finance/deals?stage=REQUEST&status=NEW&pageSize=20${mine}` : null);
+  const qPay = useDeals(needs("awaitingPayment") ? `/finance/deals?hasClientDebt=1&sortBy=serviceDate&sortDirection=asc&pageSize=50${mine}` : null);
+  const qSup = useDeals(needs("supplierDebt") ? `/finance/deals?sortBy=serviceDate&sortDirection=asc&pageSize=100${mine}` : null);
+  const qTrips = useDeals(needs("trips") ? `/finance/deals?dateField=serviceDate&dateFrom=${today}&dateTo=${in30}&sortBy=serviceDate&sortDirection=asc&pageSize=50${mine}` : null);
+  const qNeg = useDeals(needs("attention") ? `/finance/deals?marginRisk=negative&pageSize=50${mine}` : null);
+  const qDone = useDeals(needs("attention") ? `/finance/deals?status=COMPLETED&pageSize=50${mine}` : null);
 
   const [summary, setSummary] = useState<Summary | null>(null);
   useEffect(() => {
     if (!canDeals) return;
     let alive = true;
-    api.get<Summary>("/finance/deals/summary").then((res) => { if (alive) setSummary(res); }).catch(() => undefined);
+    api.get<Summary>(`/finance/deals/summary${own ? "?scope=my" : ""}`).then((res) => { if (alive) setSummary(res); }).catch(() => undefined);
     return () => { alive = false; };
-  }, [canDeals]);
+  }, [canDeals, own]);
 
   const lists = useMemo(() => {
     const attentionRows = [...qNeg.rows, ...qDone.rows.filter((d) => !qNeg.rows.some((n) => n.sequence === d.sequence))];

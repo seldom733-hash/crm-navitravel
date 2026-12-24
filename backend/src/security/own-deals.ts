@@ -1,13 +1,13 @@
 import type { PrismaService } from "../prisma/prisma.service";
 
 /**
- * Own-deals policy: roles that work only with the deals they are responsible
- * for. A deal belongs to the manager set as Request.assignedManagerId; its
- * order is found through Request.convertedOrderId or the shared
- * commerceSequence.
+ * Own-deals policy: a sales manager sees every deal but changes only the
+ * deals assigned to them. A deal belongs to the manager set as
+ * Request.assignedManagerId; its order is found through
+ * Request.convertedOrderId or the shared commerceSequence.
  *
- * Enforced on the server, so a manager cannot read another manager's deal,
- * payment, refund or supplier payment by changing a filter or an address.
+ * Enforced on the server: a change to another manager's deal, its payments,
+ * refunds, supplier payments, order, booking or request answers 403.
  */
 export const OWN_DEALS_ONLY_ROLES: readonly string[] = ["SALES_MANAGER"];
 
@@ -21,8 +21,8 @@ export function seesOnlyOwnDeals(user: ScopedUser | null | undefined): boolean {
 }
 
 /**
- * Order ids of the deals assigned to the user, or null when the user's role
- * sees every deal. An empty array means "nothing is visible".
+ * Order ids of the deals the user may change, or null when the user's role
+ * may change every deal. An empty array means "none".
  */
 export async function visibleOrderIds(
   prisma: Pick<PrismaService, "request" | "order">,
@@ -40,11 +40,4 @@ export async function visibleOrderIds(
     for (const order of orders) ids.add(order.id);
   }
   return [...ids];
-}
-
-/** Keeps only the ids the user may see; null (sees all) keeps the list as is. */
-export function intersectOrderIds(ids: string[], allowed: string[] | null): string[] {
-  if (allowed === null) return ids;
-  const keep = new Set(allowed);
-  return ids.filter((id) => keep.has(id));
 }
