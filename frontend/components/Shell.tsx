@@ -8,9 +8,14 @@ import { useCurrentUser } from "@/lib/use-user";
 import { homeForRole, isExternalRole } from "@/lib/routes";
 import { useLocale, t } from "@/lib/i18n";
 import { useGlobalBranding } from "@/lib/use-global-branding";
+import { ChevronDown, ChevronUp, ChevronsLeft, ChevronsRight, CircleHelp, LogOut, Menu, X } from "lucide-react";
+import NavIcon from "@/components/NavIcon";
+import ProfileStatus from "@/components/ProfileStatus";
 import {
   NAV_GROUPS,
   canAccess,
+  enabledFeatures,
+  isFeatureOn,
   isNavActive,
   isRouteAllowed,
 } from "@/lib/nav";
@@ -170,14 +175,17 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     router.replace("/login");
   };
 
-  const hiddenCount = NAV_GROUPS.flatMap((group) => group.items).filter((item) => !canAccess(user, item)).length;
+  const features = enabledFeatures();
+  const hiddenCount = NAV_GROUPS.flatMap((group) => group.items)
+    .filter((item) => isFeatureOn(item, features) && !canAccess(user, item)).length;
+  const showStatus = user.permissions.includes("request.load.read");
 
   const isOpen = (headingKey: string) => !closedGroups[headingKey];
 
   const navContent = (mobile: boolean) => (
     <nav className="flex-1 py-3" aria-label={t("sidebar.menu", locale)}>
       {NAV_GROUPS.map((group, gi) => {
-        const visibleItems = group.items.filter((item) => canAccess(user, item));
+        const visibleItems = group.items.filter((item) => isFeatureOn(item, features) && canAccess(user, item));
         if (visibleItems.length === 0) return null;
         const headingKey = group.headingKey;
         const open = !headingKey || isOpen(headingKey);
@@ -192,7 +200,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                 aria-controls={`nav-group-${headingKey}`}
               >
                 <span>{t(headingKey, locale)}</span>
-                <span className="text-[9px]" aria-hidden="true">{open ? "▲" : "▼"}</span>
+                {open ? <ChevronUp className="size-3.5" aria-hidden="true" /> : <ChevronDown className="size-3.5" aria-hidden="true" />}
               </button>
             )}
             <div id={headingKey ? `nav-group-${headingKey}` : undefined} hidden={!mobile && !collapsed && !open}>
@@ -203,8 +211,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`group relative flex items-center gap-3 text-sm transition-colors ${
-                      collapsed && !mobile ? "justify-center px-2 py-2.5" : "px-5 py-2.5"
+                    className={`group relative flex items-center gap-3 text-sm leading-snug transition-colors ${
+                      collapsed && !mobile ? "justify-center px-2 py-2.5" : "px-5 py-2"
                     } ${
                       active
                         ? "border-r-2 border-brand bg-brand/10 font-medium text-white"
@@ -215,8 +223,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                     aria-current={active ? "page" : undefined}
                     onClick={mobile ? () => setMobileOpen(false) : undefined}
                   >
-                    <span className="w-5 shrink-0 text-center text-base" aria-hidden="true">{item.icon}</span>
-                    {(!collapsed || mobile) && <span className="truncate">{label}</span>}
+                    <span className="flex w-5 shrink-0 justify-center text-white/70 group-hover:text-white" aria-hidden="true"><NavIcon name={item.icon} /></span>
+                    {(!collapsed || mobile) && <span className="min-w-0 flex-1 break-words">{label}</span>}
                     {(!collapsed || mobile) && item.href === "/app/finance/deals" && unreadRequests > 0 && (
                       <span className="ml-auto inline-flex min-w-5 animate-pulse items-center justify-center rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-slate-900" title={locale === "az" ? `${unreadRequests} yeni təyin olunmuş müraciət` : locale === "en" ? `${unreadRequests} new assigned requests` : `${unreadRequests} новых назначенных заявок`}>{unreadRequests}</span>
                     )}
@@ -254,7 +262,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           </span>
         ) : (
           <>
-            <div className="truncate text-sm font-medium text-white">{user.fullName ?? user.username}</div>
+            <div className="break-words text-sm font-medium text-white">{user.fullName ?? user.username}</div>
             <div className="mt-0.5 inline-flex items-center gap-1 rounded-full bg-brand/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gold">
               {locale === "ru" ? (user.roleTitle || user.role) : t(`user.role.${user.role}`, locale) === `user.role.${user.role}` ? (user.roleTitle || user.role) : t(`user.role.${user.role}`, locale)}
             </div>
@@ -263,12 +271,24 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </div>
       {(!collapsed || mobile) && (
         <>
-          <button
-            onClick={logout}
-            className="w-full rounded-lg border border-line/40 px-3 py-1.5 text-xs text-white/60 transition-colors hover:bg-white/5 hover:text-white"
-          >
-            {t("nav.logout", locale)}
-          </button>
+          {showStatus && <ProfileStatus locale={locale} />}
+          <div className="flex gap-2">
+            <Link
+              href="/app/help"
+              onClick={mobile ? () => setMobileOpen(false) : undefined}
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-line/40 px-3 py-1.5 text-xs text-white/60 transition-colors hover:bg-white/5 hover:text-white"
+            >
+              <CircleHelp className="size-3.5" aria-hidden="true" />
+              {t("header.help", locale)}
+            </Link>
+            <button
+              onClick={logout}
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-line/40 px-3 py-1.5 text-xs text-white/60 transition-colors hover:bg-white/5 hover:text-white"
+            >
+              <LogOut className="size-3.5" aria-hidden="true" />
+              {t("nav.logout", locale)}
+            </button>
+          </div>
         </>
       )}
       {collapsed && !mobile && (
@@ -278,7 +298,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           title={t("nav.logout", locale)}
           aria-label={t("nav.logout", locale)}
         >
-          🚪
+          <LogOut className="size-4" aria-hidden="true" />
         </button>
       )}
     </div>
@@ -315,7 +335,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           aria-label={collapsed ? t("sidebar.expand", locale) : t("sidebar.collapse", locale)}
           title={collapsed ? t("sidebar.expand", locale) : t("sidebar.collapse", locale)}
         >
-          {collapsed ? "»" : "«"}
+          {collapsed ? <ChevronsRight className="size-4" aria-hidden="true" /> : <ChevronsLeft className="size-4" aria-hidden="true" />}
         </button>
 
         {navContent(false)}
@@ -332,7 +352,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
         >
-          ☰
+          <Menu className="size-5" aria-hidden="true" />
         </button>
         <span className="text-sm font-semibold">{brandName}</span>
         <span className="w-10" aria-hidden="true" />
@@ -363,7 +383,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                 className="flex size-9 items-center justify-center rounded-lg text-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 aria-label={t("sidebar.collapse", locale)}
               >
-                ×
+                <X className="size-5" aria-hidden="true" />
               </button>
             </div>
             {navContent(true)}

@@ -1,5 +1,6 @@
 import { MiddlewareConsumer, Module, NestModule } from "@nestjs/common";
 import { APP_GUARD, APP_INTERCEPTOR } from "@nestjs/core";
+import { OwnDealsGuard, OwnDealsListInterceptor } from "./security/own-deals.guard";
 import { RequestContextMiddleware } from "./shared/request-context.middleware";
 import { PrismaModule } from "./prisma/prisma.module";
 import { EventBusModule } from "./eventbus/eventbus.module";
@@ -46,6 +47,9 @@ import { PermissionsGuard } from "./security/auth/permissions.guard";
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: PermissionsGuard },
+    // Variant A: a sales manager works only with the deals assigned to them.
+    { provide: APP_GUARD, useClass: OwnDealsGuard },
+    { provide: APP_INTERCEPTOR, useClass: OwnDealsListInterceptor },
     // Step 2.12H: external API idempotency — passthrough для незащищённых
     // эндпоинтов; контракт активен только на @Idempotent("...") операциях.
     { provide: APP_INTERCEPTOR, useClass: IdempotencyInterceptor },

@@ -13,6 +13,7 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { MetricsPageSkeleton } from "@/components/internal/WorkspaceSkeletons";
 import PageHeader from "@/components/PageHeader";
+import DecisionTabs from "@/components/command-center/DecisionTabs";
 import { useLocale, t, formatPrice, type Locale } from "@/lib/i18n";
 import { financeCenterApi, type FinanceOverview, type AznMetric, type CurrencyAmount } from "@/lib/finance-center-api";
 import DateTextInput from "@/components/forms/DateTextInput";
@@ -181,6 +182,7 @@ function OverviewContent() {
 
   return (
     <div>
+      <DecisionTabs />
       <PageHeader
         title={t("finance.overview.title", locale)}
         breadcrumbs={["TravelHub", t("nav.group.finance", locale), t("finance.overview.title", locale)]}

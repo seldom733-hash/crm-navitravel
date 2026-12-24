@@ -242,9 +242,9 @@ describe("UI-C1.2A — sidebar ownership (§5): ФИНАНСЫ → Платеж�
     const payments = finance?.items.find((item) => item.href === "/app/payments");
     expect(payments?.labelKey).toBe("nav.payments");
     expect(payments?.permissions).toContain("finance.payment.read");
-    // ОПЕРАЦИИ group holds the three commerce domains (Платежи NOT under ОПЕРАЦИИ)
-    const operations = NAV_GROUPS.find((g) => g.headingKey === "nav.group.operations");
-    expect(operations?.items.map((i) => i.href)).toEqual(["/app/requests/create", "/app/finance/deals", "/app/documents"]);
+    // Variant A: ПРОДАЖИ holds the commerce domains (Платежи NOT under ПРОДАЖИ)
+    const sales = NAV_GROUPS.find((g) => g.headingKey === "nav.group.sales");
+    expect(sales?.items.map((i) => i.href)).toEqual(["/app/requests/create", "/app/finance/deals", "/app/crm", "/app/documents"]);
   });
 
   it("no invented sidebar item for the Operations Center shell itself", () => {
@@ -253,9 +253,9 @@ describe("UI-C1.2A — sidebar ownership (§5): ФИНАНСЫ → Платеж�
     expect(all.some((i) => i.labelKey === "nav.operations_center")).toBe(false);
   });
 
-  it("ОПЕРАЦИИ and ФИНАНСЫ group headings are localized keys", () => {
-    expect(NAV_GROUPS.some((g) => g.headingKey === "nav.group.operations")).toBe(true);
+  it("ПРОДАЖИ and ФИНАНСЫ group headings are localized keys", () => {
+    expect(NAV_GROUPS.some((g) => g.headingKey === "nav.group.sales")).toBe(true);
     expect(NAV_GROUPS.some((g) => g.headingKey === "nav.group.finance")).toBe(true);
-    expect(t("nav.group.operations", "ru")).not.toBe("nav.group.operations");
+    expect(t("nav.group.sales", "ru")).not.toBe("nav.group.sales");
   });
 });

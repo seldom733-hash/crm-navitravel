@@ -33,6 +33,7 @@ import { SupplierDebtReportService } from "./supplier-debt-report.service";
 import { SupplierPaymentTermsService } from "./supplier-payment-terms.service";
 import { SupplierPaymentPlanService } from "./supplier-payment-plan.service";
 import { FinanceOverviewService } from "./finance-overview.service";
+import { OwnDealsService } from "./own-deals.service";
 import { JwtAuthGuard } from "../../security/auth/jwt-auth.guard";
 import type { AuthedRequest } from "../../security/auth/jwt-auth.guard";
 import { PermissionsGuard } from "../../security/auth/permissions.guard";
@@ -105,6 +106,7 @@ export class FinanceController {
     private readonly supplierPaymentTerms: SupplierPaymentTermsService,
     private readonly supplierPaymentPlans: SupplierPaymentPlanService,
     private readonly overview: FinanceOverviewService,
+    private readonly ownDeals: OwnDealsService,
   ) {}
 
   // ── Currency (finance.currency.manage) ──────────────────────────────────────
@@ -457,8 +459,8 @@ export class FinanceController {
 
   @Get("supplier-payments")
   @RequirePermissions("finance.supplier_payout.read")
-  async listSupplierPayments(@Query() query: SupplierPaymentListQueryDto) {
-    return this.supplierPayments.list(query);
+  async listSupplierPayments(@Query() query: SupplierPaymentListQueryDto, @CurrentUser() user: AuthedRequest["user"]) {
+    return this.supplierPayments.list(query, await this.ownDeals.orderIds(user));
   }
 
   @Get("supplier-payments/export")
@@ -466,8 +468,9 @@ export class FinanceController {
   async exportSupplierPayments(
     @Query() query: SupplierPaymentListQueryDto & { format?: string },
     @Res() res: Response,
+    @CurrentUser() user: AuthedRequest["user"],
   ) {
-    const rows = await this.supplierPayments.exportRows(query);
+    const rows = await this.supplierPayments.exportRows(query, await this.ownDeals.orderIds(user));
     const columns = [
       { header: "Code", key: "code", width: 18 },
       { header: "Status", key: "status", width: 12 },
@@ -492,19 +495,22 @@ export class FinanceController {
 
   @Get("supplier-payments/:code")
   @RequirePermissions("finance.supplier_payout.read")
-  async getSupplierPayment(@Param("code") code: string) {
+  async getSupplierPayment(@Param("code") code: string, @CurrentUser() user: AuthedRequest["user"]) {
+    await this.ownDeals.assertSupplierPayment(user, code);
     return this.supplierPayments.getByCodeOrId(code);
   }
 
   @Patch("supplier-payments/:code")
   @RequirePermissions("finance.supplier_payout.manage")
   async updateSupplierPayment(@Param("code") code: string, @Body() body: { amount: string; occurredAt?: string; method?: string | null; reason?: string | null }, @CurrentUser() actor: AuthedRequest["user"]) {
+    await this.ownDeals.assertSupplierPayment(actor, code);
     return this.supplierPayments.update(code, body, { id: actor.id, username: actor.username });
   }
 
   @Get("supplier-payments/:code/documents")
   @RequirePermissions("finance.supplier_payout.read")
-  async listSupplierPaymentDocuments(@Param("code") code: string) {
+  async listSupplierPaymentDocuments(@Param("code") code: string, @CurrentUser() user: AuthedRequest["user"]) {
+    await this.ownDeals.assertSupplierPayment(user, code);
     return this.supplierEvidence.list(code);
   }
 
@@ -516,6 +522,7 @@ export class FinanceController {
     @UploadedFiles() files: Array<Express.Multer.File>,
     @CurrentUser() actor: { id: string; username: string },
   ) {
+    await this.ownDeals.assertSupplierPayment(actor as AuthedRequest["user"], code);
     return this.supplierEvidence.upload(code, files ?? [], actor);
   }
 
@@ -524,7 +531,9 @@ export class FinanceController {
   async downloadSupplierPaymentDocument(
     @Param("code") code: string,
     @Param("documentId") documentId: string,
+    @CurrentUser() user: AuthedRequest["user"],
   ) {
+    await this.ownDeals.assertSupplierPayment(user, code);
     return this.supplierEvidence.download(code, documentId);
   }
 
@@ -535,12 +544,14 @@ export class FinanceController {
     @Param("documentId") documentId: string,
     @CurrentUser() actor: { id: string; username: string },
   ) {
+    await this.ownDeals.assertSupplierPayment(actor as AuthedRequest["user"], code);
     return this.supplierEvidence.remove(code, documentId, actor);
   }
 
   @Get("supplier-payments/:code/history")
   @RequirePermissions("finance.supplier_payout.read")
-  async getSupplierPaymentHistory(@Param("code") code: string) {
+  async getSupplierPaymentHistory(@Param("code") code: string, @CurrentUser() user: AuthedRequest["user"]) {
+    await this.ownDeals.assertSupplierPayment(user, code);
     return this.supplierPayments.getHistory(code);
   }
 
@@ -563,6 +574,7 @@ export class FinanceController {
     @Param("code") code: string,
     @CurrentUser() actor: { id: string; username: string },
   ) {
+    await this.ownDeals.assertSupplierPayment(actor as AuthedRequest["user"], code);
     return this.supplierPayments.confirm(code, actor);
   }
 
@@ -574,6 +586,7 @@ export class FinanceController {
     @Body() dto: SupplierPaymentAllocationDto,
     @CurrentUser() actor: { id: string; username: string },
   ) {
+    await this.ownDeals.assertSupplierPayment(actor as AuthedRequest["user"], code);
     return this.supplierPayments.allocate(code, dto, actor);
   }
 
@@ -585,12 +598,14 @@ export class FinanceController {
     @Body() dto: CancelSupplierPaymentDto,
     @CurrentUser() actor: { id: string; username: string },
   ) {
+    await this.ownDeals.assertSupplierPayment(actor as AuthedRequest["user"], code);
     return this.supplierPayments.cancel(code, dto.reason ?? null, actor);
   }
 
   @Delete("supplier-payments/:code")
   @RequirePermissions("finance.payment.delete")
   async deleteSupplierPayment(@Param("code") code: string, @CurrentUser() actor: { id: string; username: string }) {
+    await this.ownDeals.assertSupplierPayment(actor as AuthedRequest["user"], code);
     return this.supplierPayments.delete(code, actor);
   }
 
@@ -716,8 +731,8 @@ export class FinanceController {
 
   @Get("payments")
   @RequirePermissions("finance.payment.read")
-  async listPayments(@Query() query: PaymentListQueryDto) {
-    return this.payments.list(query);
+  async listPayments(@Query() query: PaymentListQueryDto, @CurrentUser() user: AuthedRequest["user"]) {
+    return this.payments.list(query, await this.ownDeals.orderIds(user));
   }
 
   @Get("payments/export")
@@ -739,7 +754,7 @@ export class FinanceController {
       dateTo: query.dateTo,
       acquisitionSource: query.acquisitionSource,
       dateField: query.dateField,
-    });
+    }, await this.ownDeals.orderIds(actor));
     const columns = [
       { header: 'ID', key: 'id', width: 38 },
       { header: 'Code', key: 'code', width: 22 },
@@ -780,13 +795,15 @@ export class FinanceController {
 
   @Get("payments/:code")
   @RequirePermissions("finance.payment.read")
-  async getPayment(@Param("code") code: string) {
+  async getPayment(@Param("code") code: string, @CurrentUser() user: AuthedRequest["user"]) {
+    await this.ownDeals.assertPayment(user, code);
     return this.payments.getByCode(code);
   }
 
   @Patch("payments/:code")
   @RequirePermissions("finance.payment.manage")
   async updatePayment(@Param("code") code: string, @Body() body: { amount?: string; paymentMethod?: string | null; paidAt?: string | null }, @CurrentUser() actor: AuthedRequest["user"]) {
+    await this.ownDeals.assertPayment(actor, code);
     return this.payments.updatePayment(code, body, { id: actor.id, username: actor.username });
   }
 
@@ -798,6 +815,7 @@ export class FinanceController {
   async createPayment(@Req() req: AuthedRequest, @CurrentUser() actor: AuthedRequest["user"], @Body() dto: CreatePaymentDto) {
     // raw req.body — forged server-owned поля (money/status/milestones/...) → 422.
     assertNoForbiddenKeys(req.body, PAYMENT_CREATE_FORBIDDEN_KEYS);
+    await this.ownDeals.assertOrder(actor, dto.orderId);
     return this.payments.createPayment(
       { orderId: dto.orderId, amount: dto.amount ?? null, paymentMethod: dto.paymentMethod ?? null, reason: dto.reason ?? null, initialNote: dto.initialNote },
       { id: actor.id, username: actor.username },
@@ -839,19 +857,21 @@ export class FinanceController {
 
   @Get("refunds")
   @RequirePermissions("finance.refund.read")
-  async listRefunds(@Query() query: RefundListQueryDto) {
-    return this.refunds.list(query);
+  async listRefunds(@Query() query: RefundListQueryDto, @CurrentUser() user: AuthedRequest["user"]) {
+    return this.refunds.list(query, await this.ownDeals.orderIds(user));
   }
 
   @Get("refunds/:code")
   @RequirePermissions("finance.refund.read")
-  async getRefund(@Param("code") code: string) {
+  async getRefund(@Param("code") code: string, @CurrentUser() user: AuthedRequest["user"]) {
+    await this.ownDeals.assertRefund(user, code);
     return this.refunds.getByCode(code);
   }
 
   @Patch("refunds/:code")
   @RequirePermissions("finance.refund.write")
   async updateRefund(@Param("code") code: string, @Body() body: { amount?: string; reason?: string | null }, @CurrentUser() actor: AuthedRequest["user"]) {
+    await this.ownDeals.assertRefund(actor, code);
     return this.refunds.update(code, body, { id: actor.id, username: actor.username });
   }
 
@@ -860,6 +880,7 @@ export class FinanceController {
   async createRefund(@Req() req: Request, @CurrentUser() actor: AuthedRequest["user"], @Body() dto: CreateRefundDto) {
     // raw req.body — forged server-owned поля (money/status/milestones/...) → 422.
     assertNoForbiddenKeys(req.body, REFUND_CREATE_FORBIDDEN_KEYS);
+    await this.ownDeals.assertPayment(actor, dto.paymentId);
     return this.refunds.createRefund(
       { paymentId: dto.paymentId, amount: dto.amount, reason: dto.reason ?? null, initialNote: dto.initialNote },
       { id: actor.id, username: actor.username },
@@ -869,18 +890,21 @@ export class FinanceController {
   @Post("refunds/:code/approve")
   @RequirePermissions("finance.refund.approve")
   async approveRefund(@Param("code") code: string, @CurrentUser() actor: AuthedRequest["user"]) {
+    await this.ownDeals.assertRefund(actor, code);
     return this.refunds.approveRefund(code, { id: actor.id, username: actor.username });
   }
 
   @Post("refunds/:code/process")
   @RequirePermissions("finance.refund.execute")
   async processRefund(@Param("code") code: string, @CurrentUser() actor: AuthedRequest["user"]) {
+    await this.ownDeals.assertRefund(actor, code);
     return this.refunds.processRefund(code, { id: actor.id, username: actor.username });
   }
 
   @Post("refunds/:code/fail")
   @RequirePermissions("finance.refund.execute")
   async failRefund(@Param("code") code: string, @CurrentUser() actor: AuthedRequest["user"]) {
+    await this.ownDeals.assertRefund(actor, code);
     return this.refunds.failRefund(code, { id: actor.id, username: actor.username });
   }
 

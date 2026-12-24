@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --color-brand: #3f7a36;
   --color-brand-dark: #2f5e29;
   --color-ink: #1d2a20;
@@ -18,8 +19,9 @@
 
 :root {
   color-scheme: light;
-  --font-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  /* Inter is bundled with the app (@fontsource-variable/inter): same look on every computer, no internet needed. */
+  --font-body: "Inter Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-body);
   --th-bg: #f1f4ec;
   --th-surface: #fbfcf8;
   --th-card: #fbfcf8;
@@ -37,7 +39,8 @@
 }
 
 body {
-  font-family: var(--font-body), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-body);
+  font-feature-settings: "cv11", "ss01";
   background: var(--th-bg);
   color: var(--th-text);
   font-size: 16px;
@@ -51,7 +54,7 @@ h1,
 h2,
 h3,
 .font-display {
-  font-family: var(--font-display), "Playfair Display", ui-sans-serif, sans-serif;
+  font-family: var(--font-display);
   letter-spacing: -0.012em;
 }
 
@@ -92,7 +95,7 @@ h3,
 }
 
 .font-serif {
-  font-family: var(--font-display), "Unbounded", ui-sans-serif, sans-serif;
+  font-family: var(--font-display);
   letter-spacing: -0.02em;
 }
 
@@ -195,7 +198,7 @@ h3,
 }
 
 .th-heading {
-  font-family: var(--th-font-heading, var(--font-display), "Unbounded", ui-sans-serif, sans-serif);
+  font-family: var(--th-font-heading, var(--font-display));
   font-weight: var(--th-heading-weight, 600);
   letter-spacing: var(--th-letter-spacing, -0.01em);
 }
@@ -456,4 +459,10 @@ label {
 }
 label > span:first-child {
   color: var(--color-ink) !important;
+}
+
+/* Money and counts line up in columns. */
+table,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

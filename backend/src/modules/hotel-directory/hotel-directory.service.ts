@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -13,6 +14,7 @@ import {
   UpdateDirectoryEntryDto,
 } from "./hotel-directory.dto";
 import { cleanHotelName, normalizeName } from "../catalog/hotel/hotel-identity";
+import { AirportInputError, ensureGeoAirport } from "../geo/geo-airport-upsert";
 
 export const HOTEL_DIRECTORY_TYPES = [
   "categories",
@@ -130,28 +132,29 @@ export class HotelDirectoryService {
       .sort((a, b) => a.countryName.localeCompare(b.countryName) || a.cityName.localeCompare(b.cityName) || a.code.localeCompare(b.code));
   }
 
+  /**
+   * Adds an airport to the one airport table (geo.GeoAirport) that the
+   * request form and this directory read. The country and city are found by
+   * code and name, or created.
+   */
   async createAirport(
     input: { code: string; name?: string; countryCode?: string; countryName?: string; cityName?: string; countryNameRu?: string; countryNameEn?: string; cityNameRu?: string; cityNameEn?: string },
     actor?: AuthUser | null,
   ) {
     const code = String(input.code ?? "").trim().toUpperCase();
-    if (!code) throw new ConflictException("Airport code is required");
-    const countryName = String(input.countryName ?? "").trim();
-    const cityName = String(input.cityName ?? "").trim();
-    const row = await this.prisma.airport.create({
-      data: {
-        code,
-        name: String(input.name ?? code).trim() || code,
-        countryCode: String(input.countryCode ?? "").trim().toUpperCase(),
-        countryName,
-        cityName,
-        countryNameRu: String(input.countryNameRu ?? countryName).trim(),
-        countryNameEn: String(input.countryNameEn ?? countryName).trim(),
-        cityNameRu: String(input.cityNameRu ?? cityName).trim(),
-        cityNameEn: String(input.cityNameEn ?? cityName).trim(),
-      },
-    });
-    await this.audit(actor, "hotel_directory.airports.create", "Airport", row.id, row);
+    if (!code) throw new BadRequestException("Airport code is required");
+    if (await this.prisma.geoAirport.findUnique({ where: { code }, select: { id: true } })) {
+      throw new ConflictException(`Airport code ${code} already exists`);
+    }
+    let created: { id: string; code: string };
+    try {
+      created = await ensureGeoAirport(this.prisma, { ...input, code });
+    } catch (error) {
+      if (error instanceof AirportInputError) throw new BadRequestException(error.message);
+      throw error;
+    }
+    const row = (await this.listAirports()).find((airport) => airport.id === created.id)!;
+    await this.audit(actor, "hotel_directory.airports.create", "GeoAirport", created.id, row);
     return row;
   }
 

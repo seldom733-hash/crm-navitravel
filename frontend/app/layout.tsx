@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/inter";
 import "./globals.css";
 import { LocaleProvider } from "@/lib/i18n";
 import DateInputFormat from "@/components/DateInputFormat";
 
-// Build environments without access to fonts.gstatic.com must not fail.
-// The display/body stacks are declared in globals.css and fall back to the
-// system fonts when Manrope/Playfair are not installed.
+// Inter ships inside the app (@fontsource-variable/inter), so the build never
+// needs fonts.gstatic.com and every computer shows the same letters.
 
 export const metadata: Metadata = {
   title: "Navitravel CRM",

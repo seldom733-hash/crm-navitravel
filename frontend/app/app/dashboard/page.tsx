@@ -1,133 +1,319 @@
 "use client";
 
 /**
- * Platform Workspace Home — /app/dashboard
+ * Work desk — /app/dashboard (variant A).
  *
- * Navigation hub for internal platform users.
- * Shows cards for actually implemented workspace centers.
- * NOT a duplicate of Command Center or Analytics.
+ * A personal screen with what to do today instead of a grid of menu tiles:
+ * four headline numbers and up to four lists, chosen by role
+ * (lib/dashboard.ts → blocksForRole). Every row opens its deal, every list
+ * title opens the registry with the matching filter.
+ *
+ * The data comes from the deal registry API, which the server already limits
+ * to what the user may see: a sales manager gets only their own deals.
+ * Each list loads on its own, so one failing request never blanks the page.
  */
 
 import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, CircleHelp, MessageCircle, Plus } from "lucide-react";
+import { api } from "@/lib/api";
 import { useCurrentUser } from "@/lib/use-user";
-import { useLocale, t } from "@/lib/i18n";
-import { NAV_BY_HREF, canAccess } from "@/lib/nav";
+import { useLocale, type Locale } from "@/lib/i18n";
+import {
+  awaitingPayment,
+  blocksForRole,
+  daysUntil,
+  deskDate,
+  formatMoney,
+  needsAttention,
+  newRequests,
+  partOfDay,
+  ruPlural,
+  serviceLabel,
+  supplierDebts,
+  supplierLabel,
+  upcomingTrips,
+  type AttentionItem,
+  type DeskBlock,
+  type DeskDeal,
+} from "@/lib/dashboard";
 
-const CARDS = [
-  {
-    href: "/app/catalog",
-    icon: "📚",
-    titleKey: "workspace.card.catalog",
-    descKey: "workspace.card.catalog.desc",
-    color: "from-brand to-brand-dark",
-    permission: "catalog.product.read",
-  },
-  {
-    href: "/app/finance/deals",
-    icon: "🧾",
-    titleKey: "workspace.card.registry",
-    descKey: "workspace.card.registry.desc",
-    color: "from-violet-500 to-purple-600",
-    permission: "order.read",
-  },
-  {
-    href: "/app/crm",
-    icon: "🤝",
-    titleKey: "workspace.card.crm",
-    descKey: "workspace.card.crm.desc",
-    color: "from-emerald-500 to-teal-600",
-    permission: "crm.customer.read",
-  },
-  {
-    href: "/app/marketing",
-    icon: "📣",
-    titleKey: "workspace.card.marketing",
-    descKey: "workspace.card.marketing.desc",
-    color: "from-pink-500 to-rose-600",
-    permission: "marketing.campaign.read",
-  },
-  {
-    href: "/app/command-center",
-    icon: "📊",
-    titleKey: "workspace.card.command_center",
-    descKey: "workspace.card.command_center.desc",
-    color: "from-brand to-brand-dark",
-    permission: "analytics.read",
-  },
-  {
-    href: "/app/analytics/sales",
-    icon: "📈",
-    titleKey: "workspace.card.analytics",
-    descKey: "workspace.card.analytics.desc",
-    color: "from-brand to-brand",
-    permission: "analytics.read",
-  },
-  {
-    href: "/app/support",
-    icon: "🎫",
-    titleKey: "workspace.card.support",
-    descKey: "workspace.card.support.desc",
-    color: "from-orange-500 to-red-500",
-    permission: "support.case.read",
-  },
-  {
-    href: "/app/references",
-    icon: "📚",
-    titleKey: "workspace.card.references",
-    descKey: "workspace.card.references.desc",
-    color: "from-teal-500 to-emerald-600",
-    permission: "hotel_directory.read",
-  },
-  {
-    href: "/app/users",
-    icon: "👥",
-    titleKey: "workspace.card.users",
-    descKey: "workspace.card.users.desc",
-    color: "from-brand to-brand",
-    permission: "settings.write",
-  },
-];
+interface DealsPage { items: DeskDeal[]; total?: number }
+interface Summary { salesAmount: string; grossMargin: string; clientDebt: string; supplierDebt: string; count: number; currency?: string }
 
-export default function OverviewPage() {
+type Text = Record<Locale, string>;
+const T = (ru: string, az: string, en: string): Text => ({ ru, az, en });
+
+const TEXT = {
+  greeting: { morning: T("Доброе утро", "Sabahınız xeyir", "Good morning"), day: T("Добрый день", "Günortanız xeyir", "Good afternoon"), evening: T("Добрый вечер", "Axşamınız xeyir", "Good evening") },
+  newRequest: T("Создать заявку", "Müraciət yarat", "New request"),
+  help: T("Справка", "Kömək", "Help"),
+  all: T("Все", "Hamısı", "All"),
+  empty: T("Сейчас здесь пусто", "Hələlik boşdur", "Nothing here right now"),
+  failed: T("Не удалось загрузить", "Yükləmək alınmadı", "Could not load"),
+  loading: T("Загрузка…", "Yüklənir…", "Loading…"),
+  kpi: {
+    sales: { own: T("Мои продажи", "Mənim satışlarım", "My sales"), all: T("Продажи", "Satışlar", "Sales") },
+    margin: T("Валовая маржа", "Ümumi marja", "Gross margin"),
+    clientDebt: { own: T("Мне должны клиенты", "Müştərilərin mənə borcu", "Clients owe me"), all: T("Долг клиентов", "Müştəri borcu", "Client debt") },
+    supplierDebt: T("Долг поставщикам", "Təchizatçılara borc", "Owed to suppliers"),
+    deals: T("сделок", "sövdələşmə", "deals"),
+      byMine: T("по моим сделкам", "mənim sövdələşmələrim üzrə", "on my deals"),
+    byAll: T("по всем сделкам", "bütün sövdələşmələr üzrə", "on all deals"),
+  },
+  block: {
+    new: T("Новые заявки: ответить первыми", "Yeni müraciətlər: ilk cavab verin", "New requests: answer first"),
+    awaitingPayment: T("Ждут оплаты клиента", "Müştəri ödənişi gözlənilir", "Awaiting client payment"),
+    trips: T("Ближайшие поездки · 30 дней", "Yaxın səfərlər · 30 gün", "Upcoming trips · 30 days"),
+    attention: T("Требует внимания", "Diqqət tələb edir", "Needs attention"),
+    supplierDebt: T("Оплатить поставщикам", "Təchizatçılara ödəniş", "Pay suppliers"),
+  },
+  departs: T("Вылет", "Uçuş", "Departs"),
+  daysLeft: T("осталось {n} дн.", "{n} gün qalıb", "{n} days left"),
+  today: T("сегодня", "bu gün", "today"),
+  serviceEnded: T("Услуга закончилась", "Xidmət bitib", "Service ended"),
+  tourists: T("туристов", "turist", "travelers"),
+  from: T("с", "", "from"),
+  negativeMargin: T("Маржа отрицательная: продажа ниже себестоимости", "Marja mənfidir: satış maya dəyərindən aşağıdır", "Negative margin: sold below cost"),
+  notClosed: T("Услуга оказана, сделку не закрыть: долг клиента {c}, поставщику {s}", "Xidmət göstərilib, sövdələşmə bağlanmır: müştəri borcu {c}, təchizatçıya {s}", "Service delivered, deal cannot close: client owes {c}, supplier is owed {s}"),
+  notClosedBadge: T("Не закрыта", "Bağlanmayıb", "Not closed"),
+  noAccess: T("Разделы для вашей роли — в меню слева.", "Rolunuz üçün bölmələr soldakı menyudadır.", "Your sections are in the menu on the left."),
+} as const;
+
+const BLOCK_DOT: Record<DeskBlock, string> = {
+  new: "bg-emerald-600",
+  awaitingPayment: "bg-amber-500",
+  trips: "bg-sky-600",
+  attention: "bg-rose-600",
+  supplierDebt: "bg-violet-600",
+};
+
+/** Registry link behind each list title. */
+const BLOCK_LINK: Record<DeskBlock, string> = {
+  new: "/app/finance/deals?stage=REQUEST&status=NEW",
+  awaitingPayment: "/app/finance/deals?hasClientDebt=1",
+  trips: "/app/finance/deals",
+  attention: "/app/finance/deals?marginRisk=negative",
+  supplierDebt: "/app/finance/obligations",
+};
+
+function isoDay(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function shortDate(iso: string | null): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+
+function useDeals(path: string | null): { rows: DeskDeal[]; state: "loading" | "ok" | "failed" } {
+  const [rows, setRows] = useState<DeskDeal[]>([]);
+  const [state, setState] = useState<"loading" | "ok" | "failed">("loading");
+  useEffect(() => {
+    if (!path) return;
+    let alive = true;
+    setState("loading");
+    api.get<DealsPage>(path)
+      .then((res) => { if (alive) { setRows(res.items ?? []); setState("ok"); } })
+      .catch(() => { if (alive) setState("failed"); });
+    return () => { alive = false; };
+  }, [path]);
+  return { rows, state };
+}
+
+export default function WorkDeskPage() {
   const user = useCurrentUser();
   const locale = useLocale();
+  const L = (text: Text) => text[locale];
+  const [now] = useState(() => new Date());
+  const canDeals = Boolean(user?.permissions.includes("finance.overview.read"));
+  const own = user?.role === "SALES_MANAGER";
+  const blocks = blocksForRole(user?.role);
+  const needs = (block: DeskBlock) => canDeals && blocks.includes(block);
 
-  const visible = user
-    ? CARDS.filter((c) => {
-        const access = NAV_BY_HREF[c.href];
-        return access ? canAccess(user, access) : user.permissions.includes(c.permission);
-      })
-    : CARDS;
-  const hiddenCount = CARDS.length - visible.length;
+  const today = isoDay(now);
+  const in30 = isoDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 30));
+  const qNew = useDeals(needs("new") ? "/finance/deals?stage=REQUEST&status=NEW&pageSize=20" : null);
+  const qPay = useDeals(needs("awaitingPayment") ? "/finance/deals?hasClientDebt=1&sortBy=serviceDate&sortDirection=asc&pageSize=50" : null);
+  const qSup = useDeals(needs("supplierDebt") ? "/finance/deals?sortBy=serviceDate&sortDirection=asc&pageSize=100" : null);
+  const qTrips = useDeals(needs("trips") ? `/finance/deals?dateField=serviceDate&dateFrom=${today}&dateTo=${in30}&sortBy=serviceDate&sortDirection=asc&pageSize=50` : null);
+  const qNeg = useDeals(needs("attention") ? "/finance/deals?marginRisk=negative&pageSize=50" : null);
+  const qDone = useDeals(needs("attention") ? "/finance/deals?status=COMPLETED&pageSize=50" : null);
+
+  const [summary, setSummary] = useState<Summary | null>(null);
+  useEffect(() => {
+    if (!canDeals) return;
+    let alive = true;
+    api.get<Summary>("/finance/deals/summary").then((res) => { if (alive) setSummary(res); }).catch(() => undefined);
+    return () => { alive = false; };
+  }, [canDeals]);
+
+  const lists = useMemo(() => {
+    const attentionRows = [...qNeg.rows, ...qDone.rows.filter((d) => !qNeg.rows.some((n) => n.sequence === d.sequence))];
+    return {
+      new: { items: newRequests(qNew.rows), state: qNew.state },
+      awaitingPayment: { items: awaitingPayment(qPay.rows), state: qPay.state },
+      supplierDebt: { items: supplierDebts(qSup.rows), state: qSup.state },
+      trips: { items: upcomingTrips(qTrips.rows, now), state: qTrips.state },
+      attention: {
+        items: needsAttention(attentionRows),
+        state: qNeg.state === "failed" && qDone.state === "failed" ? "failed" as const : qNeg.state === "loading" || qDone.state === "loading" ? "loading" as const : "ok" as const,
+      },
+    };
+  }, [qNew, qPay, qSup, qTrips, qNeg, qDone, now]);
+
+  if (!user) return <div className="p-8 text-sm text-ink/60">{L(TEXT.loading)}</div>;
+
+  const firstName = (user.fullName ?? user.username).split(/\s+/)[0];
+  const dateLine = deskDate(now, locale);
+  const canCreate = user.permissions.includes("order.edit_noncritical");
+  const canWhatsApp = user.permissions.includes("whatsapp.read");
+  const debtCount = lists.awaitingPayment.items.length;
 
   return (
-    <div className="p-6 lg:p-10">
-      <h1 className="text-2xl font-bold text-ink">{t("nav.dashboard", locale)}</h1>
-
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((c) => (
-          <Link
-            key={c.href}
-            href={c.href}
-            className="group rounded-2xl border border-line bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
-          >
-            <div className={`flex size-12 items-center justify-center rounded-xl bg-gradient-to-br text-xl text-white ${c.color}`}>
-              {c.icon}
-            </div>
-            <div className="mt-3 text-base font-bold text-ink group-hover:text-brand">
-              {t(c.titleKey, locale)}
-            </div>
-            <div className="mt-1 text-xs text-ink/60">
-              {t(c.descKey, locale)}
-            </div>
+    <div className="mx-auto max-w-[1400px] p-4 text-ink sm:p-6 lg:p-8">
+      <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-[26px] font-semibold tracking-tight">{L(TEXT.greeting[partOfDay(now)])}, {firstName}</h1>
+          <p className="mt-1 text-sm text-ink/60">{dateLine}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {canCreate && (
+            <Link href="/app/requests/create" className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+              <Plus className="size-4" aria-hidden="true" />{L(TEXT.newRequest)}
+            </Link>
+          )}
+          {canWhatsApp && (
+            <Link href="/app/whatsapp" className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-medium hover:border-brand">
+              <MessageCircle className="size-4" aria-hidden="true" />WhatsApp
+            </Link>
+          )}
+          <Link href="/app/help" className="inline-flex size-9 items-center justify-center rounded-full border border-line bg-white text-ink/70 hover:border-brand hover:text-ink" title={L(TEXT.help)} aria-label={L(TEXT.help)}>
+            <CircleHelp className="size-4" aria-hidden="true" />
           </Link>
-        ))}
-        {hiddenCount > 0 && (
-          <div className="flex items-center justify-center rounded-2xl border border-dashed border-line bg-panel p-5 text-center text-xs text-ink/60">
-            {t("workspace.hidden_count", locale).replace("{n}", String(hiddenCount))}
+        </div>
+      </header>
+
+      {!canDeals ? (
+        <p className="rounded-xl border border-line bg-white p-6 text-sm text-ink/70">{L(TEXT.noAccess)}</p>
+      ) : (
+        <>
+          <section className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4" aria-label="KPI" data-testid="desk-kpi">
+            <Kpi label={L(own ? TEXT.kpi.sales.own : TEXT.kpi.sales.all)} value={summary ? formatMoney(summary.salesAmount, summary.currency) : "—"} hint={summary ? `${summary.count} ${locale === "ru" ? ruPlural(summary.count, "сделка", "сделки", "сделок") : L(TEXT.kpi.deals)}` : ""} />
+            <Kpi label={L(TEXT.kpi.margin)} value={summary ? formatMoney(summary.grossMargin, summary.currency) : "—"} hint={L(own ? TEXT.kpi.byMine : TEXT.kpi.byAll)} />
+            <Kpi label={L(own ? TEXT.kpi.clientDebt.own : TEXT.kpi.clientDebt.all)} value={summary ? formatMoney(summary.clientDebt, summary.currency) : "—"} hint={lists.awaitingPayment.state === "ok" ? `${debtCount} ${locale === "ru" ? ruPlural(debtCount, "сделка", "сделки", "сделок") : L(TEXT.kpi.deals)}` : ""} tone={summary && Number(summary.clientDebt) > 0 ? "warn" : undefined} href={BLOCK_LINK.awaitingPayment} />
+            <Kpi label={L(TEXT.kpi.supplierDebt)} value={summary ? formatMoney(summary.supplierDebt, summary.currency) : "—"} hint={L(own ? TEXT.kpi.byMine : TEXT.kpi.byAll)} />
+          </section>
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            {blocks.map((block) => (
+              <DeskList key={block} block={block} title={L(TEXT.block[block])} allLabel={L(TEXT.all)} state={lists[block].state} empty={L(TEXT.empty)} failed={L(TEXT.failed)} loading={L(TEXT.loading)} count={lists[block].items.length}>
+                {block === "attention"
+                  ? (lists.attention.items as AttentionItem[]).slice(0, 6).map((item) => <AttentionRow key={item.deal.sequence} item={item} locale={locale} />)
+                  : (lists[block].items as DeskDeal[]).slice(0, 6).map((deal) => <DealRow key={deal.sequence} deal={deal} block={block} now={now} locale={locale} />)}
+              </DeskList>
+            ))}
           </div>
-        )}
-      </div>
+        </>
+      )}
     </div>
+  );
+}
+
+function Kpi({ label, value, hint, tone, href }: { label: string; value: string; hint: string; tone?: "warn"; href?: string }) {
+  const body = (
+    <>
+      <div className="text-xs text-ink/60">{label}</div>
+      <div className={`mt-1 text-[22px] font-semibold tabular-nums ${tone === "warn" ? "text-amber-700" : "text-ink"}`}>{value}</div>
+      <div className="mt-0.5 min-h-4 text-xs text-ink/50">{hint}</div>
+    </>
+  );
+  const cls = "block rounded-xl border border-line bg-white px-4 py-3 shadow-sm";
+  return href ? <Link href={href} className={`${cls} hover:border-brand`}>{body}</Link> : <div className={cls}>{body}</div>;
+}
+
+function DeskList({ block, title, allLabel, count, state, empty, failed, loading, children }: {
+  block: DeskBlock; title: string; allLabel: string; count: number; state: "loading" | "ok" | "failed";
+  empty: string; failed: string; loading: string; children: React.ReactNode;
+}) {
+  return (
+    <section className="rounded-xl border border-line bg-white shadow-sm" data-testid={`desk-${block}`}>
+      <div className="flex items-center justify-between gap-3 border-b border-line/70 px-4 py-3">
+        <h2 className="flex items-center gap-2 text-sm font-semibold">
+          <span className={`size-2 rounded-full ${BLOCK_DOT[block]}`} aria-hidden="true" />
+          {title}
+        </h2>
+        <Link href={BLOCK_LINK[block]} className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-brand hover:underline">
+          {state === "ok" && <span className="mr-1 text-ink/50">{count}</span>}
+          {allLabel}<ArrowRight className="size-3.5" aria-hidden="true" />
+        </Link>
+      </div>
+      <div className="divide-y divide-line/60">
+        {state === "loading" && <p className="px-4 py-6 text-sm text-ink/50">{loading}</p>}
+        {state === "failed" && <p className="px-4 py-6 text-sm text-rose-700">{failed}</p>}
+        {state === "ok" && count === 0 && <p className="px-4 py-6 text-sm text-ink/50">{empty}</p>}
+        {state === "ok" && children}
+      </div>
+    </section>
+  );
+}
+
+function DealRow({ deal, block, now, locale }: { deal: DeskDeal; block: DeskBlock; now: Date; locale: Locale }) {
+  const L = (text: Text) => text[locale];
+  const left = daysUntil(deal.serviceDate, now);
+  let detail: string;
+  let amount: string;
+  let amountTone = "text-ink";
+  if (block === "new") {
+    const tourists = deal.travelerCount
+      ? `${deal.travelerCount} ${locale === "ru" ? ruPlural(deal.travelerCount, "турист", "туриста", "туристов") : L(TEXT.tourists)}`
+      : null;
+    const parts = [serviceLabel(deal), tourists, deal.serviceDate ? `${L(TEXT.from)} ${shortDate(deal.serviceDate)}`.trim() : null];
+    detail = parts.filter(Boolean).join(" · ");
+    amount = formatMoney(deal.salesAmount, deal.currency ?? "AZN");
+  } else if (block === "awaitingPayment") {
+    detail = deal.status === "COMPLETED"
+      ? `${L(TEXT.serviceEnded)} ${shortDate(deal.serviceDate)}`
+      : `${L(TEXT.departs)} ${shortDate(deal.serviceDate)}${left !== null && left >= 0 ? ` · ${left === 0 ? L(TEXT.today) : L(TEXT.daysLeft).replace("{n}", String(left))}` : ""}`;
+    amount = formatMoney(deal.clientDebt, deal.currency ?? "AZN");
+    amountTone = "text-amber-700";
+  } else if (block === "supplierDebt") {
+    detail = [supplierLabel(deal), `${L(TEXT.departs)} ${shortDate(deal.serviceDate)}`].filter(Boolean).join(" · ");
+    amount = formatMoney(deal.supplierDebt, deal.currency ?? "AZN");
+    amountTone = "text-violet-700";
+  } else {
+    detail = [serviceLabel(deal), supplierLabel(deal)].filter(Boolean).join(" · ");
+    amount = shortDate(deal.serviceDate);
+  }
+  return (
+    <Link href={`/app/finance/deals/${deal.sequence}`} className="grid grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-2.5 hover:bg-panel/70">
+      <span className="font-mono text-xs text-brand">{deal.sequence}</span>
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-medium">{deal.customerName}</span>
+        {detail && <span className="block truncate text-xs text-ink/55">{detail}</span>}
+      </span>
+      <span className={`text-sm font-semibold tabular-nums ${amountTone}`}>{amount}</span>
+    </Link>
+  );
+}
+
+function AttentionRow({ item, locale }: { item: AttentionItem; locale: Locale }) {
+  const { deal, reason } = item;
+  const currency = deal.currency ?? "AZN";
+  const detail = reason === "negativeMargin"
+    ? TEXT.negativeMargin[locale]
+    : TEXT.notClosed[locale].replace("{c}", formatMoney(deal.clientDebt, currency)).replace("{s}", formatMoney(deal.supplierDebt, currency));
+  return (
+    <Link href={`/app/finance/deals/${deal.sequence}`} className="grid grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-2.5 hover:bg-panel/70">
+      <span className="font-mono text-xs text-brand">{deal.sequence}</span>
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-medium">{deal.customerName}</span>
+        <span className="block text-xs text-ink/55">{detail}</span>
+      </span>
+      <span className="text-sm font-semibold tabular-nums text-rose-700">
+        {reason === "negativeMargin" ? formatMoney(deal.grossMargin, currency) : TEXT.notClosedBadge[locale]}
+      </span>
+    </Link>
   );
 }

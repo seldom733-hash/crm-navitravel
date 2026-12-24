@@ -37,6 +37,7 @@
  *  - события: RefundCreated/RefundApproved/RefundProcessed/RefundFailed
  *    (outbox, PII-free, correlation/causation/actor server-authoritative).
  */
+import { intersectOrderIds } from "../../security/own-deals";
 import { Injectable } from "@nestjs/common";
 import { Prisma } from "../../generated/prisma/client";
 import { RefundStatus } from "../../generated/prisma/enums";
@@ -386,12 +387,16 @@ export class RefundService {
 
   // ── Read (Finance Center) ───────────────────────────────────────────────────
 
-  async list(query: { paymentId?: string; orderId?: string; status?: string; search?: string; from?: string; to?: string; page?: number; pageSize?: number }) {
+  async list(query: { paymentId?: string; orderId?: string; status?: string; search?: string; from?: string; to?: string; page?: number; pageSize?: number }, allowedOrderIds: string[] | null = null) {
     const page = query.page ?? 1;
     const pageSize = Math.min(query.pageSize ?? 50, 100);
+    const requestedOrderIds = intersectOrderIds(query.orderId ? [query.orderId] : [], allowedOrderIds);
     const where: Prisma.RefundWhereInput = {
       ...(query.paymentId ? { paymentId: query.paymentId } : {}),
-      ...(query.orderId ? { orderId: query.orderId } : {}),
+      // Own-deals policy: a sales manager sees only refunds of their deals.
+      ...(query.orderId || allowedOrderIds !== null
+        ? { orderId: query.orderId ? { in: requestedOrderIds } : { in: allowedOrderIds ?? [] } }
+        : {}),
       ...(query.status ? { status: query.status as RefundStatus } : {}),
     };
     const search = query.search?.trim();

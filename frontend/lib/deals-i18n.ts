@@ -371,6 +371,8 @@ const AZ: Record<string, string> = {
   "Статус брони": "Bron statusu",
   "Дата завершения": "Tamamlanma tarixi",
   "Сделка закрыта": "Sövdə bağlandı",
+  "Услуга оказана, ждём расчётов": "Xidmət göstərilib, hesablaşma gözlənilir",
+  "Услуга оказана": "Xidmət göstərilib",
   // CRM: AZ copy for strings that had no translation
   "Сайт (универсальный поиск)": "Sayt (universal axtarış)",
   "Новая": "Yeni",
@@ -922,6 +924,8 @@ const EN: Record<string, string> = {
   "Статус брони": "Booking status",
   "Дата завершения": "Completion date",
   "Сделка закрыта": "Deal closed",
+  "Услуга оказана, ждём расчётов": "Service delivered, awaiting settlement",
+  "Услуга оказана": "Service delivered",
 };
 
 export const DEAL_STATUS: Record<string, { az: string; en: string }> = {

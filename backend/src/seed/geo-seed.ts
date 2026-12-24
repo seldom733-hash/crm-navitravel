@@ -18,6 +18,7 @@ import {
   CITY_REF,
   COUNTRY_NAMES,
 } from "../modules/catalog/seller/locations";
+import { importLegacyAirports } from "../modules/geo/geo-airport-upsert";
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }),
@@ -155,8 +156,12 @@ async function main(): Promise<void> {
     airports += 1;
   }
 
+  // Airports that were added to the legacy catalog.Airport table.
+  const legacy = await importLegacyAirports(prisma);
+  for (const line of legacy.skipped) console.warn(`geo-seed: legacy airport skipped — ${line}`);
+
   console.log(
-    `geo-seed done: countries=${countries} cities=${cities} resorts=${resorts} airports=${airports}`,
+    `geo-seed done: countries=${countries} cities=${cities} resorts=${resorts} airports=${airports} legacyAirports=${legacy.imported}`,
   );
 }
 

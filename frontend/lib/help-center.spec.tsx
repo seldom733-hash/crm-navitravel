@@ -118,9 +118,12 @@ describe("UI-C1.2H §12 — Help Center page contract", () => {
     expect(HELP_PAGE).toContain('aria-pressed={');
   });
 
-  it("sidebar exposes the Help entry (nav.help → /app/help) with a main-DICT label", () => {
-    expect(SHELL).toContain('/app/help');
-    expect(SHELL).toContain('labelKey: "nav.help"');
+  it("Help is reachable from every page (sidebar profile button → /app/help) with a main-DICT label", () => {
+    // Variant A: Help left the menu list; the "Справка" button sits next to «Выйти».
+    const SIDEBAR = read("components/Shell.tsx");
+    expect(SIDEBAR).toContain('href="/app/help"');
+    expect(SIDEBAR).toContain('t("header.help", locale)');
+    expect(SHELL).toContain('{ prefix: "/app/help", allow: true }');
     const I18N_MAIN = read("lib/i18n.tsx");
     expect(I18N_MAIN).toContain('"nav.help": { ru: "Справка", az: "Kömək", en: "Help" }');
   });

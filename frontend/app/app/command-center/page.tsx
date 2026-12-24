@@ -3,6 +3,7 @@
 import { DashboardPageSkeleton } from "@/components/internal/WorkspaceSkeletons";
 import { Suspense } from "react";
 import { DecisionCenter } from "@/components/command-center/DecisionCenter";
+import DecisionTabs from "@/components/command-center/DecisionTabs";
 
 /**
  * Step 3.2 Stage B — Platform Command Center UI.
@@ -14,8 +15,11 @@ import { DecisionCenter } from "@/components/command-center/DecisionCenter";
  */
 export default function CommandCenterPage() {
   return (
-    <Suspense fallback={<DashboardPageSkeleton />}>
-      <DecisionCenter />
-    </Suspense>
+    <>
+      <DecisionTabs />
+      <Suspense fallback={<DashboardPageSkeleton />}>
+        <DecisionCenter />
+      </Suspense>
+    </>
   );
 }

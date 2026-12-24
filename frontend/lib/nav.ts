@@ -13,7 +13,8 @@ export interface NavUser {
 
 export interface NavItem {
   href: string;
-  icon: string;
+  /** Icon key, rendered by components/NavIcon (lucide-react). */
+  icon: NavIconKey;
   labelKey: string;
   /** Any-of permissions (OR). A single string is kept for compatibility. */
   permissions?: string[];
@@ -21,7 +22,25 @@ export interface NavItem {
   roles?: string[];
   /** Hub entries are active only on the exact path, never on children. */
   exact?: boolean;
+  /**
+   * Optional feature switch. The item shows only when the feature is listed in
+   * NEXT_PUBLIC_FEATURES (comma-separated). The page itself stays reachable.
+   */
+  feature?: NavFeature;
+  /** Extra paths that highlight this item (pages reached through its tabs). */
+  alsoActive?: string[];
 }
+
+export type NavIconKey =
+  | "home" | "chat" | "support" | "request" | "registry" | "clients" | "documents"
+  | "payments" | "obligations" | "ledger" | "bonus" | "decision" | "analytics" | "assignment"
+  | "users" | "integrations" | "references" | "markup" | "terms" | "fx" | "catalog"
+  | "matching" | "supplier_updates" | "marketing";
+
+/** Optional sections from the former storefront, off unless switched on. */
+export type NavFeature = "catalog-ops" | "marketing";
+
+export const NAV_FEATURES: readonly NavFeature[] = ["catalog-ops", "marketing"];
 
 export interface NavGroup {
   headingKey?: string;
@@ -36,79 +55,76 @@ export interface RouteAccess {
   allow?: boolean;
 }
 
+/**
+ * Five groups. Pages that left the menu stay reachable:
+ *   /app/finance/overview → tab "Финансы" in the Decision Center
+ *   /app/my-status        → status switch in the sidebar profile
+ *   /app/help             → "?" button in the page header
+ */
 export const NAV_GROUPS: NavGroup[] = [
   {
+    headingKey: "nav.group.work",
     items: [
-      { href: "/app/dashboard", icon: "🏠", labelKey: "nav.dashboard" },
-      { href: "/app/command-center", icon: "📊", labelKey: "nav.command_center", permissions: ["analytics.read"] },
-      { href: "/app/analytics/sales", icon: "📉", labelKey: "nav.sales_analytics", permissions: ["sales.kpi.read"] },
+      { href: "/app/dashboard", icon: "home", labelKey: "nav.dashboard" },
+      { href: "/app/whatsapp", icon: "chat", labelKey: "nav.whatsapp", permissions: ["whatsapp.read"] },
+      { href: "/app/support", icon: "support", labelKey: "nav.support", permissions: ["support.case.read"] },
     ],
   },
   {
-    headingKey: "nav.group.operations",
+    headingKey: "nav.group.sales",
     items: [
-      { href: "/app/requests/create", icon: "➕", labelKey: "nav.request_create", permissions: ["order.edit_noncritical"] },
-      { href: "/app/finance/deals", icon: "🗂️", labelKey: "nav.finance_deals", permissions: ["finance.overview.read"] },
-      { href: "/app/documents", icon: "📄", labelKey: "nav.documents", permissions: ["documents.read"] },
+      { href: "/app/requests/create", icon: "request", labelKey: "nav.request_new", permissions: ["order.edit_noncritical"] },
+      { href: "/app/finance/deals", icon: "registry", labelKey: "nav.finance_deals", permissions: ["finance.overview.read"] },
+      { href: "/app/crm", icon: "clients", labelKey: "nav.clients", permissions: ["crm.customer.read", "crm.partner.read"] },
+      { href: "/app/documents", icon: "documents", labelKey: "nav.documents", permissions: ["documents.read"] },
     ],
   },
   {
     headingKey: "nav.group.finance",
     items: [
-      { href: "/app/finance/overview", icon: "📈", labelKey: "nav.finance_overview", permissions: ["finance.overview.read"] },
-      { href: "/app/payments", icon: "💳", labelKey: "nav.payments", permissions: ["finance.payment.read"] },
-      { href: "/app/finance/obligations", icon: "🧾", labelKey: "nav.supplier_obligations", permissions: ["finance.obligation.read"] },
-      { href: "/app/finance/ledger", icon: "📒", labelKey: "nav.ledger", permissions: ["finance.ledger.read"] },
-      { href: "/app/finance/payment-terms", icon: "⏱️", labelKey: "nav.payment_terms", permissions: ["finance.obligation.read"], roles: ["FINANCE", "ADMIN", "DIRECTOR"] },
-      { href: "/app/pricing/markup", icon: "％", labelKey: "nav.markup_matrix", permissions: ["pricing.markup.read"] },
-      { href: "/app/finance/fx-rates", icon: "💱", labelKey: "nav.fx_rates", permissions: ["finance.fx_rate.read"] },
+      { href: "/app/payments", icon: "payments", labelKey: "nav.payments", permissions: ["finance.payment.read"] },
+      { href: "/app/finance/obligations", icon: "obligations", labelKey: "nav.supplier_obligations", permissions: ["finance.obligation.read"] },
+      { href: "/app/finance/ledger", icon: "ledger", labelKey: "nav.ledger", permissions: ["finance.ledger.read"] },
+      { href: "/app/bonuses", icon: "bonus", labelKey: "nav.manager_bonuses", permissions: ["finance.bonus.read"] },
     ],
   },
   {
-    headingKey: "nav.group.commercial",
+    headingKey: "nav.group.management",
     items: [
-      { href: "/app/catalog", icon: "📚", labelKey: "nav.catalog", permissions: ["catalog.product.read"] },
-      { href: "/app/hotel-matching", icon: "🧩", labelKey: "nav.hotel_matching", permissions: ["catalog.product.read"] },
-      { href: "/app/crm", icon: "🤝", labelKey: "nav.crm", permissions: ["crm.customer.read", "crm.partner.read"] },
-      { href: "/app/sales/assignment", icon: "🧭", labelKey: "nav.assignment", permissions: ["request.assignment.read"] },
-      { href: "/app/my-status", icon: "🟢", labelKey: "nav.my_status", permissions: ["request.load.read"] },
-      { href: "/app/bonuses", icon: "🎁", labelKey: "nav.manager_bonuses", permissions: ["finance.bonus.read"] },
-      { href: "/app/marketing", icon: "📣", labelKey: "nav.marketing", permissions: ["marketing.campaign.read"] },
-    ],
-  },
-  {
-    headingKey: "nav.group.supplier_updates",
-    items: [
-      { href: "/app/supplier-updates", icon: "🔄", labelKey: "nav.supplier_updates", permissions: ["supplier.search.manage"] },
-    ],
-  },
-  {
-    headingKey: "nav.group.references",
-    items: [
-      { href: "/app/references", icon: "🗂️", labelKey: "nav.references_hub", permissions: ["geography.read", "hotel_directory.read", "crm.customer.read", "crm.partner.read"], exact: true },
-    ],
-  },
-  {
-    headingKey: "nav.group.service",
-    items: [
-      { href: "/app/support", icon: "🎫", labelKey: "nav.support", permissions: ["support.case.read"] },
-      { href: "/app/whatsapp", icon: "💬", labelKey: "nav.whatsapp", permissions: ["whatsapp.read"] },
-      { href: "/app/help", icon: "❓", labelKey: "nav.help", permissions: [] },
-    ],
-  },
-  {
-    headingKey: "nav.group.admin",
-    items: [
-      { href: "/app/users", icon: "👥", labelKey: "nav.users", permissions: ["settings.write"] },
+      { href: "/app/command-center", icon: "decision", labelKey: "nav.command_center", permissions: ["analytics.read"], alsoActive: ["/app/finance/overview"] },
+      { href: "/app/analytics/sales", icon: "analytics", labelKey: "nav.sales_analytics", permissions: ["sales.kpi.read"] },
+      { href: "/app/sales/assignment", icon: "assignment", labelKey: "nav.assignment", permissions: ["request.assignment.read"] },
+      { href: "/app/marketing", icon: "marketing", labelKey: "nav.marketing", permissions: ["marketing.campaign.read"], feature: "marketing" },
     ],
   },
   {
     headingKey: "nav.group.settings",
     items: [
-      { href: "/app/settings/integrations/whatsapp", icon: "🔌", labelKey: "nav.integrations", permissions: ["whatsapp.read"] },
+      { href: "/app/users", icon: "users", labelKey: "nav.users", permissions: ["settings.write"] },
+      { href: "/app/settings/integrations/whatsapp", icon: "integrations", labelKey: "nav.integrations", permissions: ["whatsapp.read"] },
+      { href: "/app/references", icon: "references", labelKey: "nav.references", permissions: ["geography.read", "hotel_directory.read", "crm.customer.read", "crm.partner.read"], exact: true },
+      { href: "/app/pricing/markup", icon: "markup", labelKey: "nav.markup_matrix", permissions: ["pricing.markup.read"] },
+      { href: "/app/finance/payment-terms", icon: "terms", labelKey: "nav.payment_terms", permissions: ["finance.obligation.read"], roles: ["FINANCE", "ADMIN", "DIRECTOR"] },
+      { href: "/app/finance/fx-rates", icon: "fx", labelKey: "nav.fx_rates", permissions: ["finance.fx_rate.read"] },
+      { href: "/app/catalog", icon: "catalog", labelKey: "nav.catalog", permissions: ["catalog.product.read"] },
+      { href: "/app/hotel-matching", icon: "matching", labelKey: "nav.hotel_matching", permissions: ["catalog.product.read"], feature: "catalog-ops" },
+      { href: "/app/supplier-updates", icon: "supplier_updates", labelKey: "nav.supplier_updates", permissions: ["supplier.search.manage"], feature: "catalog-ops" },
     ],
   },
 ];
+
+/** Features switched on for this build: NEXT_PUBLIC_FEATURES="catalog-ops,marketing". */
+export function enabledFeatures(raw: string | undefined = process.env.NEXT_PUBLIC_FEATURES): Set<NavFeature> {
+  const known = new Set<string>(NAV_FEATURES);
+  return new Set(
+    (raw ?? "").split(",").map((part) => part.trim()).filter((part): part is NavFeature => known.has(part)),
+  );
+}
+
+/** True when the item is not behind a feature, or its feature is on. */
+export function isFeatureOn(item: Pick<NavItem, "feature">, features: Set<NavFeature> = enabledFeatures()): boolean {
+  return !item.feature || features.has(item.feature);
+}
 
 export const NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((group) => group.items);
 
@@ -190,6 +206,7 @@ export function isRouteAllowed(pathname: string, user: NavUser | null): boolean 
 /** True when a nav item owns the current pathname. */
 export function isNavActive(item: NavItem, pathname: string): boolean {
   if (item.href === "/app/dashboard") return pathname === "/app" || pathname === "/app/dashboard";
+  if (item.alsoActive?.some((path) => pathname === path || pathname.startsWith(`${path}/`))) return true;
   if (item.exact) return pathname === item.href;
   return pathname === item.href || pathname.startsWith(`${item.href}/`);
 }

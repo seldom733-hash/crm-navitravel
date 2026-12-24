@@ -24,6 +24,7 @@ import { OrderFinancialSettlementController } from "./order-financial-settlement
 import { OrderFinancialSettlementService } from "./order-financial-settlement.service";
 import { DealsController } from "./deals.controller";
 import { DealsService } from "./deals.service";
+import { OwnDealsService } from "./own-deals.service";
 import { PaymentWebhookController } from "./payment-webhook.controller";
 import { S3ObjectStorageService } from "../catalog/media/storage/s3-storage.service";
 import { ManagerBonusController } from "./manager-bonus.controller";
@@ -46,7 +47,7 @@ import { ManagerBonusService } from "./manager-bonus.service";
 @Module({
   imports: [PaymentProviderModule],
   controllers: [FinanceController, OrderFinancialSettlementController, DealsController, ManagerBonusController, PaymentWebhookController],
-  providers: [FinanceService, LedgerService, PaymentService, RefundService, SettlementService, DisputeService, CommissionPolicyService, CommissionService, CommissionAccrualConsumer, SupplierFxRateService, SupplierObligationService, SupplierPaymentService, SupplierPaymentEvidenceService, SupplierDebtReportService, SupplierPaymentTermsService, SupplierPaymentPlanService, { provide: "ObjectStorageService", useClass: S3ObjectStorageService }, SupplierObligationConsumer, FinanceOverviewService, LedgerPostingConsumer, OrderFinancialSettlementService, DealsService, ManagerBonusService],
+  providers: [FinanceService, LedgerService, PaymentService, RefundService, SettlementService, DisputeService, CommissionPolicyService, CommissionService, CommissionAccrualConsumer, SupplierFxRateService, SupplierObligationService, SupplierPaymentService, SupplierPaymentEvidenceService, SupplierDebtReportService, SupplierPaymentTermsService, SupplierPaymentPlanService, { provide: "ObjectStorageService", useClass: S3ObjectStorageService }, SupplierObligationConsumer, FinanceOverviewService, LedgerPostingConsumer, OrderFinancialSettlementService, DealsService, ManagerBonusService, OwnDealsService],
   /** Step 2.12E: CommissionPolicyService экспортируется для Sales/Order
    *  freeze-time read (ADR-0013 D1: read by Sales/Order at freeze boundary,
    *  READ-only cross-domain). CommissionService/Consumer — Finance-internal.

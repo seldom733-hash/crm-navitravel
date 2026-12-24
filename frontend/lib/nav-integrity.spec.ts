@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { NAV_GROUPS, NAV_ITEMS, ROUTE_ACCESS, isNavActive } from "./nav";
+import { NAV_GROUPS, NAV_ITEMS, ROUTE_ACCESS, enabledFeatures, isFeatureOn, isNavActive } from "./nav";
 import { t } from "./i18n";
 import { PERMISSION_LABELS } from "./permission-labels";
 
@@ -23,10 +23,30 @@ function hrefToPage(href: string): string {
 }
 
 describe("navigation integrity", () => {
-  it("has the approved v2 shape", () => {
-    expect(NAV_ITEMS).toHaveLength(27);
-    expect(NAV_GROUPS).toHaveLength(9);
-    expect(NAV_GROUPS.filter((group) => group.headingKey)).toHaveLength(8);
+  it("has the approved variant A shape: 5 groups, 21 items shown by default", () => {
+    expect(NAV_GROUPS).toHaveLength(5);
+    expect(NAV_GROUPS.every((group) => group.headingKey)).toBe(true);
+    const shown = NAV_ITEMS.filter((item) => isFeatureOn(item, enabledFeatures("")));
+    expect(shown).toHaveLength(21);
+    expect(NAV_ITEMS.filter((item) => item.feature).map((item) => item.href).sort()).toEqual(
+      ["/app/hotel-matching", "/app/marketing", "/app/supplier-updates"],
+    );
+  });
+
+  it("feature switch turns hidden sections back on", () => {
+    const all = enabledFeatures("catalog-ops, marketing");
+    expect(NAV_ITEMS.filter((item) => isFeatureOn(item, all))).toHaveLength(24);
+    expect(enabledFeatures("unknown,marketing").has("marketing")).toBe(true);
+    expect(enabledFeatures("unknown").size).toBe(0);
+  });
+
+  it("pages that left the menu keep their address and access rule", () => {
+    for (const href of ["/app/finance/overview", "/app/my-status", "/app/help"]) {
+      expect(NAV_ITEMS.some((item) => item.href === href), href).toBe(false);
+      expect(ROUTE_ACCESS.some((rule) => rule.prefix === href), href).toBe(true);
+    }
+    const decision = NAV_ITEMS.find((item) => item.href === "/app/command-center")!;
+    expect(isNavActive(decision, "/app/finance/overview")).toBe(true);
   });
 
   it("has no duplicate hrefs or label keys", () => {
