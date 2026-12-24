@@ -412,14 +412,6 @@ export class BookingSubscribers implements OnModuleInit {
     order: { acquisitionSource: string | null; sellerPartnerId: string | null },
     _item: { productId: string },
   ): Promise<string> {
-    const source = order.acquisitionSource;
-    if (source === "PARTNER_STOREFRONT" && order.sellerPartnerId) {
-      const sf = await tx.partnerStorefront.findUnique({
-        where: { partnerId: order.sellerPartnerId },
-        select: { storefrontCode: true },
-      });
-      if (sf) return this.refNum.nextStorefrontReference(tx, sf.storefrontCode, "BKG");
-    }
     return this.refNum.nextMarketplaceReference(tx, "BKG");
   }
 

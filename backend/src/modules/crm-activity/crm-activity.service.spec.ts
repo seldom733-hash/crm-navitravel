@@ -11,8 +11,6 @@ import {
   MessageAdapter,
   AuditAdapter,
   CustomerHistoryAdapter,
-  BuyerRequestAdapter,
-  PartnerApplicationAdapter,
   getAllAdapters,
 } from './crm-activity.adapters';
 import { ACTIVITY_TYPE_TITLES } from './crm-activity.constants';
@@ -453,60 +451,12 @@ describe('Source Adapters', () => {
     });
   });
 
-  describe('BuyerRequestAdapter', () => {
-    const adapter = new BuyerRequestAdapter();
 
-    it('projects a BuyerRequest as CREATED', () => {
-      const request = {
-        id: 'br-1',
-        buyerId: 'cust-1',
-        title: 'Hotel search',
-        status: 'DRAFT',
-        createdAt: new Date('2026-08-13T09:00:00Z'),
-        submittedAt: null,
-      };
-      const result = adapter.project(request, 'created');
-      expect(result).not.toBeNull();
-      expect(result!.activityType).toBe(CrmActivityActivityType.BUYER_REQUEST_CREATED);
-      expect(result!.customerId).toBe('cust-1');
-    });
-  });
-
-  describe('PartnerApplicationAdapter', () => {
-    const adapter = new PartnerApplicationAdapter();
-
-    it('projects a PartnerApplication as SUBMITTED', () => {
-      const app = {
-        id: 'pa-1',
-        partnerId: 'partner-1',
-        status: 'PENDING',
-        createdAt: new Date('2026-08-14T08:00:00Z'),
-        history: [{ action: 'submitted' }],
-      };
-      const result = adapter.project(app, 'submitted');
-      expect(result).not.toBeNull();
-      expect(result!.activityType).toBe(CrmActivityActivityType.PARTNER_APPLICATION_SUBMITTED);
-      expect(result!.partnerId).toBe('partner-1');
-      expect(result!.subjectType).toBe(CrmActivitySubjectType.PARTNER);
-    });
-
-    it('projects APPROVED event', () => {
-      const app = {
-        id: 'pa-1',
-        partnerId: 'partner-1',
-        status: 'APPROVED',
-        createdAt: new Date('2026-08-14T08:00:00Z'),
-        history: [{ action: 'submitted' }, { action: 'approved' }],
-      };
-      const result = adapter.project(app, 'approved');
-      expect(result!.activityType).toBe(CrmActivityActivityType.PARTNER_APPLICATION_APPROVED);
-    });
-  });
 
   describe('getAllAdapters', () => {
-    it('returns exactly 10 adapters', () => {
+    it('returns exactly 8 adapters', () => {
       const adapters = getAllAdapters();
-      expect(adapters).toHaveLength(10);
+      expect(adapters).toHaveLength(8);
       const sourceTypes = adapters.map((a) => a.sourceType);
       expect(sourceTypes).toContain(CrmActivitySourceType.OPERATIONAL_NOTE);
       expect(sourceTypes).toContain(CrmActivitySourceType.ORDER);
@@ -516,8 +466,6 @@ describe('Source Adapters', () => {
       expect(sourceTypes).toContain(CrmActivitySourceType.MESSAGE);
       expect(sourceTypes).toContain(CrmActivitySourceType.AUDIT_EVENT);
       expect(sourceTypes).toContain(CrmActivitySourceType.CUSTOMER_HISTORY);
-      expect(sourceTypes).toContain(CrmActivitySourceType.BUYER_REQUEST);
-      expect(sourceTypes).toContain(CrmActivitySourceType.PARTNER_APPLICATION);
     });
   });
 });

@@ -13,10 +13,8 @@ import { validateAttributes, validateCategorySlug, validateSchemaConfig, toCateg
 import { isIanaTimeZone } from "../../shared/service-time";
 import { CANONICAL_CATEGORIES, DEFAULT_SCHEMA_CONFIG } from "./canonical-categories";
 import { CatalogAccessPolicy } from "./catalog-access.policy";
-import { PublicSellerProfileService } from "./seller/seller-profile.service";
 import type { AuthUser } from "../../security/auth/auth.service";
 import { RoleCode } from "../../generated/prisma/enums";
-import type { PartnerEventPayload } from "../../eventbus/domain-events";
 import {
   validateTravelerRequirements,
   getEffectiveTravelerRequirements,
@@ -167,37 +165,14 @@ export class CatalogService implements OnModuleInit {
     private readonly ids: IdsService,
     private readonly eventBus: EventBusService,
     private readonly policy: CatalogAccessPolicy,
-    private readonly sellerProfiles: PublicSellerProfileService,
   ) {}
 
   /**
    * Step 1.1: seed канонических категорий (Master Baseline 1.5) + ACTIVE schema v1
    * для каждой. Детерминированно и идемпотентно (upsert по slug) — как seed ролей.
-   *
-   * Step 1.11: PublicSellerProfile — conservative ANONYMOUS projection для продавцов.
-   * REVIEW FIX 1: НЕТ runtime startup reconciliation (backfill legacy убран из
-   * lifecycle). Новый Partner после onboarding approve получает профиль СОБЫТИЙНО
-   * (PartnerCreated → ensure ANONYMOUS, ADR-0001: события + чтение по ID; Catalog
-   * пишет ТОЛЬКО в свою schema catalog.*). Идемпотентность — unique partnerId.
-   * Legacy repair — отдельная one-time команда (seller-profile-repair.cli.ts).
    */
   async onModuleInit(): Promise<void> {
     await this.seedCanonicalCategories();
-    this.eventBus.on(DomainEvents.PartnerCreated, async (envelope) => {
-      const payload = envelope.payload as unknown as PartnerEventPayload | null;
-      if (!payload?.partnerId) return;
-      // FIX 2: профиль с рождения несёт системную country identity партнёра
-      // (crm.Partner.countryCode; cross-schema read разрешён ADR-0001).
-      const partner = await this.prisma.partner.findUnique({
-        where: { id: payload.partnerId },
-        select: { countryCode: true },
-      });
-      await this.sellerProfiles.ensureProfileForPartner(
-        this.prisma as unknown as Prisma.TransactionClient,
-        payload.partnerId,
-        partner?.countryCode ?? null,
-      );
-    });
   }
 
   // ── Product ────────────────────────────────────────────────────────────────

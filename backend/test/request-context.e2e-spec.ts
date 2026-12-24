@@ -48,7 +48,6 @@ describe("Phase 1 Step 1.15 — Correlation / Request ID (e2e)", () => {
   const productIds: string[] = [];
   const customerIds: string[] = [];
   const orderIds: string[] = [];
-  const behavioralEventIds: string[] = [];
 
   let productId: string;
   let customerId: string;
@@ -106,9 +105,6 @@ describe("Phase 1 Step 1.15 — Correlation / Request ID (e2e)", () => {
     await prisma.order.deleteMany({ where: { id: { in: orderIds } } });
     await prisma.product.deleteMany({ where: { id: { in: productIds } } });
     await prisma.customer.deleteMany({ where: { id: { in: customerIds } } });
-    if (behavioralEventIds.length > 0) {
-      await prisma.marketplaceBehavioralEvent.deleteMany({ where: { eventId: { in: behavioralEventIds } } });
-    }
     await app.close();
   });
 
@@ -341,34 +337,6 @@ describe("Phase 1 Step 1.15 — Correlation / Request ID (e2e)", () => {
 
   // ── 15. Behavioral isolation ─────────────────────────────────────────────
 
-  it("15. behavioral sessionId/eventId не подменяются requestId", async () => {
-    const sessionId = `sess-${stamp}-${createRequestId()}`.slice(0, 64);
-    const eventId = createRequestId();
-    const res = await anon
-      .post("/api/v1/public/marketplace/events")
-      .send({
-        eventId,
-        eventType: "MARKETPLACE_VIEWED",
-        occurredAt: new Date().toISOString(),
-        sessionId,
-        locale: "ru",
-        path: "/",
-      })
-      .expect(202);
-    behavioralEventIds.push(eventId);
-    const requestId = res.headers["x-request-id"] as string;
-    expect(isValidRequestId(requestId)).toBe(true);
-
-    const row = await prisma.marketplaceBehavioralEvent.findUnique({ where: { eventId } });
-    // sessionId — свой opaque ID, НЕ requestId; eventId — клиентский, НЕ requestId.
-    expect(row!.sessionId).toBe(sessionId);
-    expect(row!.sessionId).not.toBe(requestId);
-    expect(row!.eventId).toBe(eventId);
-    expect(row!.eventId).not.toBe(requestId);
-  });
-
-  // ── 16. Errors/logs без PII, requestId в ошибке ──────────────────────────
-
   it("16a. error response содержит requestId (связь с logs) без internal leakage", async () => {
     const res = await anon.post("/api/v1/auth/login").send({ username: "admin", password: "wrong-password-xyz" }).expect(401);
     const requestId = res.headers["x-request-id"] as string;
@@ -470,20 +438,4 @@ describe("Phase 1 Step 1.15 — Correlation / Request ID (e2e)", () => {
     expect(detail.body.passengers).toHaveLength(1);
   });
 
-  it("20. Marketplace behavioral ingestion не сломан (202 + requestId)", async () => {
-    const eventId = createRequestId();
-    const res = await anon
-      .post("/api/v1/public/marketplace/events")
-      .send({
-        eventId,
-        eventType: "MARKETPLACE_VIEWED",
-        occurredAt: new Date().toISOString(),
-        sessionId: `sess-mkt-${stamp}`,
-        locale: "ru",
-        path: "/",
-      })
-      .expect(202);
-    expect(res.body).toEqual({ accepted: true });
-    expect(isValidRequestId(res.headers["x-request-id"] as string)).toBe(true);
-  });
 });

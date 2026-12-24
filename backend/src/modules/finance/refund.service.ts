@@ -227,13 +227,6 @@ export class RefundService {
       select: { acquisitionSource: true, sellerPartnerId: true, commerceSequence: true },
     });
     if (!order) return this.refNum.nextMarketplaceReference(tx, "REF");
-    if (order.acquisitionSource === "PARTNER_STOREFRONT" && order.sellerPartnerId) {
-      const sf = await tx.partnerStorefront.findUnique({
-        where: { partnerId: order.sellerPartnerId },
-        select: { storefrontCode: true },
-      });
-      if (sf) return order.commerceSequence ? `${sf.storefrontCode}-REF-${order.commerceSequence}` : this.refNum.nextStorefrontReference(tx, sf.storefrontCode, "REF");
-    }
     if (!order.commerceSequence) return this.refNum.nextMarketplaceReference(tx, "REF");
     const existingCount = await tx.refund.count({ where: { orderId: payment.orderId, status: { not: "FAILED" } } });
     return `MKT-REF-${order.commerceSequence}${existingCount > 0 ? `-${existingCount}` : ""}`;

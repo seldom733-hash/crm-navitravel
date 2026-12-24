@@ -226,7 +226,6 @@ describe("Stage 1 — Order → Request round-trip (e2e)", () => {
     await prisma.auditLog.deleteMany({ where: { action: "order.returned_to_request" } });
     await prisma.auditLog.deleteMany({ where: { action: "booking.returned_to_order" } });
     await prisma.product.deleteMany({ where: { id: { in: created.products } } });
-    await prisma.publicSellerProfile.deleteMany({ where: { partnerId: { in: created.partners } } });
     await prisma.partner.deleteMany({ where: { id: { in: created.partners } } });
     await prisma.customer.deleteMany({ where: { id: { in: created.customers } } });
     await prisma.user.deleteMany({ where: { id: { in: created.users } } });

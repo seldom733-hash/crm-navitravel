@@ -61,9 +61,9 @@ beforeEach(() => {
     if (url === "/pricing/commission-matrix") return Promise.resolve(COMMISSION_MATRIX);
     if (url.startsWith("/pricing/markup-rules")) return Promise.resolve(MARKUP_RULES);
     if (url.startsWith("/pricing/commission-rules")) return Promise.resolve(COMMISSION_RULES);
-    if (url === "/public/supplier/suppliers?service=tours") return Promise.resolve([{ code: "KOMPAS", name: "Kompastour" }, { code: "ANEX", name: "Anextour" }]);
-    if (url === "/public/supplier/suppliers?service=hotels") return Promise.resolve([{ code: "ANEX", name: "Anextour" }]);
-    if (url === "/public/supplier/suppliers?service=flights") return Promise.resolve([{ code: "AZAL", name: "AZAL" }, { code: "AVIASALES", name: "Aviasales" }]);
+    if (url === "/supplier/suppliers?service=tours") return Promise.resolve([{ code: "KOMPAS", name: "Kompastour" }, { code: "ANEX", name: "Anextour" }]);
+    if (url === "/supplier/suppliers?service=hotels") return Promise.resolve([{ code: "ANEX", name: "Anextour" }]);
+    if (url === "/supplier/suppliers?service=flights") return Promise.resolve([{ code: "AZAL", name: "AZAL" }, { code: "AVIASALES", name: "Aviasales" }]);
     return Promise.reject(new Error(`unexpected GET ${url}`));
   });
   postMock.mockResolvedValue({ code: "MKR-NEW" });

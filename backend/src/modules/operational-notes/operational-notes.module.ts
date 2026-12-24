@@ -7,8 +7,7 @@ import { SecurityModule } from '../../security/security.module';
  * PHASE 3 STEP 3.5 — Operational Notes Module
  *
  * Cross-domain operational infrastructure: notes for Customer, Partner,
- * Order, Booking, Payment, Refund, Product, Fulfillment, Reservation,
- * BuyerRequest, PartnerApplication.
+ * Order, Booking, Payment, Refund, Product, Fulfillment, Reservation.
  *
  * Round 2B: API endpoints with RBAC + audit.
  */

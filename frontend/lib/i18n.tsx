@@ -1090,19 +1090,6 @@ export const DICT: Record<string, Record<Locale, string>> = {
   "constructor.design_save": { ru: "Сохранить Дизайн", az: "Dizaynı Saxla", en: "Save Design" },
 
   // ── Step 1.12.2 — Public Storefront site labels (Storefront-контекст) ─────
-  "storefront.products": { ru: "Услуги", az: "Xidmətlər", en: "Services" },
-  "storefront.contacts": { ru: "Контакты", az: "Əlaqə", en: "Contacts" },
-  "storefront.about": { ru: "О бизнесе", az: "Biznes haqqında", en: "About the business" },
-  "storefront.view_products": { ru: "Смотреть услуги", az: "Xidmətlərə bax", en: "View services" },
-  "storefront.visit_site": { ru: "Сайт бизнеса", az: "Biznes saytı", en: "Business website" },
-  "storefront.no_products": { ru: "Услуг пока нет.", az: "Hələ xidmət yoxdur.", en: "No services yet." },
-  "storefront.powered_by": { ru: "Сайт создан на", az: "Sayt hazırlanıb", en: "Site powered by" },
-  "storefront.back_home": { ru: "На главную витрины", az: "Vitrinin əsas səhifəsinə", en: "Back to storefront home" },
-  "storefront.product_not_found_hint": {
-    ru: "Услуга не найдена или недоступна на этой витрине.",
-    az: "Xidmət tapılmadı və ya bu vitrində mövcud deyil.",
-    en: "Product not found or unavailable on this storefront.",
-  },
   // ── Command Center (Step 3.2 Stage B) ──────────────────────────────────
   "cc.title": { ru: "Центр принятия решений", az: "Qərar Mərkəzi", en: "Decision Center" },
   "cc.subtitle": { ru: "Агрегированные данные платформы", az: "Platformanın aggreqasiya olunmuş məlumatları", en: "Aggregated platform data" },
@@ -1850,7 +1837,6 @@ export const DICT: Record<string, Record<Locale, string>> = {
   "cc.period.start": { ru: "Начало", az: "Başlama", en: "Start" },
   "cc.period.end": { ru: "Конец", az: "Bitiş", en: "End" },
 
-  "storefront.preview_banner": { ru: "Предпросмотр — витрина не публична", az: "Ön baxış — vitrin ictimai deyil", en: "Preview — storefront is not public" },
 
   // Step 3.5 — CRM
   "crm.title": { ru: "CRM", az: "CRM", en: "CRM" },
@@ -1938,7 +1924,6 @@ export const DICT: Record<string, Record<Locale, string>> = {
   "crm.partner_detail.orders": { ru: "Заказы", az: "Sifarişlər", en: "Orders" },
   "crm.partner_detail.bookings": { ru: "Бронирования", az: "Bronlar", en: "Bookings" },
   "crm.partner_detail.customers": { ru: "Клиенты", az: "Müştərilər", en: "Customers" },
-  "crm.partner_detail.storefront": { ru: "Витрина", az: "Vitrin", en: "Storefront" },
   "crm.partner_detail.activity": { ru: "Активность", az: "Fəaliyyət", en: "Activity" },
   "crm.partner_detail.notes": { ru: "Примечания", az: "Qeydlər", en: "Notes" },
   "crm.partner_detail.total_relations": { ru: "Клиентских связей", az: "Müştəri əlaqələri", en: "Customer relations" },
@@ -1946,21 +1931,12 @@ export const DICT: Record<string, Record<Locale, string>> = {
   "crm.partner_detail.orders_hint": { ru: "Заказы партнёра отображаются в центре заказов.", az: "Tərəfdaşın sifarişləri sifariş mərkəzində göstərilir.", en: "Partner orders are shown in the order center." },
   "crm.partner_detail.bookings_hint": { ru: "Бронирования партнёра отображаются в центре бронирований.", az: "Tərəfdaşın bronları bronz mərkəzində göstərilir.", en: "Partner bookings are shown in the booking center." },
   "crm.partner_detail.no_customers": { ru: "Клиентских связей пока нет", az: "Hələ müştəri əlaqəsi yoxdur", en: "No customer relations yet" },
-  "crm.partner_detail.storefront_hint": { ru: "Витрина и каналы партнёра.", az: "Tərəfdaşın vitrini və kanalları.", en: "Partner storefront and channels." },
   "crm.partner_detail.total_services": { ru: "Услуг", az: "Xidmətlər", en: "Services" },
   "crm.partner_detail.total_orders": { ru: "Заказов", az: "Sifarişlər", en: "Orders" },
   "crm.partner_detail.total_bookings": { ru: "Бронирований", az: "Bronlar", en: "Bookings" },
   "crm.partner_detail.no_services": { ru: "Услуг пока нет", az: "Hələ xidmət yoxdur", en: "No services yet" },
   "crm.partner_detail.no_orders": { ru: "Заказов пока нет", az: "Hələ sifariş yoxdur", en: "No orders yet" },
   "crm.partner_detail.no_bookings": { ru: "Бронирований пока нет", az: "Hələ bron yoxdur", en: "No bookings yet" },
-  "crm.partner_detail.no_storefront": { ru: "Витрина не настроена", az: "Vitrin qurulmayıb", en: "Storefront not configured" },
-  "crm.partner_detail.storefront_code": { ru: "Код", az: "Kod", en: "Code" },
-  "crm.partner_detail.storefront_slug": { ru: "Slug", az: "Slug", en: "Slug" },
-  "crm.partner_detail.storefront_name": { ru: "Название бизнеса", az: "Biznes adı", en: "Business name" },
-  "crm.partner_detail.storefront_tagline": { ru: "Слоган", az: "Slogan", en: "Tagline" },
-  "crm.partner_detail.storefront_status": { ru: "Статус витрины", az: "Vitrin statusu", en: "Storefront status" },
-  "crm.partner_detail.storefront_entitlement": { ru: "Entitlement", az: "Entitlement", en: "Entitlement" },
-  "crm.partner_detail.storefront_locale": { ru: "Локаль", az: "Lokal", en: "Locale" },
   "crm.detail.total_refunds": { ru: "Возвратов", az: "Geri qaytarmalar", en: "Refunds" },
   "crm.detail.no_refunds": { ru: "Возвратов пока нет", az: "Hələ geri qaytarma yoxdur", en: "No refunds yet" },
   "crm.showing_of": { ru: "Показано первые 20", az: "İlk 20 göstərilir", en: "Showing first 20" },

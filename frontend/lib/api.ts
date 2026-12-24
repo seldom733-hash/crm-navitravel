@@ -286,7 +286,6 @@ export interface PartnerDetail extends Partner {
   totalBookings: number;
   totalCustomers: number;
   commercialCustomers: { customerId: string; customerCode: string | null; firstName: string | null; lastName: string | null; companyName: string | null; email: string | null; customerStatus: string | null; orderCount: number; bookingCount: number; totalAmount: number; currency: string; lastActivity: string; lifecycle: string | null; leadSource: string | null; assignedTo: string | null }[];
-  storefront: { id: string; code: string; slug: string; status: string; entitlementStatus: string; businessName: string | null; tagline: string | null; defaultLocale: string; countryCode: string | null; cityCode: string | null } | null;
 }
 
 export interface PartnerCustomerRelation {

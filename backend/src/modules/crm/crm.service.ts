@@ -908,9 +908,6 @@ export class CrmService {
     // Analytics counts:
     //   marketplacePartners = DISTINCT partnerId FROM Product WHERE
     //     status='PUBLISHED' AND channel='MARKETPLACE'
-    //   storefrontPartners = DISTINCT partnerId FROM PartnerStorefront WHERE
-    //     entitlementStatus='ACTIVE'
-    // Total = union(marketplacePartners, storefrontPartners)
     let activePartnerIds: string[] | undefined;
     if (query.dateFrom || query.dateTo || query.entitled === 'true') {
       const marketplacePartnerIds = await this.prisma.$queryRaw<{ partnerId: string }[]>`
@@ -919,15 +916,7 @@ export class CrmService {
         INNER JOIN catalog."ProductPublicationChannel" ppc ON ppc."productId" = p.id
         WHERE p."status" = 'PUBLISHED' AND p."partnerId" IS NOT NULL AND ppc."channel" = 'MARKETPLACE'
       `;
-      const storefrontPartnerIds = await this.prisma.$queryRaw<{ partnerId: string }[]>`
-        SELECT DISTINCT "partnerId"
-        FROM catalog."PartnerStorefront"
-        WHERE "entitlementStatus" = 'ACTIVE' AND "partnerId" IS NOT NULL
-      `;
-      activePartnerIds = [...new Set([
-        ...marketplacePartnerIds.map(p => p.partnerId),
-        ...storefrontPartnerIds.map(p => p.partnerId),
-      ])];
+      activePartnerIds = [...new Set(marketplacePartnerIds.map(p => p.partnerId))];
       if (activePartnerIds.length === 0) {
         return { items: [], total: 0, page, pageSize };
       }
@@ -1030,11 +1019,7 @@ export class CrmService {
         INNER JOIN catalog."ProductPublicationChannel" ppc ON ppc."productId" = p.id
         WHERE p."status" = 'PUBLISHED' AND p."partnerId" IS NOT NULL AND ppc."channel" = 'MARKETPLACE'
       `;
-      const storefrontPartnerIds = await this.prisma.$queryRaw<{ partnerId: string }[]>`
-        SELECT DISTINCT "partnerId" FROM catalog."PartnerStorefront"
-        WHERE "entitlementStatus" = 'ACTIVE' AND "partnerId" IS NOT NULL
-      `;
-      activePartnerIds = [...new Set([...marketplacePartnerIds.map(p => p.partnerId), ...storefrontPartnerIds.map(p => p.partnerId)])];
+      activePartnerIds = [...new Set(marketplacePartnerIds.map(p => p.partnerId))];
       if (activePartnerIds.length === 0) return { rows: [], total: 0 };
     }
     const where: any = {
@@ -1141,11 +1126,7 @@ export class CrmService {
       : [];
     const totalBookings = partnerProductIds.length > 0
       ? await this.prisma.booking.count({ where: bookingWhere })
-      : 0;    // PartnerStorefront state
-    const storefront = await (this.prisma as any).partnerStorefront.findUnique({
-      where: { partnerId: id },
-      select: { id: true, code: true, slug: true, status: true, entitlementStatus: true, businessName: true, tagline: true, defaultLocale: true, countryCode: true, cityCode: true },
-    });
+      : 0;
 
     // Commercial customers from transactional activity (distinct by customerId)
     const distinctCustomerIds = [...new Set(orders.map((o) => o.customerId).filter((c): c is string => c !== null))];
@@ -1222,7 +1203,6 @@ export class CrmService {
       totalBookings,
       totalCustomers: enrichedCustomers.length,
       commercialCustomers: enrichedCustomers,
-      storefront,
     };
   }
 
@@ -1614,17 +1594,10 @@ export class CrmService {
   // ── Step 3.5C — Three-Context CRM ─────────────────────────────────────
 
   /**
-   * CRM tier for a partner: BASIC (Marketplace) or PRO (Storefront Pro).
-   * Determined by: partner has an ACTIVE PartnerStorefront with entitlementStatus = ACTIVE.
+   * CRM tier for a partner. PRO came from an active partner storefront; the
+   * CRM has no storefronts, so every partner is BASIC.
    */
-  async getCrmTier(partnerId: string): Promise<"BASIC" | "PRO"> {
-    const storefront = await (this.prisma as any).partnerStorefront.findUnique({
-      where: { partnerId },
-      select: { status: true, entitlementStatus: true },
-    });
-    if (storefront?.status === "ACTIVE" && storefront?.entitlementStatus === "ACTIVE") {
-      return "PRO";
-    }
+  async getCrmTier(_partnerId: string): Promise<"BASIC" | "PRO"> {
     return "BASIC";
   }
 

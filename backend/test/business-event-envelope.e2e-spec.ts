@@ -51,7 +51,6 @@ describe("Phase 1 Step 1.15A — Business Event Envelope (e2e)", () => {
   const customerIds: string[] = [];
   const orderIds: string[] = [];
   const legacyEventIds: string[] = [];
-  const behavioralEventIds: string[] = [];
 
   let productId: string;
   let customerId: string;
@@ -128,7 +127,6 @@ describe("Phase 1 Step 1.15A — Business Event Envelope (e2e)", () => {
     await prisma.order.deleteMany({ where: { id: { in: orderIds } } });
     await prisma.product.deleteMany({ where: { id: { in: productIds } } });
     await prisma.customer.deleteMany({ where: { id: { in: customerIds } } });
-    await prisma.marketplaceBehavioralEvent.deleteMany({ where: { eventId: { in: behavioralEventIds } } });
     await app.close();
   });
 
@@ -318,37 +316,6 @@ describe("Phase 1 Step 1.15A — Business Event Envelope (e2e)", () => {
     expect(details).not.toHaveProperty("occurredAt");
     expect(details).not.toHaveProperty("entityId");
     expect(details).not.toHaveProperty("eventType");
-  });
-
-  it("8. behavioral events не затронуты: отдельное storage, не бизнес-envelope (§37.16)", async () => {
-    // Никакой миграции behavioral-таблиц под business envelope.
-    const cols = await prisma.$queryRaw<Array<{ column_name: string }>>`
-      SELECT column_name FROM information_schema.columns
-      WHERE table_schema = 'catalog' AND table_name = 'MarketplaceBehavioralEvent'`;
-    const names = cols.map((c) => c.column_name);
-    expect(names).not.toContain("actor");
-    expect(names).not.toContain("entityId");
-    expect(names).not.toContain("correlationId");
-
-    // Инжестция продолжает работать (свой envelope: eventId/sessionId/occurredAt).
-    const eventId = crypto.randomUUID();
-    const sessionId = `sess-env-${stamp}`;
-    await request(app.getHttpServer())
-      .post("/api/v1/public/marketplace/events")
-      .send({
-        eventId,
-        eventType: "MARKETPLACE_VIEWED",
-        occurredAt: new Date().toISOString(),
-        sessionId,
-        locale: "ru",
-        path: "/",
-      })
-      .expect(202);
-    behavioralEventIds.push(eventId);
-    const row = await prisma.marketplaceBehavioralEvent.findUnique({ where: { eventId } });
-    expect(row).not.toBeNull();
-    expect(row!.sessionId).toBe(sessionId);
-    expect(row!.eventId).toBe(eventId);
   });
 
   it("9. legacy event (без actor, NULL correlation): читаем + FAILED/PENDING не мутирует envelope (§37.12/§37.17)", async () => {

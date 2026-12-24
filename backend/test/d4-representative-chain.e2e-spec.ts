@@ -243,7 +243,6 @@ describe("Phase 3 Pre-Step 3.12 D4 — Representative Commerce Chains (e2e)", ()
       `DELETE FROM "events"."InboxEvent" WHERE "consumerId" IN ('order-requested-consumer','booking-requested-consumer','booking-order-cancelled-consumer') AND "eventId" NOT IN (SELECT id FROM "events"."OutboxEvent")`,
     );
     await prisma.product.deleteMany({ where: { id: { in: created.products } } });
-    await prisma.publicSellerProfile.deleteMany({ where: { partnerId: { in: created.partners } } });
     await prisma.partner.deleteMany({ where: { id: { in: created.partners } } });
     await prisma.customer.deleteMany({ where: { id: { in: created.customers } } });
     await prisma.user.deleteMany({ where: { id: { in: created.users } } });

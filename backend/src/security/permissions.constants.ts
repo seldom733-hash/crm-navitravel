@@ -212,26 +212,17 @@ export const PERMISSIONS = {
   // accepts-requests + lifecycle). Никаких широких internal прав; BUYER и
   // staff-роли (кроме ADMIN по convention ALL_PERMISSIONS) НЕ получают —
   // partner-own контракт дополнительно гейтится ролью в сервисе (403).
-  "reverse.capability.read_own": "Чтение собственных Seller Commercial Capabilities (own-scope)",
-  "reverse.capability.write_own": "Создание/изменение/деактивация собственных Seller Commercial Capabilities (own-scope)",
   // Step 2.2B: BuyerRequest — BUYER own-scope. PARTNER/Seller НЕ получают
   // (доступ к запросам — только после server-authoritative distribution 2.2C).
-  "reverse.request.read_own": "Чтение собственных Buyer Requests (BUYER own-scope)",
-  "reverse.request.write_own": "Создание/изменение/сабмит/отмена собственных Buyer Requests (BUYER own-scope)",
   // Step 2.2C: Matching & Distribution — reverse.*. Системная команда
   // matching run (только ADMIN/система; Seller НЕ может self-match).
-  "reverse.match.run": "Запуск server-authoritative matching/distribution для BuyerRequest (system command)",
-  "reverse.distribution.read_own": "Чтение СВОИХ distributed Buyer Requests (Seller own-scope inbox)",
   // Step 2.2D: SellerProposal — reverse.*. Seller own-scope write (create/list/
   // get/update/submit/withdraw СВОИХ proposals на распределённые requests);
   // read_own — и для BUYER (proposals своего BuyerRequest, own-request scope).
-  "reverse.proposal.read_own": "Чтение СВОИХ Seller Proposals (Seller own-scope; BUYER — proposals своего BuyerRequest)",
-  "reverse.proposal.write_own": "Создание/изменение/сабмит/отзыв СВОИХ Seller Proposals (Seller own-scope)",
   // Step 2.2F: выбор/конверсия Proposal в canonical Opportunity. ТОЛЬКО BUYER
   // (владелец BuyerRequest); PARTNER НЕ выбирает свой Proposal (сервис-гейт 403
   // + отсутствие права). Сервер выводит всё (seller/opportunity/source); клиент
   // передаёт только expectedVersion.
-  "reverse.proposal.select_own": "Выбор Seller Proposal своего BuyerRequest → конверсия в Opportunity (BUYER own-scope)",
 
   // ── Account / own profile (Step 1.9, granular own-scope) ──────────────
   "account.profile.read": "Чтение собственного профиля/аккаунта (own-scope)",
@@ -247,26 +238,10 @@ export const PERMISSIONS = {
   "account.support.read_own": "Чтение собственных обращений поддержки (Buyer Cabinet, own-scope)",
 
   // ── Partner onboarding (Step 1.10, own-scope + review) ────────────────
-  "partner.onboarding.read_own": "Чтение собственной PartnerApplication (own-scope)",
-  "partner.onboarding.update_own": "Редактирование собственной PartnerApplication (own-scope)",
-  "partner.onboarding.submit_own": "Отправка собственной PartnerApplication на review",
-  "partner.onboarding.review": "Review очереди PartnerApplication (start/approve/reject/request changes)",
 
   // ── Partner Storefront (Step 1.12.1, own-scope) ────────────────────────
-  "storefront.read_own": "Чтение собственной Partner Storefront (own-scope)",
-  "storefront.create_own": "Создание собственной Partner Storefront (own-scope, explicit provisioning)",
-  "storefront.update_own": "Редактирование собственной Partner Storefront (own-scope)",
-  "storefront.activate_own": "Активация/деактивация собственной Partner Storefront (own-scope)",
-  "storefront.entitlement.manage": "Управление Storefront entitlement (операционная команда; граница будущего Billing domain)",
 
   // ── Public Seller Identity (Step 1.11, own-scope + moderated review) ───
-  "seller_public_profile.read_own": "Чтение собственного PublicSellerProfile/предложений (own-scope)",
-  "seller_public_profile.propose": "Создание/редактирование/отправка предложения публичной идентичности (own-scope)",
-  "seller_public_profile.review": "Review очереди предложений публичной идентичности",
-  "seller_public_profile.approve_alias": "Утверждение VERIFIED_ALIAS (alias продавца)",
-  "seller_public_profile.approve_brand": "Утверждение PUBLIC_BRAND (реальный бренд)",
-  "seller_public_profile.request_changes": "Запрос изменений в предложении публичной идентичности",
-  "seller_public_profile.hide_identity": "Скрытие/восстановление публичной идентичности продавца",
 
   // ── Operational Notes (Phase 3 Step 3.5, Round 2B) ─────────────────────
   "operational-notes.read": "Чтение operational notes",
@@ -406,7 +381,6 @@ export const ROLE_PERMISSIONS: Record<RoleCode, PermissionCode[]> = {
     "analytics.read",
     "reports.read",
     // Step 1.10: DIRECTOR участвует в review Partner onboarding.
-    "partner.onboarding.review",
     // Step 1.16: DIRECTOR читает communications (cross-domain контекст).
     "communication.read",
     // Step 3.2: Command Center section authority — DIRECTOR получает все 8 секций.
@@ -645,11 +619,6 @@ export const ROLE_PERMISSIONS: Record<RoleCode, PermissionCode[]> = {
     "moderation.approve",
     "moderation.reject",
     "moderation.request_changes",
-    "seller_public_profile.review",
-    "seller_public_profile.approve_alias",
-    "seller_public_profile.approve_brand",
-    "seller_public_profile.request_changes",
-    "seller_public_profile.hide_identity",
     // M1 WhatsApp: MODERATOR читает статусы интеграции (решение владельца №7).
     "whatsapp.read",
   ],
@@ -885,20 +854,11 @@ export const ROLE_PERMISSIONS: Record<RoleCode, PermissionCode[]> = {
     // internal-контракты по умолчанию.
     // Step 1.10: PARTNER управляет СВОЕЙ PartnerApplication (onboarding), пока
     // partnerId не назначен. Selling-доступ выдаётся ТОЛЬКО approve (см. gates).
-    "partner.onboarding.read_own",
-    "partner.onboarding.update_own",
-    "partner.onboarding.submit_own",
     // Step 1.11: PARTNER предлагает свою публичную идентичность (own-scope),
     // НЕ self-approve и НЕ сам переключает visibilityMode.
-    "seller_public_profile.read_own",
-    "seller_public_profile.propose",
     // Step 1.12.1: PARTNER управляет СВОЕЙ витриной (own-scope). Узкие права —
     // никаких широких internal Catalog permissions. activate_own покрывает и
     // деактивацию (тот же lifecycle-контроль).
-    "storefront.read_own",
-    "storefront.create_own",
-    "storefront.update_own",
-    "storefront.activate_own",
     // Step 1.16: PARTNER читает communications своего Partner-контекста
     // (own-scope, не-NOTE/не-INTERNAL). Никаких широких internal прав.
     "communication.read_own",
@@ -907,15 +867,10 @@ export const ROLE_PERMISSIONS: Record<RoleCode, PermissionCode[]> = {
     "communication.write_own",
     // Step 2.2A: PARTNER управляет СВОИМИ Reverse Marketplace capabilities
     // (own-scope). Узкие права — без internal Catalog/Sales/CRM прав.
-    "reverse.capability.read_own",
-    "reverse.capability.write_own",
     // Step 2.2C: PARTNER читает ТОЛЬКО СВОИ распределённые Buyer Requests
     // (server-authoritative distribution; нет global list, нет self-match).
-    "reverse.distribution.read_own",
     // Step 2.2D: PARTNER управляет СВОИМИ Seller Proposals (own-scope; только
     // на канонически распределённые requests).
-    "reverse.proposal.read_own",
-    "reverse.proposal.write_own",
     // Step 3.5C: PARTNER — own-scope CRM (Customer relations + direct intake)
     "crm.customer.read_own",
     "crm.customer.create_own",
@@ -935,12 +890,8 @@ export const ROLE_PERMISSIONS: Record<RoleCode, PermissionCode[]> = {
     "account.profile.read",
     "account.profile.update",
     // Step 2.2B: BUYER создаёт/управляет своими Buyer Requests (own-scope).
-    "reverse.request.read_own",
-    "reverse.request.write_own",
     // Step 2.2D: BUYER читает proposals СВОИХ Buyer Requests (own-request scope).
-    "reverse.proposal.read_own",
     // Step 2.2F: BUYER выбирает Proposal СВОЕГО request (→ canonical Opportunity).
-    "reverse.proposal.select_own",
     "account.order.read_own",
     "account.booking.read_own",
     "account.payment.read_own",

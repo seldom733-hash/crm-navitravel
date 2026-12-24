@@ -43,9 +43,7 @@ import { SupplierCatalogService } from "./catalog/supplier-catalog.service";
 import { SupplierCatalogSource } from "./catalog/supplier-catalog.source";
 import { PhotoReviewController } from "./catalog/photo-review.controller";
 import { PhotoReviewService } from "./catalog/photo-review.service";
-import { PublicSupplierController } from "./public-supplier.controller";
-import { KompasCaptchaController } from "./kompas/kompas-captcha.controller";
-import { TourRequestService } from "./tour-request.service";
+import { SupplierListController } from "./supplier-list.controller";
 import { TestSupplierAdapter } from "./test-supplier.adapter";
 import { CrmModule } from "../crm/crm.module";
 import { PrismaModule } from "../../prisma/prisma.module";
@@ -70,7 +68,7 @@ import { ProductHistoryRecorder } from "./product-history-recorder.service";
 @Global()
 @Module({
   imports: [PrismaModule, EventBusModule, PricingModule, CrmModule, AssignmentModule],
-  controllers: [SupplierController, PublicSupplierController, KompasCaptchaController, AzalController, SupplierCatalogController, PhotoReviewController],
+  controllers: [SupplierController, SupplierListController, AzalController, SupplierCatalogController, PhotoReviewController],
   providers: [
     SupplierAdapterRegistry,
     SupplierCacheService,
@@ -112,7 +110,6 @@ import { ProductHistoryRecorder } from "./product-history-recorder.service";
     VoyagerSyncService,
     VoyagerHotelSyncService,
     SupplierProvisioningService,
-    TourRequestService,
     TestSupplierAdapter,
     AzalAdapter,
     AzalHttpService,

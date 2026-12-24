@@ -330,23 +330,12 @@ export class CommunicationService {
       if (actor.role === RoleCode.PARTNER && actor.partnerId && actor.partnerId === order.sellerPartnerId) return;
       throw new NotFoundError("Communication not found");
     }
-    if (contextType === CommunicationContextType.BUYER_REQUEST) {
-      const request = await this.prisma.buyerRequest.findUnique({ where: { id: contextId }, select: { buyerId: true } });
-      if (!request) throw new NotFoundError("Communication not found");
-      if (actor.role === RoleCode.BUYER && actor.customerId === request.buyerId) return;
-      if (actor.role === RoleCode.PARTNER) {
-        const dist = await this.prisma.buyerRequestDistribution.findFirst({ where: { buyerRequestId: contextId, sellerId: actor.partnerId! }, select: { id: true } });
-        if (dist) return;
-      }
-      throw new NotFoundError("Communication not found");
-    }
     throw new NotFoundError("Communication not found");
   }
 
   private async assertContextExists(contextType: CommunicationContextType, contextId: string): Promise<void> {
-    // Step 2.2E: BUYER_REQUEST — pre-sale conversation context (reverse.BuyerRequest,
-    // read-only по ADR-0001). Сообщения потоков создаются peer-endpoint'ами;
-    // staff-факт по request-контексту (например, запись звонка) тоже валиден.
+    // BUYER_REQUEST belonged to the removed storefront reverse marketplace:
+    // such a context no longer exists.
     const exists =
       contextType === CommunicationContextType.CUSTOMER
         ? await this.prisma.customer.findUnique({ where: { id: contextId }, select: { id: true } })
@@ -355,7 +344,7 @@ export class CommunicationService {
           : contextType === CommunicationContextType.ORDER
             ? await this.prisma.order.findUnique({ where: { id: contextId }, select: { id: true } })
             : contextType === CommunicationContextType.BUYER_REQUEST
-              ? await this.prisma.buyerRequest.findUnique({ where: { id: contextId }, select: { id: true } })
+              ? null
               : await this.prisma.booking.findUnique({ where: { id: contextId }, select: { id: true } });
     if (!exists) {
       throw new ValidationDomainError(`Context ${contextType} ${contextId} does not exist`);
@@ -410,11 +399,7 @@ export class CommunicationService {
           const order = await this.prisma.order.findUnique({ where: { id: contextId }, select: { customerId: true } });
           if (order && p.id !== order.customerId) throw new ValidationDomainError("CUSTOMER participant must be the owner of the ORDER context");
         } else if (contextType === CommunicationContextType.BUYER_REQUEST) {
-          // Step 2.2E: CUSTOMER на request-контексте — только владелец request.
-          const request = await this.prisma.buyerRequest.findUnique({ where: { id: contextId }, select: { buyerId: true } });
-          if (request && p.id !== request.buyerId) {
-            throw new ValidationDomainError("CUSTOMER participant must be the owner of the BUYER_REQUEST context");
-          }
+          throw new ValidationDomainError("BUYER_REQUEST context is not supported");
         } else {
           const booking = await this.prisma.booking.findUnique({ where: { id: contextId }, select: { orderId: true } });
           if (booking) {
@@ -435,15 +420,7 @@ export class CommunicationService {
             throw new ValidationDomainError("PARTNER participant is not associated with the ORDER context");
           }
         } else if (contextType === CommunicationContextType.BUYER_REQUEST) {
-          // Step 2.2E: PARTNER на request-контексте — только канонически
-          // распределённый Seller (BuyerRequestDistribution, read-only).
-          const dist = await this.prisma.buyerRequestDistribution.findFirst({
-            where: { buyerRequestId: contextId, sellerId: p.id! },
-            select: { id: true },
-          });
-          if (!dist) {
-            throw new ValidationDomainError("PARTNER participant is not a distributed Seller of the BUYER_REQUEST context");
-          }
+          throw new ValidationDomainError("BUYER_REQUEST context is not supported");
         } else {
           const booking = await this.prisma.booking.findUnique({ where: { id: contextId }, select: { productId: true } });
           if (booking?.productId) {
@@ -472,17 +449,10 @@ export class CommunicationService {
   }
 
   /**
-   * Step 3.7B.2 — Resolve Partner tier from PartnerStorefront.
-   * ACTIVE storefront + ACTIVE entitlement → PRO; otherwise → BASIC.
+   * Partner tier. PRO came from an active partner storefront; the CRM has no
+   * storefronts, so every partner is BASIC.
    */
-  private async resolvePartnerTier(partnerId: string): Promise<"BASIC" | "PRO"> {
-    const storefront = await (this.prisma as any).partnerStorefront.findUnique({
-      where: { partnerId },
-      select: { status: true, entitlementStatus: true },
-    });
-    if (storefront?.status === "ACTIVE" && storefront?.entitlementStatus === "ACTIVE") {
-      return "PRO";
-    }
+  private async resolvePartnerTier(_partnerId: string): Promise<"BASIC" | "PRO"> {
     return "BASIC";
   }
 

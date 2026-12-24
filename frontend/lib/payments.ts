@@ -14,7 +14,7 @@
  *
  * Payment methods — agreed allowlist (prompt AC-7). Существующих
  * стандартизированных значений для этого набора в проекте НЕТ
- * (backend: свободная строка ≤64 без enum; demo-seed использует только
+ * (backend: свободная строка ≤64 без enum; демо-данные используют только
  * CARD/BANK_TRANSFER/MOBILE_PAYMENT — не покрывает набор cash/card/
  * bank_transfer/other), поэтому используется allowlist из промпта.
  */

@@ -95,16 +95,6 @@ async function resolveNoteParent(
       exists = row !== null;
       break;
     }
-    case 'BuyerRequest': {
-      const row = await prisma.buyerRequest.findUnique({ where: { id: entityId }, select: { id: true } });
-      exists = row !== null;
-      break;
-    }
-    case 'PartnerApplication': {
-      const row = await prisma.partnerApplication.findUnique({ where: { id: entityId }, select: { id: true } });
-      exists = row !== null;
-      break;
-    }
     default:
       throw new BadRequestException(`Unhandled entity type: ${entityType}`);
   }

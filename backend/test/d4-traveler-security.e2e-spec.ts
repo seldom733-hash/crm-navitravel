@@ -278,7 +278,6 @@ describe("Phase 3 Pre-Step 3.12 D4 — Traveler Security + Tenant Isolation (e2e
     if (created.products.length > 0) {
       await prisma.product.deleteMany({ where: { id: { in: created.products } } });
     }
-    await prisma.publicSellerProfile.deleteMany({ where: { partnerId: { in: created.partners } } });
     await prisma.partner.deleteMany({ where: { id: { in: created.partners } } });
     await prisma.user.deleteMany({ where: { id: { in: created.users } } });
     await app.close();

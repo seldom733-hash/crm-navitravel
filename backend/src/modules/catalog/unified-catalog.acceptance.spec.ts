@@ -9,7 +9,6 @@ import {
 } from "./hotel/hotel-identity";
 import { HotelMatchingService } from "./hotel/hotel-matching.service";
 import { TourMatchingService } from "./tour-matching.service";
-import { PublicCatalogService } from "./public/public-catalog.service";
 import { HotelMatchReviewService } from "./hotel/hotel-match-review.service";
 import { ProductHistoryRecorder } from "../supplier/product-history-recorder.service";
 import type { PrismaService } from "../../prisma/prisma.service";
@@ -53,9 +52,7 @@ const productRow = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
-const storage = () => ({ getSignedReadUrl: jest.fn(async () => "https://signed/x") }) as never;
-
-describe("Единый каталог — 26 приёмочных сценариев", () => {
+describe("Единый каталог — приёмочные сценарии", () => {
   // ── A. Идентичность физической гостиницы (1–6) ──────────────────────
   describe("A. Идентичность", () => {
     it("1. cleanHotelName убирает хвост «(Город)» и звёздность", () => {
@@ -147,25 +144,6 @@ describe("Единый каталог — 26 приёмочных сценари
       expect(offers).toHaveLength(1);
       expect(offers[0].price).toBe(800);
     });
-
-    it("12. минимальная цена отеля отдаёт публичный код партнёра", async () => {
-      const prisma = {
-        partner: { findMany: jest.fn().mockResolvedValue([
-          { id: "par-1", code: "PAR-1" }, { id: "par-2", code: "PAR-2" },
-        ]) },
-        supplierFxRate: { findMany: jest.fn().mockResolvedValue([]) },
-      } as unknown as PrismaService;
-      const hotelMatching = {
-        getOffersForHotel: jest.fn().mockResolvedValue([
-          { supplierCode: "KOMPAS", externalKey: "1", productId: "a", productCode: "PRD-1", productName: "A", partnerId: "par-1", price: 1200, currency: "AZN" },
-          { supplierCode: "VOYAGER", externalKey: "2", productId: "b", productCode: "PRD-2", productName: "B", partnerId: "par-2", price: 800, currency: "AZN" },
-        ]),
-      };
-      const service = new PublicCatalogService(prisma, storage(), hotelMatching as never);
-      const result = await service.getHotelOffers("hotel-1");
-      expect(result.minPrice).toBe(800);
-      expect(result.minPartnerCode).toBe("PAR-2");
-    });
   });
 
   // ── C. Сопоставимость туров (13–18) ─────────────────────────────────
@@ -220,86 +198,10 @@ describe("Единый каталог — 26 приёмочных сценари
       expect(applyCanonicalName("OLD HOTEL (Baku, Azerbaijan)", "NEW HOTEL"))
         .toBe("NEW HOTEL (Baku, Azerbaijan)");
     });
-
-    it("21. PDP карточка: минимальная цена и код партнёра", async () => {
-      const prisma = {
-        product: { findFirst: jest.fn().mockResolvedValue(productRow()) },
-        partner: { findMany: jest.fn().mockResolvedValue([{ id: "par-1", code: "PAR-1" }, { id: "par-2", code: "PAR-2" }]) },
-        supplierFxRate: { findMany: jest.fn().mockResolvedValue([]) },
-        hotelSupplierRef: { findUnique: jest.fn().mockResolvedValue(null) },
-        hotelPhotoRef: { findUnique: jest.fn().mockResolvedValue(null) },
-        publicSellerProfile: { findMany: jest.fn().mockResolvedValue([]) },
-        geoCountry: { findUnique: jest.fn().mockResolvedValue(null) },
-      } as unknown as PrismaService;
-      const tourMatching = {
-        findComparableTours: jest.fn().mockResolvedValue([
-          { id: "alt", code: "PRD-2", title: "Alt", price: 800, currency: "AZN", partnerId: "par-2" },
-        ]),
-      };
-      const detail = await new PublicCatalogService(prisma, storage(), undefined, tourMatching as never)
-        .getProductDetail("PRD-00000001");
-      expect(detail.product.bestOffer).toMatchObject({
-        minPrice: "800", minPartnerCode: "PAR-2", offersCount: 2, hasAlternatives: true,
-      });
-    });
-
-    it("22. смешанные валюты не дают выдуманный минимум", async () => {
-      const prisma = {
-        partner: { findMany: jest.fn().mockResolvedValue([{ id: "par-1", code: "PAR-1" }, { id: "par-2", code: "PAR-2" }]) },
-        supplierFxRate: { findMany: jest.fn().mockResolvedValue([]) },
-      } as unknown as PrismaService;
-      const hotelMatching = {
-        getOffersForHotel: jest.fn().mockResolvedValue([
-          { supplierCode: "KOMPAS", externalKey: "1", productId: "a", productCode: "PRD-1", productName: "A", partnerId: "par-1", price: 900, currency: "AZN" },
-          { supplierCode: "VOYAGER", externalKey: "2", productId: "b", productCode: "PRD-2", productName: "B", partnerId: "par-2", price: 500, currency: "USD" },
-        ]),
-      };
-      const result = await new PublicCatalogService(prisma, storage(), hotelMatching as never).getHotelOffers("h");
-      expect(result.minPrice).toBeNull();
-      expect(result.minPartnerCode).toBeNull();
-    });
-
-    it("23. PRD-код и внутренний id ведут к одной группе сопоставимых туров", async () => {
-      const prisma = {
-        product: { findFirst: jest.fn().mockResolvedValue(productRow({ id: "internal-id" })) },
-        partner: { findMany: jest.fn().mockResolvedValue([
-          { id: "par-1", code: "PAR-1" }, { id: "par-2", code: "PAR-2" },
-        ]) },
-        supplierFxRate: { findMany: jest.fn().mockResolvedValue([]) },
-      } as unknown as PrismaService;
-      const tourMatching = {
-        findComparableTours: jest.fn().mockResolvedValue([
-          { id: "alt", code: "PRD-2", title: "Alt", price: 800, currency: "AZN", partnerId: "par-2" },
-        ]),
-      };
-      const service = new PublicCatalogService(prisma, storage(), undefined, tourMatching as never);
-      const byCode = await service.getComparableTours("PRD-00000001");
-      const byId = await service.getComparableTours("internal-id");
-      expect(byCode.count).toBe(2);
-      expect(byId.count).toBe(2);
-      expect(tourMatching.findComparableTours).toHaveBeenCalledWith("internal-id", expect.anything());
-    });
   });
 
   // ── E. Безопасность и аудит (24–26) ─────────────────────────────────
   describe("E. Безопасность и аудит", () => {
-    it("24. публичный контур не отдаёт внутренний partnerId", async () => {
-      const prisma = {
-        product: { findFirst: jest.fn().mockResolvedValue(productRow({ id: "internal-id" })) },
-        partner: { findMany: jest.fn().mockResolvedValue([{ id: "par-1", code: "PAR-1" }, { id: "par-2", code: "PAR-2" }]) },
-        supplierFxRate: { findMany: jest.fn().mockResolvedValue([]) },
-      } as unknown as PrismaService;
-      const tourMatching = {
-        findComparableTours: jest.fn().mockResolvedValue([
-          { id: "alt", code: "PRD-2", title: "Alt", price: 800, currency: "AZN", partnerId: "par-2" },
-        ]),
-      };
-      const result = await new PublicCatalogService(prisma, storage(), undefined, tourMatching as never)
-        .getComparableTours("PRD-00000001");
-      expect(JSON.stringify(result)).not.toContain("partnerId");
-      expect(result.comparable[0].partnerCode).toBe("PAR-2");
-    });
-
     it("25. ручное слияние отелей пишет ProductHistory продуктов дубликата", async () => {
       const productHistoryCreate = jest.fn().mockResolvedValue({});
       const tx = {

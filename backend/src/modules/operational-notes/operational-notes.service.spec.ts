@@ -93,8 +93,6 @@ describe('OperationalNotes - Entity Type Validation', () => {
     expect(VALID_ENTITY_TYPES).toContain('Partner');
     expect(VALID_ENTITY_TYPES).toContain('Product');
     expect(VALID_ENTITY_TYPES).toContain('Order');
-    expect(VALID_ENTITY_TYPES).toContain('BuyerRequest');
-    expect(VALID_ENTITY_TYPES).toContain('PartnerApplication');
     expect(VALID_ENTITY_TYPES).toContain('Booking');
     // UI-C5: Request included (shared commerce sequence pre-order entity)
     expect(VALID_ENTITY_TYPES).toContain('Request');
@@ -502,7 +500,6 @@ describe('OperationalNotesService - createNote', () => {
       ['Customer', 'cus-1'], ['Partner', 'par-1'], ['Order', 'ord-1'],
       ['Booking', 'bkg-1'], ['Payment', 'pay-1'], ['Refund', 'rfd-1'],
       ['Product', 'prd-1'], ['Fulfillment', 'ful-1'], ['Reservation', 'res-1'],
-      ['BuyerRequest', 'brq-1'], ['PartnerApplication', 'app-1'],
     ];
 
     for (const [entityType, entityId] of entityTests) {
@@ -1005,34 +1002,7 @@ describe('createEntityWithInitialNote - All Entity Types', () => {
     });
   }
 
-  it('BuyerRequest: external-flow does not create INTERNAL note', async () => {
-    const prisma = createMockPrisma();
-    const service = new (OperationalNotesService as any)(prisma, {});
-    // External buyer request should NOT create an internal note
-    const result = await service.createEntityWithInitialNote(
-      async (tx: any) => ({ id: 'brq-1' }),
-      'BuyerRequest',
-      (entity: any) => entity.id,
-      null, // External: no initialNote
-      { userId: 'buyer-1', username: 'buyer', fullName: 'Buyer' },
-    );
-    expect(result.entity).toBeDefined();
-    expect(result.note).toBeNull();
-  });
 
-  it('PartnerApplication: external-flow does not create INTERNAL note', async () => {
-    const prisma = createMockPrisma();
-    const service = new (OperationalNotesService as any)(prisma, {});
-    const result = await service.createEntityWithInitialNote(
-      async (tx: any) => ({ id: 'app-1' }),
-      'PartnerApplication',
-      (entity: any) => entity.id,
-      null, // External: no initialNote
-      { userId: 'applicant-1', username: 'applicant', fullName: 'Applicant' },
-    );
-    expect(result.entity).toBeDefined();
-    expect(result.note).toBeNull();
-  });
 });
 
 // ─── Authority Forgery Tests ──────────────────────────────────────────

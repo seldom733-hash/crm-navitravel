@@ -17,8 +17,6 @@ export const VALID_ENTITY_TYPES = [
   'Product',
   'Fulfillment',
   'Reservation',
-  'BuyerRequest',
-  'PartnerApplication',
 ] as const;
 
 export type OperationalEntityType = (typeof VALID_ENTITY_TYPES)[number];

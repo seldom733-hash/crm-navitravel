@@ -36,7 +36,6 @@ import type { SecurityService } from "../security/security.service";
 import type { EventBusService } from "../eventbus/eventbus.service";
 import type { BookingQueryService } from "../modules/booking/booking-query.service";
 import type { CatalogAccessPolicy } from "../modules/catalog/catalog-access.policy";
-import type { PublicSellerProfileService } from "../modules/catalog/seller/seller-profile.service";
 import type { CrmActivityService } from "../modules/crm-activity/crm-activity.service";
 
 function makePrisma(): Record<string, any> {
@@ -116,7 +115,6 @@ function makeCatalogService(prisma: Record<string, any>): CatalogService {
     { nextCode: jest.fn() } as unknown as IdsService,
     { emit: jest.fn(), publishPending: jest.fn(), publishEvent: jest.fn() } as unknown as EventBusService,
     {} as unknown as CatalogAccessPolicy,
-    {} as unknown as PublicSellerProfileService,
   );
 }
 

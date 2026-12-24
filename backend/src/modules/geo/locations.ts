@@ -13,7 +13,7 @@
  * Полноценный location service (геокодер, регионы, переводы из справочника) —
  * вне scope текущего шага; справочник статический и покрывает onboarding-страны.
  */
-import { ValidationDomainError } from "../../../shared/errors";
+import { ValidationDomainError } from "../../shared/errors";
 
 export type Locale = "ru" | "az" | "en";
 

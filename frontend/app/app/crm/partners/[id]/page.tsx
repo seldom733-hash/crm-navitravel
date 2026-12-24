@@ -15,7 +15,7 @@ import { useLocale, t, formatPrice } from "@/lib/i18n";
 import { useCurrentUser } from "@/lib/use-user";
 import { useCan } from "@/lib/use-can";
 
-type Tab = "overview" | "activity" | "services" | "orders" | "bookings" | "customers" | "storefront" | "notes";
+type Tab = "overview" | "activity" | "services" | "orders" | "bookings" | "customers" | "notes";
 
 function useQueryState() {
   const [tab, setTab] = useState<Tab>("overview");
@@ -30,7 +30,7 @@ function useQueryState() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const tabParam = params.get("tab");
-    if (tabParam && ["overview", "activity", "services", "orders", "bookings", "customers", "storefront", "notes"].includes(tabParam)) {
+    if (tabParam && ["overview", "activity", "services", "orders", "bookings", "customers", "notes"].includes(tabParam)) {
       setTab(tabParam as Tab);
     }
     const sortByParam = params.get("sortBy");
@@ -181,7 +181,7 @@ export default function Partner360Page() {
     );
   }
 
-  const tabs: Tab[] = ["overview", "activity", "services", "orders", "bookings", "customers", "storefront", "notes"];
+  const tabs: Tab[] = ["overview", "activity", "services", "orders", "bookings", "customers", "notes"];
 
   // Client-side status filter for Customers tab (bounded commercialCustomers dataset)
   const filteredCustomers = customerStatusFilter
@@ -245,13 +245,6 @@ export default function Partner360Page() {
                 <div className="rounded-lg bg-purple-50 px-4 py-3 text-center"><div className="font-bold text-purple-700">{partner.totalBookings}</div><div className="text-purple-500">{t("crm.partner_detail.total_bookings", locale)}</div></div>
                 <div className="rounded-lg bg-amber-50 px-4 py-3 text-center"><div className="font-bold text-amber-700">{partner.totalCustomers}</div><div className="text-amber-500">{t("crm.partner_detail.total_relations", locale)}</div></div>
               </div>
-              {partner.storefront && (
-                <div className="rounded-lg bg-emerald-50 px-4 py-3 text-xs">
-                  <div className="text-emerald-400">{t("crm.partner_detail.storefront", locale)}</div>
-                  <div className="font-medium text-emerald-700">{partner.storefront.businessName ?? partner.storefront.slug}</div>
-                  <div className="mt-1 flex gap-2"><StatusBadge status={partner.storefront.status} /><StatusBadge status={partner.storefront.entitlementStatus} /></div>
-                </div>
-              )}
             </>
           )}
 
@@ -517,40 +510,6 @@ export default function Partner360Page() {
               <button onClick={() => void createIntake()} disabled={intaking || !intakeForm.email.trim()} className="w-full rounded-lg bg-brand px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50">
                 {intaking ? t("crm.detail.creating", locale) : t("crm.intake.submit", locale)}
               </button>
-            </div>
-          )}
-
-          {/* Storefront — structured summary (no sorting needed) */}
-          {tab === "storefront" && (
-            <div className="space-y-3">
-              {partner.storefront ? (
-                <>
-                  <div className="grid grid-cols-2 gap-3 text-xs">
-                    <div className="rounded-lg bg-panel px-4 py-3"><div className="text-ink/60">{t("crm.partner_detail.storefront_code", locale)}</div><div className="font-mono font-medium text-ink">{partner.storefront.code}</div></div>
-                    <div className="rounded-lg bg-panel px-4 py-3"><div className="text-ink/60">{t("crm.partner_detail.storefront_slug", locale)}</div><div className="font-medium text-ink">/{partner.storefront.slug}</div></div>
-                  </div>
-                  <div className="rounded-lg bg-panel px-4 py-3 text-xs">
-                    <div className="text-ink/60">{t("crm.partner_detail.storefront_name", locale)}</div>
-                    <div className="font-medium text-ink">{partner.storefront.businessName ?? "—"}</div>
-                  </div>
-                  {partner.storefront.tagline && (
-                    <div className="rounded-lg bg-panel px-4 py-3 text-xs">
-                      <div className="text-ink/60">{t("crm.partner_detail.storefront_tagline", locale)}</div>
-                      <div className="font-medium text-ink">{partner.storefront.tagline}</div>
-                    </div>
-                  )}
-                  <div className="grid grid-cols-2 gap-3 text-xs">
-                    <div className="rounded-lg bg-panel px-4 py-3"><div className="text-ink/60">{t("crm.partner_detail.storefront_status", locale)}</div><div className="mt-1"><StatusBadge status={partner.storefront.status} /></div></div>
-                    <div className="rounded-lg bg-panel px-4 py-3"><div className="text-ink/60">{t("crm.partner_detail.storefront_entitlement", locale)}</div><div className="mt-1"><StatusBadge status={partner.storefront.entitlementStatus} /></div></div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3 text-xs">
-                    <div className="rounded-lg bg-panel px-4 py-3"><div className="text-ink/60">{t("crm.partner_detail.storefront_locale", locale)}</div><div className="font-medium text-ink">{partner.storefront.defaultLocale}</div></div>
-                    <div className="rounded-lg bg-panel px-4 py-3"><div className="text-ink/60">{t("crm.col.country", locale)}</div><div className="font-medium text-ink">{partner.storefront.countryCode ?? "—"}</div></div>
-                  </div>
-                </>
-              ) : (
-                <div className="py-8 text-center text-xs text-ink/60">{t("crm.partner_detail.no_storefront", locale)}</div>
-              )}
             </div>
           )}
 

@@ -8,17 +8,8 @@ import { MediaProcessor } from "./media/media-processor.service";
 import { S3ObjectStorageService } from "./media/storage/s3-storage.service";
 import { ModerationController } from "./moderation/moderation.controller";
 import { ModerationService } from "./moderation/moderation.service";
-import { PublicCatalogController } from "./public/public-catalog.controller";
-import { PublicCatalogService } from "./public/public-catalog.service";
-import { PublicSuggestController } from "./public/public-suggest.controller";
-import { PublicSuggestService } from "./public/public-suggest.service";
 import { PartnerCatalogController } from "./partner/partner-catalog.controller";
 import { AntiDisintermediationService } from "./anti-disintermediation/anti-disintermediation.service";
-import { SellerProfileController } from "./seller/seller-profile.controller";
-import { PublicSellerProfileService } from "./seller/seller-profile.service";
-import { SellerProfileRepairService } from "./seller/seller-profile-repair.service";
-import { PublicStorefrontDomainController, StorefrontAdminController, StorefrontController } from "./storefront/storefront.controller";
-import { StorefrontService } from "./storefront/storefront.service";
 import { ServiceUnitsController } from "./service-units.controller";
 import { ServiceUnitService } from "./service-unit.service";
 import { RatePlansController } from "./rate-plans.controller";
@@ -27,10 +18,6 @@ import { CommercialPeriodsController } from "./commercial-periods.controller";
 import { CommercialPeriodService } from "./commercial-period.service";
 import { CommercialRestrictionsController } from "./commercial-restrictions.controller";
 import { CommercialRestrictionService } from "./commercial-restriction.service";
-import { StorefrontBehavioralController } from "./behavioral/storefront-behavioral.controller";
-import { StorefrontBehavioralService } from "./behavioral/storefront-behavioral.service";
-import { MarketplaceBehavioralController } from "./behavioral/marketplace-behavioral.controller";
-import { MarketplaceBehavioralService } from "./behavioral/marketplace-behavioral.service";
 import { TourBuilderController, TourBuilderDictionariesController } from "./tour-builder/tour-builder.controller";
 import { HotelMatchReviewController } from "./hotel/hotel-match-review.controller";
 import { TourBuilderService } from "./tour-builder/tour-builder.service";
@@ -52,14 +39,8 @@ import { TourMatchingService } from "./tour-matching.service";
  * принимает решение по submission/version, а CatalogService остаётся владельцем
  * Product и выполняет разрешённые transition'ы (submit-lock/release/publish).
  *
- * Step 1.5: PublicCatalogController/PublicCatalogService — отдельный anonymous
- * public read-контур (только approved PUBLISHED version; DTO без internal полей).
- *
  * Step 1.8 (clarification): PartnerCatalogController — Partner-safe read surface
  * (ACTIVE Category Schema editor-contract; НЕ internal category_schema.read).
- *
- * Step 1.12.1: StorefrontController/StorefrontService — Partner Storefront
- * domain foundation (own-scope management + public read через PublicCatalogService).
  *
  * Step 1.8A: ServiceUnitsController/ServiceUnitService — Seller Commercial /
  * Service Unit foundation (DD-025): own-scope управление юнитами внутри Product,
@@ -79,7 +60,7 @@ import { TourMatchingService } from "./tour-matching.service";
  */
 @Module({
   imports: [PricingModule],
-  controllers: [CatalogController, ModerationController, PublicCatalogController, PublicSuggestController, PartnerCatalogController, SellerProfileController, StorefrontController, StorefrontAdminController, PublicStorefrontDomainController, StorefrontBehavioralController, MarketplaceBehavioralController, ServiceUnitsController, RatePlansController, CommercialPeriodsController, CommercialRestrictionsController, TourBuilderController, TourBuilderDictionariesController, HotelMatchReviewController],
+  controllers: [CatalogController, ModerationController, PartnerCatalogController, ServiceUnitsController, RatePlansController, CommercialPeriodsController, CommercialRestrictionsController, TourBuilderController, TourBuilderDictionariesController, HotelMatchReviewController],
   providers: [
     CatalogService,
     CatalogAccessPolicy,
@@ -87,14 +68,7 @@ import { TourMatchingService } from "./tour-matching.service";
     MediaProcessor,
     ModerationService,
     DictionaryModerationService,
-    PublicCatalogService,
-    PublicSuggestService,
     AntiDisintermediationService,
-    PublicSellerProfileService,
-    SellerProfileRepairService,
-    StorefrontService,
-    StorefrontBehavioralService,
-    MarketplaceBehavioralService,
     TourBuilderService,
     ServiceUnitService,
     RatePlanService,
@@ -105,6 +79,6 @@ import { TourMatchingService } from "./tour-matching.service";
     HotelMatchReviewService,
     TourMatchingService,
   ],
-  exports: [CatalogService, CatalogAccessPolicy, ProductMediaService, PublicSellerProfileService, ServiceUnitService, RatePlanService, "ObjectStorageService"],
+  exports: [CatalogService, CatalogAccessPolicy, ProductMediaService, ServiceUnitService, RatePlanService, "ObjectStorageService"],
 })
 export class CatalogModule {}

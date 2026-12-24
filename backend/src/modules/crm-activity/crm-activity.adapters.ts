@@ -523,127 +523,6 @@ export class CustomerHistoryAdapter implements SourceAdapter {
   }
 }
 
-// ─── 9. BuyerRequest Adapter ────────────────────────────────────────────────
-
-export class BuyerRequestAdapter implements SourceAdapter {
-  readonly sourceType = CrmActivitySourceType.BUYER_REQUEST;
-
-  project(source: any, event?: string): ActivityProjection | null {
-    if (!source) return null;
-
-    const activityType = event === 'submitted'
-      ? CrmActivityActivityType.BUYER_REQUEST_SUBMITTED
-      : event === 'cancelled'
-        ? CrmActivityActivityType.BUYER_REQUEST_CANCELLED
-        : CrmActivityActivityType.BUYER_REQUEST_CREATED;
-
-    const occurredAt = event === 'submitted' && source.submittedAt
-      ? source.submittedAt
-      : source.createdAt;
-
-    return {
-      sourceType: CrmActivitySourceType.BUYER_REQUEST,
-      sourceId: source.id,
-      sourceEvent: event ?? 'created',
-      activityType,
-      subjectType: CrmActivitySubjectType.CUSTOMER,
-      subjectId: source.buyerId ?? source.id,
-      customerId: source.buyerId ?? null,
-      partnerId: null,
-      occurredAt,
-      actorUserId: null,
-      actorName: null,
-      title: ACTIVITY_TYPE_TITLES[activityType],
-      summary: source.title ?? null,
-      metadata: {
-        status: source.status,
-      },
-      deepLink: null,
-      visibility: ACTIVITY_DEFAULT_VISIBILITY,
-    };
-  }
-
-  async backfill(prisma: any): Promise<ActivityProjection[]> {
-    const requests = await prisma.buyerRequest.findMany({
-      orderBy: { createdAt: 'asc' },
-    });
-    return requests.map((r: any) => this.project(r, 'created')).filter(Boolean) as ActivityProjection[];
-  }
-}
-
-// ─── 10. PartnerApplication Adapter ─────────────────────────────────────────
-
-export class PartnerApplicationAdapter implements SourceAdapter {
-  readonly sourceType = CrmActivitySourceType.PARTNER_APPLICATION;
-
-  project(source: any, event?: string): ActivityProjection | null {
-    if (!source) return null;
-
-    // Use history records for submitted/approved/rejected events
-    if (event && source.history) {
-      const matchingHistory = source.history.find((h: any) => {
-        if (event === 'submitted') return h.action === 'submitted';
-        if (event === 'approved') return h.action === 'approved';
-        if (event === 'rejected') return h.action === 'rejected';
-        return false;
-      });
-      if (!matchingHistory) return null;
-    }
-
-    let activityType: CrmActivityActivityType;
-    if (event === 'approved') {
-      activityType = CrmActivityActivityType.PARTNER_APPLICATION_APPROVED;
-    } else if (event === 'rejected') {
-      activityType = CrmActivityActivityType.PARTNER_APPLICATION_REJECTED;
-    } else {
-      activityType = CrmActivityActivityType.PARTNER_APPLICATION_SUBMITTED;
-    }
-
-    return {
-      sourceType: CrmActivitySourceType.PARTNER_APPLICATION,
-      sourceId: source.id,
-      sourceEvent: event ?? 'submitted',
-      activityType,
-      subjectType: CrmActivitySubjectType.PARTNER,
-      subjectId: source.partnerId ?? source.id,
-      customerId: null,
-      partnerId: source.partnerId ?? null,
-      occurredAt: source.createdAt,
-      actorUserId: null,
-      actorName: null,
-      title: ACTIVITY_TYPE_TITLES[activityType],
-      summary: null,
-      metadata: {
-        status: source.status,
-      },
-      deepLink: null,
-      visibility: ACTIVITY_DEFAULT_VISIBILITY,
-    };
-  }
-
-  async backfill(prisma: any): Promise<ActivityProjection[]> {
-    const applications = await prisma.partnerApplication.findMany({
-      include: { history: true },
-      orderBy: { createdAt: 'asc' },
-    });
-    const projections: ActivityProjection[] = [];
-    for (const app of applications) {
-      // Project submitted event
-      const submitted = this.project(app, 'submitted');
-      if (submitted) projections.push(submitted);
-      // Project approved/rejected if status is terminal
-      if (app.status === 'APPROVED') {
-        const approved = this.project(app, 'approved');
-        if (approved) projections.push(approved);
-      } else if (app.status === 'REJECTED') {
-        const rejected = this.project(app, 'rejected');
-        if (rejected) projections.push(rejected);
-      }
-    }
-    return projections;
-  }
-}
-
 // ─── Adapter Registry ───────────────────────────────────────────────────────
 
 export function getAllAdapters(): SourceAdapter[] {
@@ -656,8 +535,6 @@ export function getAllAdapters(): SourceAdapter[] {
     new MessageAdapter(),
     new AuditAdapter(),
     new CustomerHistoryAdapter(),
-    new BuyerRequestAdapter(),
-    new PartnerApplicationAdapter(),
   ];
 }
 

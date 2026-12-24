@@ -37,7 +37,7 @@ const TRUNCATE_TABLES = [
   "crm.CrmActivity", "crm.OperationalNote", "crm.CustomerHistory", "crm.Customer",
   "decision.DecisionSignal",
   "communication.Communication", "communication.CommunicationThread",
-  "security.UserNotification", "security.UserWorkspaceLayout", "security.ActivationToken",
+  "security.UserNotification", "security.ActivationToken",
 ] as const;
 
 /** Номера, которые относятся к очищаемым бизнес-объектам. */

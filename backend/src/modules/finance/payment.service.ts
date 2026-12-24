@@ -344,14 +344,6 @@ export class PaymentService {
       };
     }
     // Fallback: independent reference for legacy orders without commerceSequence
-    const source = order.acquisitionSource;
-    if (source === "PARTNER_STOREFRONT" && order.sellerPartnerId) {
-      const sf = await tx.partnerStorefront.findUnique({
-        where: { partnerId: order.sellerPartnerId },
-        select: { storefrontCode: true },
-      });
-      if (sf) return { referenceNumber: await this.refNum.nextStorefrontReference(tx, sf.storefrontCode, "PAY"), paymentOrdinal: 0 };
-    }
     return { referenceNumber: await this.refNum.nextMarketplaceReference(tx, "PAY"), paymentOrdinal: 0 };
   }
 

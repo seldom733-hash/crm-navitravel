@@ -11,20 +11,16 @@ import { RequestModule } from "./modules/order/request.module";
 import { BookingModule } from "./modules/booking/booking.module";
 import { CommunicationModule } from "./modules/communication/communication.module";
 import { SalesModule } from "./modules/sales/sales.module";
-import { ReverseModule } from "./modules/reverse/reverse.module";
 import { FinanceModule } from "./modules/finance/finance.module";
 import { AnalyticsModule } from "./modules/analytics/analytics.module";
 import { SalesAnalyticsModule } from "./modules/sales-analytics/sales-analytics.module";
 import { DashboardModule } from "./modules/dashboard/dashboard.module";
-import { WorkspaceModule } from "./modules/workspace/workspace.module";
 import { IdempotencyModule } from "./shared/idempotency/idempotency.module";
 import { OperationalNotesModule } from "./modules/operational-notes/operational-notes.module";
 import { CrmActivityModule } from "./modules/crm-activity/crm-activity.module";
 import { MarketingModule } from "./modules/marketing/marketing.module";
 import { SupportModule } from "./modules/support/support.module";
 import { DocumentsModule } from "./modules/documents/documents.module";
-import { ConstructorModule } from "./modules/constructor/constructor.module";
-import { CheckoutModule } from "./modules/checkout/checkout.module";
 import { SupplierModule } from "./modules/supplier/supplier.module";
 import { PricingModule } from "./modules/pricing/pricing.module";
 import { GeoModule } from "./modules/geo/geo.module";
@@ -43,7 +39,7 @@ import { PermissionsGuard } from "./security/auth/permissions.guard";
  * открывает эндпоинты), PermissionsGuard глобально (проверка @RequirePermissions).
  */
 @Module({
-  imports: [PrismaModule, EventBusModule, SecurityModule, CatalogModule, CrmModule, CrmActivityModule, OrderModule, RequestModule, CheckoutModule, BookingModule, CommunicationModule, SalesModule, ReverseModule, FinanceModule, AnalyticsModule, SalesAnalyticsModule, DashboardModule, WorkspaceModule, ConstructorModule, SupplierModule, PricingModule, GeoModule, HotelDirectoryModule, IdempotencyModule, OperationalNotesModule, MarketingModule, SupportModule, DocumentsModule, WhatsAppModule],
+  imports: [PrismaModule, EventBusModule, SecurityModule, CatalogModule, CrmModule, CrmActivityModule, OrderModule, RequestModule, BookingModule, CommunicationModule, SalesModule, FinanceModule, AnalyticsModule, SalesAnalyticsModule, DashboardModule, SupplierModule, PricingModule, GeoModule, HotelDirectoryModule, IdempotencyModule, OperationalNotesModule, MarketingModule, SupportModule, DocumentsModule, WhatsAppModule],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: PermissionsGuard },

@@ -168,38 +168,23 @@ describe('Phase 3 Step 3.5 — Operational Notes Round 2B (e2e)', () => {
     created.users.push(partnerReg.body.user.id);
     partnerAgent = await agent(partnerReg.body.accessToken);
 
-    // Approve partner via admin onboarding flow
-    const partnerApp = await prisma.partnerApplication.findFirst({
-      where: { userId: partnerReg.body.user.id },
+    // Create Partner with required code field
+    const partner = await prisma.partner.create({
+      data: {
+        code: `PAR-NOTES-${stamp}`,
+        name: 'Notes Partner',
+        status: 'ACTIVE',
+      },
     });
-    if (partnerApp) {
-      // Submit application
-      await prisma.partnerApplication.update({
-        where: { id: partnerApp.id },
-        data: { status: 'SUBMITTED' },
-      });
-      // Create Partner with required code field
-      const partner = await prisma.partner.create({
-        data: {
-          code: `PAR-NOTES-${stamp}`,
-          name: 'Notes Partner',
-          status: 'ACTIVE',
-        },
-      });
-      partnerId = partner.id;
-      created.partners.push(partnerId);
-      // Link partner to user
-      await prisma.user.update({
-        where: { id: partnerReg.body.user.id },
-        data: { partnerId },
-      });
-      await prisma.partnerApplication.update({
-        where: { id: partnerApp.id },
-        data: { status: 'APPROVED', partnerId },
-      });
-      // Re-login to get updated permissions
-      partnerAgent = await agent((await login(`notesPartner${stamp}@test.local`, 'partnerpass123')).accessToken);
-    }
+    partnerId = partner.id;
+    created.partners.push(partnerId);
+    // Link partner to user
+    await prisma.user.update({
+      where: { id: partnerReg.body.user.id },
+      data: { partnerId },
+    });
+    // Re-login to get updated permissions
+    partnerAgent = await agent((await login(`notesPartner${stamp}@test.local`, 'partnerpass123')).accessToken);
 
     // Create test Product
     const product = (

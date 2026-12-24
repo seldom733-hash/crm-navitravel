@@ -914,20 +914,12 @@ export class OrderService {
 
   /**
    * Step 3.12 — generate tenant-scoped reference number for Order.
-   * Marketplace → MKT-ORD-{SEQ}; Storefront → {SF_CODE}-ORD-{SEQ}
+   * MKT-ORD-{SEQ} (the storefront prefix is gone with the storefront).
    */
   private async generateOrderReferenceNumber(
     tx: Prisma.TransactionClient,
     payload: OrderRequestedPayload,
   ): Promise<string> {
-    const source = payload.acquisitionSource;
-    if (source === "PARTNER_STOREFRONT" && payload.sellerPartnerId) {
-      const sf = await tx.partnerStorefront.findUnique({
-        where: { partnerId: payload.sellerPartnerId },
-        select: { storefrontCode: true },
-      });
-      if (sf) return this.refNum.nextStorefrontReference(tx, sf.storefrontCode, "ORD");
-    }
     return this.refNum.nextMarketplaceReference(tx, "ORD");
   }
 

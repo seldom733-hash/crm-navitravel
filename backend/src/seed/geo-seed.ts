@@ -17,7 +17,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import {
   CITY_REF,
   COUNTRY_NAMES,
-} from "../modules/catalog/seller/locations";
+} from "../modules/geo/locations";
 import { importLegacyAirports } from "../modules/geo/geo-airport-upsert";
 
 const prisma = new PrismaClient({

@@ -1,8 +1,6 @@
 import { Module } from "@nestjs/common";
 import { CommunicationController } from "./communication.controller";
 import { CommunicationService } from "./communication.service";
-import { ReverseConversationController } from "./reverse-conversation.controller";
-import { ReverseConversationService } from "./reverse-conversation.service";
 
 /**
  * PHASE 1 STEP 1.16 — Communication foundation (новый bounded context,
@@ -14,7 +12,7 @@ import { ReverseConversationService } from "./reverse-conversation.service";
  * context refs (никакого второго chat/message домена).
  */
 @Module({
-  controllers: [CommunicationController, ReverseConversationController],
-  providers: [CommunicationService, ReverseConversationService],
+  controllers: [CommunicationController],
+  providers: [CommunicationService],
 })
 export class CommunicationModule {}

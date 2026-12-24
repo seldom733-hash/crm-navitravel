@@ -5,10 +5,6 @@ import { AuthService } from "./auth/auth.service";
 import { AuthController } from "./auth/auth.controller";
 import { ActivationService } from "./activation.service";
 import { UsersController } from "./users.controller";
-import { AccountService } from "./account/account.service";
-import { AccountController } from "./account/account.controller";
-import { PartnerOnboardingService } from "./partner/partner-onboarding.service";
-import { PartnerOnboardingController } from "./partner/partner-onboarding.controller";
 import { LoginThrottleService } from "../shared/login-throttle.service";
 import { CrmModule } from "../modules/crm/crm.module";
 import { DocumentsModule } from "../modules/documents/documents.module";
@@ -22,11 +18,6 @@ import { PermissionsGuard } from "./auth/permissions.guard";
  * Step 1.9: CrmModule импортирован для CRM-owned Buyer↔Customer orchestration
  * (AccountService/AuthService вызывают CrmService как application service;
  * security НЕ пишет в crm.* напрямую).
- *
- * Step 1.10: PartnerOnboardingService/Controller — own-scope заявки + review
- * queue. Approve-оркестрация (CRM create-or-link Partner + User.partnerId)
- * задокументирована ADR-0004 (отдельный разрешённый contract, НЕ наследует
- * ADR-0003 Buyer exception).
  */
 @Global()
 @Module({
@@ -40,8 +31,8 @@ import { PermissionsGuard } from "./auth/permissions.guard";
     DocumentsModule,
     RequestModule,
   ],
-  controllers: [AuthController, UsersController, AccountController, PartnerOnboardingController],
-  providers: [SecurityService, AuthService, ActivationService, AccountService, PartnerOnboardingService, JwtAuthGuard, PermissionsGuard, LoginThrottleService],
+  controllers: [AuthController, UsersController],
+  providers: [SecurityService, AuthService, ActivationService, JwtAuthGuard, PermissionsGuard, LoginThrottleService],
   exports: [SecurityService, AuthService, ActivationService, JwtAuthGuard, PermissionsGuard, LoginThrottleService],
 })
 export class SecurityModule {}

@@ -170,7 +170,6 @@ describe("Phase 3 Pre-Step 3.12 D5 — Order Full-Page Actions/Editing/Audit (e2
       await prisma.$executeRawUnsafe(`DELETE FROM "booking"."Booking" WHERE "orderId" = ANY($1)`, created.orders);
       await prisma.order.deleteMany({ where: { id: { in: created.orders } } });
     }
-    await prisma.publicSellerProfile.deleteMany({ where: { partnerId: { in: created.partners } } });
     await prisma.partner.deleteMany({ where: { id: { in: created.partners } } });
     await prisma.user.deleteMany({ where: { id: { in: created.users } } });
     await app.close();

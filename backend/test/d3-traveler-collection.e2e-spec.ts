@@ -287,7 +287,6 @@ describe("Phase 3 Pre-Step 3.12 D3 — Traveler Collection + Order/Booking Popul
       await prisma.request.deleteMany({ where: { id: { in: created.requests } } });
     }
     await prisma.product.deleteMany({ where: { id: { in: created.products } } });
-    await prisma.publicSellerProfile.deleteMany({ where: { partnerId: { in: created.partners } } });
     await prisma.partner.deleteMany({ where: { id: { in: created.partners } } });
     await prisma.customer.deleteMany({ where: { id: { in: created.customers } } });
     await prisma.user.deleteMany({ where: { id: { in: created.users } } }); // PartnerApplication cascade

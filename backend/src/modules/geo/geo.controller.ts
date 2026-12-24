@@ -11,7 +11,6 @@ import {
 } from "@nestjs/common";
 import {
   CurrentUser,
-  Public,
   RequirePermissions,
 } from "../../security/auth/decorators";
 import { JwtAuthGuard } from "../../security/auth/jwt-auth.guard";
@@ -51,7 +50,6 @@ export class GeoController {
    * Returns ONLY geography with actual inventory in that category.
    */
   @Get("availability")
-  @Public()
   getAvailability(@Query("service") service?: string) {
     return this.availability.getAvailability(service ?? "");
   }
@@ -64,7 +62,6 @@ export class GeoController {
    * itself is the inventory check.
    */
   @Get("directory")
-  @Public()
   getDirectory(
     @Query("type") type?: string,
     @Query("countryId") countryId?: string,
@@ -88,7 +85,6 @@ export class GeoController {
    * GET /geo/supplier-stars?countryId= (distinct star labels + counts).
    */
   @Get("supplier-stars")
-  @Public()
   async getSupplierStars(
     @Query("countryId") countryId?: string,
     @Query("countryCode") countryCode?: string,
@@ -106,7 +102,6 @@ export class GeoController {
    * GET /geo/supplier-hotels?geoCountry=TR&geoCity=ISTANBUL&q=...
    */
   @Get("supplier-hotels")
-  @Public()
   async getSupplierHotels(
     @Query("geoCountry") geoCountry?: string,
     @Query("geoCity") geoCity?: string,

@@ -273,24 +273,8 @@ describe('Step 3.5C — CRM Intake Service', () => {
   });
 
   describe('Partner-context intake (intakePartnerCustomer)', () => {
-    it('reuses existing PCR instead of throwing ConflictError', async () => {
-      const { service, store } = buildProService();
-      const r1 = await service.intakePartnerCustomer(
-        { partnerId: 'partner-a' }, { firstName: 'Test', email: 'reuse@example.com', leadSource: 'DIRECT' }, 'user1',
-      );
-      expect(r1.relationCreated).toBe(true);
-
-      const r2 = await service.intakePartnerCustomer(
-        { partnerId: 'partner-a' }, { firstName: 'Test', email: 'reuse@example.com', leadSource: 'MARKETPLACE' }, 'user1',
-      );
-      expect(r2.relationCreated).toBe(false);
-      expect(r2.relationId).toBe(r1.relationId);
-      expect(store.count('Customer')).toBe(1);
-      expect(store.count('PartnerCustomerRelation')).toBe(1);
-    });
-
-    it('rejects non-PRO tier', async () => {
-      const { service } = buildService(); // No PartnerStorefront seeded → BASIC
+    it('rejects every partner: without storefronts no partner is PRO', async () => {
+      const { service } = buildProService();
       await expect(
         service.intakePartnerCustomer({ partnerId: 'partner-a' }, { email: 'test@example.com' }, 'user1'),
       ).rejects.toThrow('Storefront Pro');
@@ -323,15 +307,6 @@ describe('Step 3.5C — CRM Intake Service', () => {
       await service.platformIntakeCustomer('partner-a', { email: 'first@example.com', phone: '+994501111111' }, 'admin');
       const r2 = await service.platformIntakeCustomer('partner-a', { email: 'first@example.com', phone: '+994501111111' }, 'admin');
       expect(r2.customerCreated).toBe(false);
-      expect(store.count('Customer')).toBe(1);
-    });
-
-    it('intakePartnerCustomer (PRO): canonical phone owned → ConflictError', async () => {
-      const { service, store } = buildProService();
-      store.insert('Customer', { id: 'c-exist', email: 'owner@example.com', phone: '+994501111111', phoneCanonical: '+994501111111' });
-      await expect(
-        service.intakePartnerCustomer({ partnerId: 'partner-a' }, { email: 'new@example.com', phone: '+994501111111' }, 'user1'),
-      ).rejects.toThrow(ConflictError);
       expect(store.count('Customer')).toBe(1);
     });
   });

@@ -28,7 +28,7 @@ function makeTx(overrides: Partial<Record<"executeRaw" | "availabilityReservatio
 
 function makeService(tx: Tx) {
   // Только prisma + ids используются в reserveAvailability; остальное не задействовано.
-  return new CatalogService(tx as any, { nextCode: async () => "RSR-00000001" } as any, {} as any, {} as any, {} as any);
+  return new CatalogService(tx as any, { nextCode: async () => "RSR-00000001" } as any, {} as any, {} as any);
 }
 
 const BASE = { productId: "prd-1", tariffId: "trf-1", date: new Date("2026-09-01T10:00:00.000Z"), quantity: 2, sourceSaleId: "sale-1" };
