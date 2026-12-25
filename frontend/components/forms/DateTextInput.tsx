@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/lib/i18n";
 
 /**
  * Date input with BOTH:
- *  - manual entry (`дд.мм.гггг`, text);
+ *  - manual entry (`Ð´Ð´.Ð¼Ð¼.Ð³Ð³Ð³Ð³`, text);
  *  - calendar picker (native date input opened by the calendar button).
  * The public value is ISO (`yyyy-mm-dd`).
  */
@@ -35,7 +35,7 @@ export default function DateTextInput({
   onBlur?: () => void;
 }) {
   const locale = useLocale();
-  const resolvedPlaceholder = placeholder ?? (locale === "az" ? "gg.aa.yyyy" : locale === "en" ? "dd.mm.yyyy" : "дд.мм.гггг");
+  const resolvedPlaceholder = placeholder ?? (locale === "az" ? "gg.aa.iiii" : locale === "en" ? "dd.mm.yyyy" : "дд.мм.гггг");
   const [text, setText] = useState(toDisplay(value));
   const pickerRef = useRef<HTMLInputElement>(null);
 
@@ -81,7 +81,7 @@ export default function DateTextInput({
         autoComplete="off"
         aria-label={ariaLabel}
         disabled={disabled}
-        className={`${className ?? ""} pr-9`}
+        className={`${className ?? ""} pr-9 placeholder:text-ink/40`}
         value={text}
         placeholder={resolvedPlaceholder}
         onChange={(e) => handleChange(e.target.value)}

@@ -173,7 +173,7 @@ function ObligationsContent() {
     <div>
       <PageHeader
         title={t("finance.obligations.title", locale)}
-        breadcrumbs={["TravelHub", t("nav.group.finance", locale), t("finance.obligations.title", locale)]}
+        breadcrumbs={["Navitravel", t("nav.group.finance", locale), t("finance.obligations.title", locale)]}
         actions={
           <div className="flex items-center gap-2">
             <Link

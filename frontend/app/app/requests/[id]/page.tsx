@@ -347,7 +347,7 @@ export default function RequestDetailPage() {
     <EntityDetailShell
       header={
         <EntityDetailHeader
-          breadcrumbs={["TravelHub", t("requests.title", locale), r.referenceNumber]}
+          breadcrumbs={["Navitravel", t("requests.title", locale), r.referenceNumber]}
           reference={r.referenceNumber}
           secondary={r.code}
           backHref="/app/finance/deals"

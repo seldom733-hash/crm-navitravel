@@ -5,7 +5,7 @@ const BASE = "/api/v1";
 /**
  * Step 2.17 — Auth hardening: сессионный credential НЕ хранится в JS-readable
  * сторадже (localStorage/document.cookie). Токен живёт в серверной HttpOnly
- * cookie `travelhub.auth` (Secure в prod, SameSite=Lax), которую JS не может
+ * cookie `Navitravel.auth` (Secure в prod, SameSite=Lax), которую JS не может
  * прочитать. Здесь — ТОЛЬКО in-memory «флаг сессии» для реактивного UI:
  * ставится при login/register-ответе, снимается при logout/401. Настоящая
  * аутентификация — cookie (credentials: "include"), истина — GET /auth/session.
@@ -635,3 +635,4 @@ export const operationalNotesApi = {
   delete: (noteId: string) =>
     api.del<void>(`/operational-notes/${noteId}`),
 };
+

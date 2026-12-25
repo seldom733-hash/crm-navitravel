@@ -60,7 +60,7 @@ vi.mock("@/lib/use-user", () => ({
 }));
 
 function renderShell(ui: React.ReactElement, locale: "ru" | "az" | "en" = "ru") {
-  window.localStorage.setItem("travelhub.locale", locale);
+  window.localStorage.setItem("Navitravel.locale", locale);
   return render(<LocaleProvider>{ui}</LocaleProvider>);
 }
 

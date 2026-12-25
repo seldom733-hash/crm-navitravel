@@ -192,7 +192,7 @@ export default function Partner360Page() {
     <div className="flex h-full flex-col">
       <PageHeader
         title={partner.name}
-        breadcrumbs={["TravelHub", t("crm.title", locale), t("crm.tab.partners", locale), partner.name]}
+        breadcrumbs={["Navitravel", t("crm.title", locale), t("crm.tab.partners", locale), partner.name]}
         actions={<Link href="/app/crm" className="rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink/60 hover:bg-panel">← {t("crm.back_to_list", locale)}</Link>}
       />
 
@@ -282,7 +282,7 @@ export default function Partner360Page() {
                 <tbody>
                   {partner.products.length > 0 ? partner.products.map((p) => (
                     <tr key={p.id} className="border-b border-line hover:bg-brand/30">
-                      <td className="px-4 py-2.5"><Link href={`/app/catalog/${p.id}`} className="font-mono text-brand hover:underline">{p.code}</Link></td>
+                      <td className="px-4 py-2.5"><span className="font-mono text-xs text-ink/60">{p.code}</span></td>
                       <td className="px-4 py-2.5 font-medium text-ink">{p.title}</td>
                       <td className="px-4 py-2.5 text-ink/60">{p.type}</td>
                       <td className="px-4 py-2.5"><StatusBadge status={p.status} /></td>

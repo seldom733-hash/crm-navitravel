@@ -12,8 +12,8 @@ describe("api auth store (Step 2.17 — in-memory session flag, no JS-readable c
   it("setToken хранит токен ТОЛЬКО в памяти — НЕ пишет в localStorage и НЕ в document.cookie", () => {
     auth.setToken("jwt-abc");
     expect(auth.token).toBe("jwt-abc");
-    expect(window.localStorage.getItem("travelhub.token")).toBeNull();
-    expect(document.cookie).not.toContain("travelhub.auth");
+    expect(window.localStorage.getItem("Navitravel.token")).toBeNull();
+    expect(document.cookie).not.toContain("Navitravel.auth");
     expect(document.cookie).toBe("");
   });
 
@@ -21,7 +21,7 @@ describe("api auth store (Step 2.17 — in-memory session flag, no JS-readable c
     auth.setToken("jwt-abc");
     auth.clear();
     expect(auth.token).toBeNull();
-    expect(window.localStorage.getItem("travelhub.token")).toBeNull();
+    expect(window.localStorage.getItem("Navitravel.token")).toBeNull();
     expect(document.cookie).toBe("");
   });
 
@@ -69,3 +69,4 @@ describe("api auth store (Step 2.17 — in-memory session flag, no JS-readable c
     vi.unstubAllGlobals();
   });
 });
+

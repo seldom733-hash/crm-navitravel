@@ -28,6 +28,8 @@ export default function HotelCatalogueTab() {
   const [notice, setNotice] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [importResult, setImportResult] = useState<{ imported: number; skipped: number; errors: string[] } | null>(null);
   const [form, setForm] = useState({ name: "", countryName: "", cityName: "", stars: "" });
   const [sort, setSort] = useState<SortState | null>({ sortBy: "name", sortDirection: "asc" });
   const tr = (ru: string, az: string, en: string) => (locale === "az" ? az : locale === "en" ? en : ru);
@@ -37,6 +39,30 @@ export default function HotelCatalogueTab() {
       .then((data) => setRows(Array.isArray(data) ? data : []))
       .catch((e) => setError((e as Error).message));
   };
+
+  async function handleImportFile(file: File) {
+    setImporting(true);
+    setError("");
+    setImportResult(null);
+    const formData = new FormData();
+    formData.append("file", file);
+    try {
+      const res = await api.postForm<{ imported: number; skipped: number; errors: string[] }>(
+        "/hotel-directory/hotels/import",
+        formData,
+      );
+      setImportResult(res);
+      setNotice(tr("Импорт завершён", "İmport tamamlandı", "Import completed") + `: ${res.imported} добавлено, ${res.skipped} пропущено`);
+      if (res.errors.length > 0) {
+        setError(res.errors.slice(0, 5).join("; "));
+      }
+      loadHotels();
+    } catch (e) {
+      setError((e as Error).message || "Импорт не удался");
+    } finally {
+      setImporting(false);
+    }
+  }
 
   useEffect(() => { loadHotels(); }, []);
 
@@ -92,8 +118,10 @@ export default function HotelCatalogueTab() {
         <button type="button" onClick={exportXls} className="rounded-lg border px-3 py-1.5 text-xs font-medium">{tr("Экспорт XLS", "XLS ixracı", "Export XLS")}</button>
       </div>
     </div>
-    <label className="inline-flex cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-medium">{tr("Импорт XLS", "XLS idxalı", "Import XLS")}<input type="file" accept=".xls,.xlsx,.csv" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) setNotice(tr("Файл выбран: ", "Fayl seçildi: ", "File selected: ") + f.name); }} /></label>
+    <label className="inline-flex cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-medium">{tr("Импорт XLS", "XLS idxalı", "Import XLS")}<input type="file" accept=".xls,.xlsx,.csv" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setNotice(tr("Файл выбран: ", "Fayl seçildi: ", "File selected: ") + f.name); void handleImportFile(f); } }} /></label>
     {notice && <div className="rounded bg-amber-50 px-3 py-2 text-xs text-amber-800">{notice}</div>}
+    {importing && <div className="rounded bg-blue-50 px-3 py-2 text-xs text-blue-800">{tr("Идёт импорт…", "İmport edilir…", "Importing…")}</div>}
+    {importResult && <div className="rounded bg-emerald-50 px-3 py-2 text-xs text-emerald-800">{tr("Импортировано", "İmport edilib", "Imported")}: {importResult.imported}, {tr("пропущено", "atılmıştır", "skipped")}: {importResult.skipped}</div>}
     {error && <div className="rounded bg-rose-50 px-3 py-2 text-xs text-rose-700">{error}</div>}
     <div className="overflow-x-auto rounded-xl border bg-white"><table className="w-full min-w-[820px] text-left text-xs"><thead className="bg-panel text-ink/60"><tr>
       <SortableHeader field="id" currentSort={sort} onSort={(field: string, direction: SortDirection) => setSort({ sortBy: field, sortDirection: direction })} padX="px-3">ID</SortableHeader>

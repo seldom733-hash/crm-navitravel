@@ -106,7 +106,7 @@ function SupportListContent() {
     <div className="flex min-w-0 flex-1 flex-col">
       <PageHeader
         title={t("support.title", effectiveLocale)}
-        breadcrumbs={["TravelHub", t("support.title", effectiveLocale)]}
+        breadcrumbs={["Navitravel", t("support.title", effectiveLocale)]}
         actions={
           <div className="flex items-center gap-2">
             {canCreate && (
@@ -225,3 +225,4 @@ export default function SupportPage() {
     </Suspense>
   );
 }
+

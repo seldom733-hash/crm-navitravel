@@ -163,7 +163,7 @@ export default function HotelMatchingPage() {
     <div className="flex h-full flex-col">
       <PageHeader
         title={t("nav.hotel_matching", locale)}
-        breadcrumbs={["TravelHub", t("nav.catalog", locale), t("nav.hotel_matching", locale)]}
+        breadcrumbs={["Navitravel", t("nav.catalog", locale), t("nav.hotel_matching", locale)]}
         actions={
           <Link
             href="/app/catalog"
@@ -285,3 +285,4 @@ export default function HotelMatchingPage() {
     </div>
   );
 }
+

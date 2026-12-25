@@ -204,7 +204,7 @@ function MarketingContent() {
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader
           title={t("marketing.title", locale)}
-          breadcrumbs={["TravelHub", t("marketing.title", locale)]}
+          breadcrumbs={["Navitravel", t("marketing.title", locale)]}
           actions={
             <div className="flex items-center gap-2">
               {tab === "campaigns" && (
@@ -479,3 +479,4 @@ export default function MarketingPage() {
     </Suspense>
   );
 }
+

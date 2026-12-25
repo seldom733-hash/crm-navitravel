@@ -337,7 +337,7 @@ function GeographyContent() {
     <div className="flex min-w-0 flex-1 flex-col">
       <PageHeader
         title={t("nav.geography", locale)}
-        breadcrumbs={["TravelHub", t("nav.geography", locale)]}
+        breadcrumbs={["Navitravel", t("nav.geography", locale)]}
         actions={
           <button
             onClick={() => void load(tab, search, statusFilter, parentFilter)}
@@ -618,3 +618,4 @@ export default function GeographyPage() {
     </Suspense>
   );
 }
+

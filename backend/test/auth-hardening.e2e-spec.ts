@@ -9,7 +9,7 @@
  *  4. login без rate limiting → sliding-window throttler (429).
  *
  * Доказательства:
- *  - login выдаёт Set-Cookie travelhub.auth с HttpOnly/SameSite=Lax/path=/;
+ *  - login выдаёт Set-Cookie navitravel.auth с HttpOnly/SameSite=Lax/path=/;
  *  - Authorization-контракт сохранён (e2e/API-клиенты продолжают работать);
  *  - logout инкрементирует tokenVersion → СТАРЫЙ токен немедленно 401;
  *  - после logout новый логин выдаёт валидный токен (новая сессия);
@@ -70,7 +70,7 @@ describe("Step 2.17 — Auth hardening (e2e)", () => {
 
     const setCookie = res.headers["set-cookie"] as unknown as string[] | undefined;
     expect(setCookie).toBeTruthy();
-    const authCookie = setCookie?.find((c) => c.startsWith("travelhub.auth="));
+    const authCookie = setCookie?.find((c) => c.startsWith("navitravel.auth="));
     expect(authCookie).toBeTruthy();
     expect(authCookie).toContain("HttpOnly");
     expect(authCookie).toContain("SameSite=Lax");
@@ -201,7 +201,7 @@ describe("Step 2.17 — Auth hardening (e2e)", () => {
     const logout2 = await request(app.getHttpServer()).post("/api/v1/auth/logout").set("Authorization", `Bearer ${tok2}`).expect(200);
     const setCookie = logout2.headers["set-cookie"] as unknown as string[] | undefined;
     // Очистка cookie (max-age=0) для браузерной сессии.
-    const cleared = setCookie?.find((c) => c.startsWith("travelhub.auth="));
+    const cleared = setCookie?.find((c) => c.startsWith("navitravel.auth="));
     if (cleared) expect(cleared).toMatch(/Max-Age=0|Expires=/i);
     const tv3 = (await prisma.user.findUniqueOrThrow({ where: { username: u.username } })).tokenVersion;
     expect(tv3).toBe(tv2 + 1);

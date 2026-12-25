@@ -117,7 +117,7 @@ export class AuthController {
   /** HttpOnly-кука сессии: Secure в production, SameSite=Lax, scoped path=/. */
   private setSessionCookie(res: Response, token: string): void {
     const secure = process.env.NODE_ENV === "production";
-    res.cookie("travelhub.auth", token, {
+    res.cookie("navitravel.auth", token, {
       httpOnly: true,
       secure,
       sameSite: "lax",
@@ -127,6 +127,6 @@ export class AuthController {
   }
 
   private clearSessionCookie(res: Response): void {
-    res.clearCookie("travelhub.auth", { path: "/" });
+    res.clearCookie("navitravel.auth", { path: "/" });
   }
 }

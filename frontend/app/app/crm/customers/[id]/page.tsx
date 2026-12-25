@@ -127,7 +127,7 @@ export default function Customer360Page() {
     <div className="flex h-full flex-col">
       <PageHeader
         title={displayName(customer)}
-        breadcrumbs={["TravelHub", t("crm.title", locale), t("crm.tab.customers", locale), displayName(customer)]}
+        breadcrumbs={["Navitravel", t("crm.title", locale), t("crm.tab.customers", locale), displayName(customer)]}
         actions={<Link href="/app/crm" className="rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink/60 hover:bg-panel">← {t("crm.back_to_list", locale)}</Link>}
       />
 

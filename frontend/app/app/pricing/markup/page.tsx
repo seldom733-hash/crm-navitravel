@@ -422,7 +422,7 @@ export default function MarkupAdminPage() {
     <div className="flex min-w-0 flex-1 flex-col">
       <PageHeader
         title={tr("Наценки и комиссионные")}
-        breadcrumbs={["TravelHub", tr("Цены и правила"), tr("Наценки и комиссионные")]}
+        breadcrumbs={["Navitravel", tr("Цены и правила"), tr("Наценки и комиссионные")]}
         actions={
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => void load()} className="rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium text-ink hover:bg-panel">
@@ -626,3 +626,4 @@ export default function MarkupAdminPage() {
     </div>
   );
 }
+

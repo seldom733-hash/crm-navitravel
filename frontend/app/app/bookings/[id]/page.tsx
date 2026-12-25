@@ -312,7 +312,7 @@ export default function BookingDetailPage() {
     <EntityDetailShell
       header={
         <EntityDetailHeader
-          breadcrumbs={["TravelHub", t("bookings.title", locale), booking.referenceNumber]}
+          breadcrumbs={["Navitravel", t("bookings.title", locale), booking.referenceNumber]}
           reference={booking.referenceNumber}
           secondary={booking.code}
           backHref="/app/finance/deals"
@@ -341,9 +341,9 @@ export default function BookingDetailPage() {
                 </EntityLink>
               } />
               <EntityField label={t("crm.col.service", locale)} value={
-                <EntityLink href={`/app/catalog/${booking.productId}`} className="font-mono text-xs">
+                <span className="font-mono text-xs text-ink/60">
                   {booking.productTitle ?? booking.productId.slice(0, 8)}
-                </EntityLink>
+                </span>
               } />
               {/* Service date is a service attribute — lives in Service, not Finance */}
               <EntityField label={t("crm.detail.service_date", locale)} value={fmtTs(booking.serviceDate)} />

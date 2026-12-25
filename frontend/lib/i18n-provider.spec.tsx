@@ -30,18 +30,18 @@ describe("LocaleProvider (Step 1.7 §17 — persistence + html lang)", () => {
       screen.getByText("to-en").click();
     });
     expect(screen.getByTestId("locale").textContent).toBe("en");
-    expect(window.localStorage.getItem("travelhub.locale")).toBe("en");
+    expect(window.localStorage.getItem("Navitravel.locale")).toBe("en");
     expect(document.documentElement.lang).toBe("en");
 
     act(() => {
       screen.getByText("to-az").click();
     });
-    expect(window.localStorage.getItem("travelhub.locale")).toBe("az");
+    expect(window.localStorage.getItem("Navitravel.locale")).toBe("az");
     expect(document.documentElement.lang).toBe("az");
   });
 
   it("читает сохранённый locale из localStorage при mount", () => {
-    window.localStorage.setItem("travelhub.locale", "en");
+    window.localStorage.setItem("Navitravel.locale", "en");
     render(
       <LocaleProvider>
         <Probe />
@@ -50,3 +50,4 @@ describe("LocaleProvider (Step 1.7 §17 — persistence + html lang)", () => {
     expect(screen.getByTestId("locale").textContent).toBe("en");
   });
 });
+

@@ -30,7 +30,7 @@
  * UI-C1.2H.1 — model extension ONLY (zero content change):
  *   - HelpArea taxonomy (HELP_AREAS / HELP_AREA_BY_DOMAIN / helpAreaOf /
  *     helpEntriesByArea) positions the current commerce domains inside the
- *     global TravelHub Help / Business Dictionary (operations, finance) and
+ *     global Navitravel Help / Business Dictionary (operations, finance) and
  *     reserves the remaining areas (platform, command-center, analytics,
  *     sales, catalog, crm, marketing, support, admin, marketplace, shared)
  *     for future content — no invented entries are added by this stage.

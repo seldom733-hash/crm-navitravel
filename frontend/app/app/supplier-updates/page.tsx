@@ -374,7 +374,7 @@ export default function SupplierUpdatesPage() {
 
   return (
     <div className="min-h-screen bg-panel">
-      <PageHeader title={tr("Обновление услуг — Поставщики", "Xidmətlərin yenilənməsi — Təchizatçılar", "Service updates — Suppliers")} breadcrumbs={["TravelHub", tr("Обновление услуг", "Xidmətlərin yenilənməsi", "Service updates"), tr("Поставщики", "Təchizatçılar", "Suppliers")]} />
+      <PageHeader title={tr("Обновление услуг — Поставщики", "Xidmətlərin yenilənməsi — Təchizatçılar", "Service updates — Suppliers")} breadcrumbs={["Navitravel", tr("Обновление услуг", "Xidmətlərin yenilənməsi", "Service updates"), tr("Поставщики", "Təchizatçılar", "Suppliers")]} />
       <main className="mx-auto max-w-6xl space-y-5 p-6">
         {!canManage && (
           <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
@@ -785,3 +785,4 @@ export default function SupplierUpdatesPage() {
     </div>
   );
 }
+

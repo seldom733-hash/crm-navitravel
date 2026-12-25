@@ -190,7 +190,7 @@ function FxRatesContent() {
     <div className="flex min-w-0 flex-1 flex-col">
       <PageHeader
         title={t("nav.fx_rates", locale)}
-        breadcrumbs={["TravelHub", t("nav.group.finance", locale), t("nav.fx_rates", locale)]}
+        breadcrumbs={["Navitravel", t("nav.group.finance", locale), t("nav.fx_rates", locale)]}
         actions={
           <div className="flex items-center gap-2">
             {canManage && (
@@ -382,3 +382,4 @@ export default function FxRatesPage() {
     </Suspense>
   );
 }
+

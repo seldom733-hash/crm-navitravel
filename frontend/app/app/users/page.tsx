@@ -281,7 +281,7 @@ function UsersContent({ initialSearch, initialStatus, initialRole, initialSortBy
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader
           title={t("nav.users", locale)}
-          breadcrumbs={["TravelHub", t("nav.users", locale)]}
+          breadcrumbs={["Navitravel", t("nav.users", locale)]}
           actions={
             <div className="flex items-center gap-2">
               <Link

@@ -273,7 +273,7 @@ function CaseDetailContent() {
     <div className="flex min-w-0 flex-1 flex-col">
       <PageHeader
         title={detail.code}
-        breadcrumbs={["TravelHub", t("support.title", effectiveLocale), detail.code]}
+        breadcrumbs={["Navitravel", t("support.title", effectiveLocale), detail.code]}
         actions={
           <div className="flex items-center gap-2">
             {canUpdate && (

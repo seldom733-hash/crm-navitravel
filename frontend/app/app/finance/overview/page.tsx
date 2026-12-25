@@ -185,7 +185,7 @@ function OverviewContent() {
       <DecisionTabs />
       <PageHeader
         title={t("finance.overview.title", locale)}
-        breadcrumbs={["TravelHub", t("nav.group.finance", locale), t("finance.overview.title", locale)]}
+        breadcrumbs={["Navitravel", t("nav.group.finance", locale), t("finance.overview.title", locale)]}
         actions={
           <div className="flex items-center gap-2">
             <DateTextInput

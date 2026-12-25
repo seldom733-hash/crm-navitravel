@@ -5,7 +5,7 @@
  *
  * Архитектурное решение (§17): locale-состояние БЕЗ URL-префиксов `/ru|/az|/en`
  * (они изменили бы утверждённую routing architecture Step 1.6 → ADR required).
- * Вместо этого: client-side LocaleProvider + localStorage `travelhub.locale` +
+ * Вместо этого: client-side LocaleProvider + localStorage `Navitravel.locale` +
  * синхронизация `document.documentElement.lang`.
  *
  * Правила:
@@ -52,7 +52,7 @@ export const LOCALE_TAGS: Record<Locale, string> = {
   en: "en-US",
 };
 
-const STORAGE_KEY = "travelhub.locale";
+const STORAGE_KEY = "Navitravel.locale";
 
 /* ── Словарь UI-ярлыков (плоские ключи, все три локали) ────────────────────── */
 
@@ -81,20 +81,20 @@ export const DICT: Record<string, Record<Locale, string>> = {
   "marketplace.hero_title_1": { ru: "Единая экосистема", az: "Vahid ekosistem", en: "A unified ecosystem" },
   "marketplace.hero_title_2": { ru: "для путешествий", az: "səyahətlər üçün", en: "for travel" },
   "marketplace.hero_description": {
-    ru: "Отели, туры, экскурсии, трансферы и другие услуги для путешествий — в одном месте. Планируйте и бронируйте всё необходимое в TravelHub.",
-    az: "Otellər, turlar, ekskursiyalar, transferlər və digər səyahət xidmətləri — bir yerdə. TravelHub-da lazım olan hər şeyi planlaşdırın və bron edin.",
-    en: "Hotels, tours, excursions, transfers and other travel services — all in one place. Plan and book everything you need on TravelHub.",
+    ru: "Отели, туры, экскурсии, трансферы и другие услуги для путешествий — в одном месте. Планируйте и бронируйте всё необходимое в Navitravel.",
+    az: "Otellər, turlar, ekskursiyalar, transferlər və digər səyahət xidmətləri — bir yerdə. Navitravel-da lazım olan hər şeyi planlaşdırın və bron edin.",
+    en: "Hotels, tours, excursions, transfers and other travel services — all in one place. Plan and book everything you need on Navitravel.",
   },
   // Hero slide 2 — Partners
   "marketplace.hero_slide_2_title_1": { ru: "Для партнёров", az: "Tərəfdaşlar üçün", en: "For partners" },
   "marketplace.hero_slide_2_title_2": { ru: "Развивайте бизнес", az: "Biznesinizi inkişaf etdirin", en: "Grow your business" },
   "marketplace.hero_slide_2_description": {
-    ru: "Размещайте свои услуги на платформе TravelHub и получайте доступ к тысячам путешественников. Присоединяйтесь к нашей сети партнёров.",
-    az: "Xidmətlərinizi TravelHub platformasında yerləşdirin və minlərlə səyahətçiyə çıxış əldə edin. Bizim tərəfdaş şəbəkəmizə qoşulun.",
-    en: "List your services on the TravelHub platform and access thousands of travelers. Join our partner network.",
+    ru: "Размещайте свои услуги на платформе Navitravel и получайте доступ к тысячам путешественников. Присоединяйтесь к нашей сети партнёров.",
+    az: "Xidmətlərinizi Navitravel platformasında yerləşdirin və minlərlə səyahətçiyə çıxış əldə edin. Bizim tərəfdaş şəbəkəmizə qoşulun.",
+    en: "List your services on the Navitravel platform and access thousands of travelers. Join our partner network.",
   },
   // Hero slide 3 — Storefront
-  "marketplace.hero_slide_3_title_1": { ru: "TravelHub Storefront", az: "TravelHub Storefront", en: "TravelHub Storefront" },
+  "marketplace.hero_slide_3_title_1": { ru: "Navitravel Storefront", az: "Navitravel Storefront", en: "Navitravel Storefront" },
   "marketplace.hero_slide_3_title_2": { ru: "Создайте свою витрину", az: "Öz vitrininizi yaradın", en: "Create your storefront" },
   "marketplace.hero_slide_3_description": {
     ru: "Персональная витрина для ваших услуг. Представьте свой бизнес путешественникам в лучшем виде.",
@@ -223,23 +223,23 @@ export const DICT: Record<string, Record<Locale, string>> = {
   "marketplace.published_title": { ru: "Популярные услуги", az: "Populyar xidmətlər", en: "Popular services" },
   "marketplace.published_subtitle": { ru: "Лучшие предложения от проверенных партнёров", az: "Təsdiqlənmiş tərəfdaşlardan ən yaxşı təkliflər", en: "Top offers from verified partners" },
   "marketplace.view_all": { ru: "Смотреть все", az: "Hamısına bax", en: "View all" },
-  "marketplace.why_travelhub": { ru: "Почему TravelHub", az: "Niyə TravelHub", en: "Why TravelHub" },
+  "marketplace.why_Navitravel": { ru: "Почему Navitravel", az: "Niyə Navitravel", en: "Why Navitravel" },
   "marketplace.trust_1_title": { ru: "Проверенные партнёры", az: "Təsdiqlənmiş tərəfdaşlar", en: "Verified partners" },
   "marketplace.trust_1_text": { ru: "Каждая услуга проходит модерацию перед публикацией на витрине.", az: "Hər xidmət vitrinə yerləşdirilməzdən əvvəl moderasiyadan keçir.", en: "Every service is moderated before being listed on the marketplace." },
   "marketplace.trust_2_title": { ru: "Прозрачные цены", az: "Şəffaf qiymətlər", en: "Transparent pricing" },
   "marketplace.trust_2_text": { ru: "Цены от партнёров уже включают наценку платформы — вы видите финальную стоимость.", az: "Tərəfdaşların qiymətləri platforma marjasını da ehtiva edir — son dəyəri görürsünüz.", en: "Partner prices already include the platform markup — you see the final cost." },
   "marketplace.trust_3_title": { ru: "Глобальный охват", az: "Qlobal əhatə", en: "Global coverage" },
   "marketplace.trust_3_text": { ru: "Туры, отели, экскурсии, транспорт и многое другое из одного места.", az: "Turlar, otellər, ekskursiyalar, nəqliyyat və daha çox bir yerdən.", en: "Tours, hotels, excursions, transport and more from one place." },
-  "marketplace.partner_cta_title": { ru: "Станьте партнёром TravelHub", az: "TravelHub tərəfdaşı olun", en: "Become a TravelHub partner" },
+  "marketplace.partner_cta_title": { ru: "Станьте партнёром Navitravel", az: "Navitravel tərəfdaşı olun", en: "Become a Navitravel partner" },
   "marketplace.partner_cta_text": {
-    ru: "Продавайте свои туристические услуги на глобальной витрине. TravelHub giúp bạn tiếp cận hàng nghìn khách hàng.",
-    az: "Turizm xidmətlərinizi qlobal vitrində sat. TravelHub minlərlə müştəriyə çatmağa kömək edir.",
-    en: "Sell your travel services on a global marketplace. TravelHub helps you reach thousands of customers.",
+    ru: "Продавайте свои туристические услуги на глобальной витрине. Navitravel giúp bạn tiếp cận hàng nghìn khách hàng.",
+    az: "Turizm xidmətlərinizi qlobal vitrində sat. Navitravel minlərlə müştəriyə çatmağa kömək edir.",
+    en: "Sell your travel services on a global marketplace. Navitravel helps you reach thousands of customers.",
   },
   "marketplace.partner_cta_button": { ru: "Начать сейчас", az: "İndi başla", en: "Get started" },
 
   // hero / home
-  "home.hero_title": { ru: "Туристические услуги TravelHub", az: "TravelHub turizm xidmətləri", en: "TravelHub travel services" },
+  "home.hero_title": { ru: "Туристические услуги Navitravel", az: "Navitravel turizm xidmətləri", en: "Navitravel travel services" },
   "home.hero_subtitle": {
     ru: "Проверенные модерацией услуги партнёров: туры, отели, экскурсии и больше.",
     az: "Moderasiyadan keçmiş tərəfdaş xidmətləri: turlar, otellər, ekskursiyalar və daha çox.",
@@ -256,7 +256,7 @@ export const DICT: Record<string, Record<Locale, string>> = {
     az: "Dərc olunmuş xidmətlər moderasiyadan sonra görünəcək",
     en: "Published services will appear after moderation",
   },
-  "home.trust_title": { ru: "Почему TravelHub", az: "Niyə TravelHub", en: "Why TravelHub" },
+  "home.trust_title": { ru: "Почему Navitravel", az: "Niyə Navitravel", en: "Why Navitravel" },
   "home.trust_1_title": { ru: "Модерация", az: "Moderasiya", en: "Moderation" },
   "home.trust_1_text": { ru: "Каждая услуга проходит проверку перед публикацией.", az: "Hər xidmət dərc olunmazdan əvvəl yoxlanılır.", en: "Every service is reviewed before publishing." },
   "home.trust_2_title": { ru: "Честные цены", az: "Dürüst qiymətlər", en: "Fair prices" },
@@ -433,9 +433,9 @@ export const DICT: Record<string, Record<Locale, string>> = {
 
   // seller identity (Step 1.11 — seller-safe projection; никогда raw CRM)
   "seller.title": { ru: "Продавец", az: "Satıcı", en: "Seller" },
-  "seller.anonymous_label": { ru: "Проверенный партнёр TravelHub", az: "Yoxlanmış TravelHub tərəfdaşı", en: "Verified TravelHub partner" },
+  "seller.anonymous_label": { ru: "Проверенный партнёр Navitravel", az: "Yoxlanmış Navitravel tərəfdaşı", en: "Verified Navitravel partner" },
   "seller.verified_badge": { ru: "Проверено", az: "Təsdiqlənmiş", en: "Verified" },
-  "seller.member_since": { ru: "На платформе с", az: "Platformada", en: "On TravelHub since" },
+  "seller.member_since": { ru: "На платформе с", az: "Platformada", en: "On Navitravel since" },
   "seller.moderated_notice": {
     ru: "Публичная информация о продавце проверяется модерацией. Контакты не раскрываются до покупки.",
     az: "Satıcı haqqında ictimai məlumat moderasiyadan keçir. Kontaktlar satınalmadan əvvəl açıqlanmır.",
@@ -780,9 +780,9 @@ export const DICT: Record<string, Record<Locale, string>> = {
     en: "Which categories do you plan to sell? Onboarding metadata, not product ownership.",
   },
   "partner.terms_label": {
-    ru: "Я принимаю условия партнёрского соглашения TravelHub и подтверждаю достоверность данных.",
-    az: "TravelHub tərəfdaşlıq şərtlərini qəbul edirəm və məlumatların doğruluğunu təsdiq edirəm.",
-    en: "I accept the TravelHub partner terms and confirm the data is accurate.",
+    ru: "Я принимаю условия партнёрского соглашения Navitravel и подтверждаю достоверность данных.",
+    az: "Navitravel tərəfdaşlıq şərtlərini qəbul edirəm və məlumatların doğruluğunu təsdiq edirəm.",
+    en: "I accept the Navitravel partner terms and confirm the data is accurate.",
   },
   "partner.terms_required": { ru: "Необходимо принять условия", az: "Şərtləri qəbul etmək lazımdır", en: "Terms must be accepted" },
   "partner.reg_submit": { ru: "Подать заявку", az: "Müraciət göndər", en: "Submit application" },
@@ -836,9 +836,9 @@ export const DICT: Record<string, Record<Locale, string>> = {
 
   // footer
   "footer.text": {
-    ru: "TravelHub — каталог туристических услуг. Marketplace.",
-    az: "TravelHub — turizm xidmətləri kataloqu. Vitrin.",
-    en: "TravelHub — travel services catalog. Marketplace.",
+    ru: "Navitravel — каталог туристических услуг. Marketplace.",
+    az: "Navitravel — turizm xidmətləri kataloqu. Vitrin.",
+    en: "Navitravel — travel services catalog. Marketplace.",
   },
   "footer.brand_description": {
     ru: "Маркетплейс туристических услуг в Азербайджане.",
@@ -2261,7 +2261,7 @@ export const DICT: Record<string, Record<Locale, string>> = {
   "admin.form.fullName_label": { ru: "Имя", az: "Ad", en: "Full name" },
   "admin.form.fullName_placeholder": { ru: "Оператор Иванов", az: "Operator İvanov", en: "Operator Ivanov" },
   "admin.form.email_label": { ru: "Email", az: "Email", en: "Email" },
-  "admin.form.email_placeholder": { ru: "user@travelhub.local", az: "user@travelhub.local", en: "user@travelhub.local" },
+  "admin.form.email_placeholder": { ru: "user@Navitravel.local", az: "user@Navitravel.local", en: "user@Navitravel.local" },
   "admin.form.role_label": { ru: "Роль *", az: "Rol *", en: "Role *" },
   "admin.form.creating": { ru: "Создание…", az: "Yaradılır…", en: "Creating…" },
   "admin.form.create": { ru: "Создать", az: "Yarat", en: "Create" },
@@ -2552,9 +2552,9 @@ export const DICT: Record<string, Record<Locale, string>> = {
   "analytics.title": { ru: "Аналитика", az: "Analitika", en: "Analytics" },
   "analytics.subtitle": { ru: "Глубокий анализ данных", az: "Dərin məlumat analizi", en: "Deep data analysis" },
   "analytics.section.marketplace": { ru: "Маркетплейс", az: "Bazar yeri", en: "Marketplace" },
-  "analytics.section.marketplace.desc": { ru: "Показатели продаж, трафика и эффективности TravelHub Marketplace", az: "TravelHub Bazar yeri satış, trafik və səmərəlilik göstəriciləri", en: "Sales, traffic and efficiency metrics for TravelHub Marketplace" },
+  "analytics.section.marketplace.desc": { ru: "Показатели продаж, трафика и эффективности Navitravel Marketplace", az: "Navitravel Bazar yeri satış, trafik və səmərəlilik göstəriciləri", en: "Sales, traffic and efficiency metrics for Navitravel Marketplace" },
   "analytics.section.storefrontSaaS": { ru: "Storefront SaaS", az: "Storefront SaaS", en: "Storefront SaaS" },
-  "analytics.section.storefrontSaaS.desc": { ru: "Показатели использования Storefront и SaaS-экономики TravelHub", az: "Storefront istifadəsi və TravelHub SaaS iqtisadiyyatı göstəriciləri", en: "Storefront adoption and TravelHub SaaS economics metrics" },
+  "analytics.section.storefrontSaaS.desc": { ru: "Показатели использования Storefront и SaaS-экономики Navitravel", az: "Storefront istifadəsi və Navitravel SaaS iqtisadiyyatı göstəriciləri", en: "Storefront adoption and Navitravel SaaS economics metrics" },
   "analytics.loading": { ru: "Загрузка аналитики…", az: "Analitika yüklənir…", en: "Loading analytics…" },
   "analytics.error": { ru: "Ошибка загрузки", az: "Yükləmə xətası", en: "Load error" },
   "analytics.retry": { ru: "Повторить", az: "Yenidən cəhd et", en: "Retry" },
@@ -3550,3 +3550,4 @@ export function useLocale(): Locale {
 export function useSetLocale(): (l: Locale) => void {
   return useContext(LocaleContext).setLocale;
 }
+

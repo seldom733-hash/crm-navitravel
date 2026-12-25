@@ -318,7 +318,7 @@ export default function OrderDetailPage() {
     <EntityDetailShell
       header={
         <EntityDetailHeader
-          breadcrumbs={["TravelHub", t("orders.title", locale), order.referenceNumber]}
+          breadcrumbs={["Navitravel", t("orders.title", locale), order.referenceNumber]}
           reference={order.referenceNumber}
           secondary={order.number}
           backHref="/app/finance/deals"
@@ -427,7 +427,7 @@ export default function OrderDetailPage() {
                 {order.items.map((item) => (
                   <EntityRow key={item.id} className="justify-between">
                     <div>
-                      <EntityLink href={`/app/catalog/${item.id}`}>{item.title}</EntityLink>
+                      <span className="font-mono text-xs text-ink/60">{item.title}</span>
                       <div className="mt-0.5 text-ink/60">{item.type} · ×{item.quantity}</div>
                     </div>
                     <span className="text-ink/60">{formatPrice(item.amount, item.currency, locale) ?? "—"}</span>

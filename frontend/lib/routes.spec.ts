@@ -34,7 +34,6 @@ describe("routes (Step 1.6 — Public Marketplace Routing & Frontend Split)", ()
   });
 
   it("legacy internal redirect map (§9): все старые внутренние route сохранены как redirect на /app/*", () => {
-    expect(resolveLegacyRedirect("/catalog")).toBe("/app/catalog");
     expect(resolveLegacyRedirect("/orders")).toBe("/app/orders");
     expect(resolveLegacyRedirect("/bookings")).toBe("/app/bookings");
     expect(resolveLegacyRedirect("/customers")).toBe("/app/crm");

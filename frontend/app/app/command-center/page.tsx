@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
+import { useCurrentUser } from "@/lib/use-user";
+import { useRouter } from "next/navigation";
 import { DashboardPageSkeleton } from "@/components/internal/WorkspaceSkeletons";
 import { Suspense } from "react";
 import { DecisionCenter } from "@/components/command-center/DecisionCenter";
@@ -14,6 +17,16 @@ import DecisionTabs from "@/components/command-center/DecisionTabs";
  * Timezone: fixed UTC
  */
 export default function CommandCenterPage() {
+  const router = useRouter();
+  const user = useCurrentUser();
+
+  // Если у пользователя нет прав на аналитику — редирект на дашборд.
+  useEffect(() => {
+    if (user && !user.permissions.includes("analytics.read")) {
+      router.replace("/app/dashboard");
+    }
+  }, [user, router]);
+
   return (
     <>
       <DecisionTabs />

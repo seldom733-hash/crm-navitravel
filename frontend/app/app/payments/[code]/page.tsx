@@ -93,7 +93,7 @@ export default function PaymentDetailPage() {
       <PageHeader
         title={payment?.referenceNumber ?? t("common.detail", locale)}
         breadcrumbs={[
-          "TravelHub",
+          "Navitravel",
           t("finance.payments.title", locale) || "Платежи",
           payment?.code ?? "…",
         ]}

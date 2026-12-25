@@ -57,7 +57,7 @@ export class JwtAuthGuard implements CanActivate {
 
   /**
    * Step 2.17: токен из Authorization: Bearer (API-клиенты/e2e, legacy контракт)
-   * ИЛИ из HttpOnly cookie `travelhub.auth` (браузерная сессия, установлена
+   * ИЛИ из HttpOnly cookie `navitravel.auth` (браузерная сессия, установлена
    * сервером при login — JS не может её прочитать). Приоритет: header.
    */
   private extractToken(request: Request): string | undefined {
@@ -66,8 +66,8 @@ export class JwtAuthGuard implements CanActivate {
     const cookie = (request.headers.cookie ?? "")
       .split(";")
       .map((c) => c.trim())
-      .find((c) => c.startsWith("travelhub.auth="))
-      ?.slice("travelhub.auth=".length);
+      .find((c) => c.startsWith("navitravel.auth="))
+      ?.slice("navitravel.auth=".length);
     return cookie ? decodeURIComponent(cookie) : undefined;
   }
 }

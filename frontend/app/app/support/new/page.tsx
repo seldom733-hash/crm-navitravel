@@ -38,7 +38,7 @@ function CreateCaseContent() {
     <div className="flex min-w-0 flex-1 flex-col">
       <PageHeader
         title={t("support.create_case", effectiveLocale)}
-        breadcrumbs={["TravelHub", t("support.title", effectiveLocale), t("support.create_case", effectiveLocale)]}
+        breadcrumbs={["Navitravel", t("support.title", effectiveLocale), t("support.create_case", effectiveLocale)]}
       />
       <div className="max-w-xl space-y-5 p-6">
         {error && (
@@ -141,3 +141,4 @@ export default function CreateCasePage() {
     </Suspense>
   );
 }
+

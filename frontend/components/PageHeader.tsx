@@ -13,8 +13,8 @@ export default function PageHeader({
 }) {
   const { brandName } = useGlobalBranding();
 
-  // Replace hardcoded "TravelHub" with canonical brand name from constructor.
-  const resolved = breadcrumbs.map((c, i) => (i === 0 && c === "TravelHub" ? brandName : c));
+  // Replace hardcoded "Navitravel" with canonical brand name from constructor.
+  const resolved = breadcrumbs.map((c, i) => (i === 0 && c === "Navitravel" ? brandName : c));
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-white px-6 py-4">
@@ -33,3 +33,4 @@ export default function PageHeader({
     </div>
   );
 }
+

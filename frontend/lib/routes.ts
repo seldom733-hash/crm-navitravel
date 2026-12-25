@@ -6,7 +6,7 @@
  *
  * Главный invariant:
  *   /        = Public Marketplace (anonymous)
- *   /app/*   = Internal TravelHub application (auth + RBAC)
+ *   /app/*   = Internal Navitravel application (auth + RBAC)
  *   /partner/* = Partner Cabinet (Step 1.8)
  *   /account/* = Buyer Cabinet (Step 1.13)
  *   PARTNER/BUYER — ВНЕШНИЕ роли: не получают внутренние employee Work Centers.
@@ -53,7 +53,6 @@ export const isPartnerPath = (raw: string): boolean => {
  * Старые URL не удаляются — оставляются redirect-стабы (app/<legacy>/page.tsx → redirect()).
  */
 export const LEGACY_INTERNAL_REDIRECTS: Record<string, string> = {
-  "/catalog": "/app/catalog",
   "/orders": "/app/orders",
   "/bookings": "/app/bookings",
   "/customers": "/app/crm",
@@ -127,3 +126,4 @@ export const postLoginTarget = (role: string, next?: string | null): string => {
   }
   return "/";
 };
+

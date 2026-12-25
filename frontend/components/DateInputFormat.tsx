@@ -45,7 +45,7 @@ export default function DateInputFormat() {
       const padBottom = parseFloat(cs.paddingBottom || "0");
       const text = fmt(input.value);
       overlay.style.display = "block";
-      overlay.textContent = text || ({ az: "gg.aa.il", en: "dd.mm.yy" } as Record<string, string>)[window.localStorage.getItem("travelhub.locale") ?? ""] || "дд.мм.гг";
+      overlay.textContent = text || ({ az: "gg.aa.il", en: "dd.mm.yy" } as Record<string, string>)[window.localStorage.getItem("Navitravel.locale") ?? ""] || "дд.мм.гг";
       overlay.style.left = `${input.offsetLeft + padLeft}px`;
       overlay.style.top = `${input.offsetTop + padTop}px`;
       overlay.style.width = `${Math.max(0, width - padLeft - padRight - 24)}px`;
@@ -124,3 +124,4 @@ export default function DateInputFormat() {
 
   return null;
 }
+

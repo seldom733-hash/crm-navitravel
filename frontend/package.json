@@ -1,5 +1,5 @@
 {
-  "name": "travelhub-frontend",
+  "name": "Navitravel-frontend",
   "version": "0.18.0",
   "private": true,
   "scripts": {
@@ -35,3 +35,4 @@
     "vitest": "^4.1.10"
   }
 }
+

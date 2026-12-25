@@ -16,6 +16,8 @@ export const PERMISSIONS = {
   "hotel_directory.create": "Создание записей гостиничного справочника",
   "hotel_directory.update": "Изменение записей гостиничного справочника",
   "hotel_directory.delete": "Удаление записей гостиничного справочника",
+  // Раздел «Справочники» в рабочем пространстве (требуется для отображения меню).
+  "references.read": "Просмотр раздела «Справочники»",
   // Конструктор туров: партнёр предлагает запись справочника (тип номера/вида)
   // со статусом PENDING — утверждает модератор (approve/merge/reject).
   "catalog.dictionary.propose": "Предложение записи справочника типов/видов (PARTNER, PENDING → модерация)",
@@ -51,6 +53,16 @@ export const PERMISSIONS = {
   // отдельное право (ACTIVE, editor-контракт, без admin/internal metadata).
   "catalog.category_schema.read_active_for_product_edit": "Чтение ACTIVE Category Schema для формы создания Product (PARTNER)",
   "catalog.availability.write": "Управление availability",
+
+  // Step 1.8: справочники конструктора туров (airline classes, baggage allowances)
+  "catalog.airline_class.read": "Чтение классов обслуживания авиаперевозчиков",
+  "catalog.airline_class.create": "Создание классов обслуживания авиаперевозчиков",
+  "catalog.airline_class.update": "Изменение классов обслуживания авиаперевозчиков",
+  "catalog.airline_class.delete": "Удаление классов обслуживания авиаперевозчиков",
+  "catalog.baggage_allowance.read": "Чтение норм багажа",
+  "catalog.baggage_allowance.create": "Создание норм багажа",
+  "catalog.baggage_allowance.update": "Изменение норм багажа",
+  "catalog.baggage_allowance.delete": "Удаление норм багажа",
 
   // ── Catalog media (Step 1.2, RBAC Matrix §3.1) ────────────────────────
   "catalog.media.upload_own": "Загрузка media собственного Product (PARTNER)",
@@ -337,6 +349,9 @@ export const ROLE_PERMISSIONS: Record<RoleCode, PermissionCode[]> = {
     "catalog.product.read",
     "geography.read",
     "hotel_directory.read",
+    "references.read",
+    "catalog.airline_class.read",
+    "catalog.baggage_allowance.read",
     "catalog.category_schema.read",
     "supplier.search.read",
     "crm.customer.read",
@@ -805,7 +820,6 @@ export const ROLE_PERMISSIONS: Record<RoleCode, PermissionCode[]> = {
     "communication.read",
     "communication.create",
     // Step 3.2: OPERATOR — page gate + Operational + Attention (booking SLA).
-    "analytics.read",
     "dashboard.operational.read",
     "dashboard.attention.read",
     // Phase 3 Step 3.5 Round 2B: OPERATOR — full CRUD operational notes.

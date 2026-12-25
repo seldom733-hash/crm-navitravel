@@ -4,12 +4,12 @@ import { NextResponse, type NextRequest } from "next/server";
  * Navitravel CRM — server-side auth boundary.
  *
  * The CRM has no public pages: everything except /login requires the
- * HttpOnly session cookie `travelhub.auth`. Only the cookie's presence is
+ * HttpOnly session cookie `Navitravel.auth`. Only the cookie's presence is
  * checked here (first barrier); validity, revocation and permissions are
  * enforced by the backend on every API call, and the client Shell sends an
  * invalid session back to /login.
  */
-const AUTH_COOKIE = "travelhub.auth";
+const AUTH_COOKIE = "navitravel.auth";
 const LOGIN_URL = "/login";
 const PUBLIC_PATHS = [LOGIN_URL];
 
@@ -37,3 +37,4 @@ export async function proxy(req: NextRequest) {
 export const config = {
   matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|svg|ico|webp)$).*)"],
 };
+

@@ -11,6 +11,7 @@ import { SecurityService } from "../../security/security.service";
 import type { AuthUser } from "../../security/auth/auth.service";
 import {
   CreateDirectoryEntryDto,
+  ImportHotelsDto,
   UpdateDirectoryEntryDto,
 } from "./hotel-directory.dto";
 import { cleanHotelName, normalizeName } from "../catalog/hotel/hotel-identity";
@@ -219,6 +220,163 @@ export class HotelDirectoryService {
     });
     await this.audit(actor, "hotel_directory.hotels.create", "Hotel", hotel.id, hotel);
     return { ...hotel, suppliers: [] as string[] };
+  }
+
+  async importHotels(
+    fileBuffer: Buffer,
+    body: ImportHotelsDto,
+    actor?: AuthUser | null,
+  ): Promise<{ imported: number; skipped: number; errors: string[] }> {
+    const replaceExisting = body.replaceExisting === "true";
+    const text = fileBuffer.toString("utf-8");
+    // Strip BOM if present
+    const cleaned = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+    const lines = cleaned.split(/\r?\n/).filter((line) => line.trim().length > 0);
+    if (lines.length === 0) {
+      throw new BadRequestException("Empty file");
+    }
+
+    // Unified CSV field parser (handles quoted fields with doubled quotes)
+    const parseCsvLine = (line: string): string[] => {
+      const row: string[] = [];
+      let current = "";
+      let inQuotes = false;
+      for (let j = 0; j < line.length; j++) {
+        const ch = line[j];
+        if (ch === '"') {
+          if (inQuotes && line[j + 1] === '"') {
+            current += '"';
+            j++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          row.push(current);
+          current = "";
+        } else {
+          current += ch;
+        }
+      }
+      row.push(current);
+      return row;
+    };
+
+    // Find the header row: first line containing a known column name
+    const knownHeaderCols = ["name", "name_ru", "name_en", "title", "code", "country_code", "city_name", "stars", "status"];
+    let headerIdx = -1;
+    let header: string[] = [];
+    for (let i = 0; i < lines.length; i++) {
+      const parsed = parseCsvLine(lines[i]).map((h) => h.trim().toLowerCase().replace(/"/g, ""));
+      const hasKnown = knownHeaderCols.some((c) => parsed.includes(c));
+      if (hasKnown && parsed.includes("name")) {
+        headerIdx = i;
+        header = parsed;
+        break;
+      }
+    }
+    if (headerIdx < 0) {
+      throw new BadRequestException("Missing required column: name");
+    }
+
+    const colIndex = (name: string): number => header.indexOf(name);
+    const getCol = (row: string[], name: string): string => {
+      const idx = colIndex(name);
+      return idx >= 0 ? (row[idx] ?? "").trim() : "";
+    };
+    const getNameCol = (row: string[]): string => {
+      for (const candidate of ["name", "name_ru", "name_en", "title"]) {
+        const v = getCol(row, candidate);
+        if (v) return v;
+      }
+      return "";
+    };
+
+    let imported = 0;
+    let skipped = 0;
+    const errors: string[] = [];
+
+    for (let i = headerIdx + 1; i < lines.length; i++) {
+      const line = lines[i];
+      const row = parseCsvLine(line);
+
+      const rowNum = i + 1;
+      const name = cleanHotelName(getNameCol(row));
+      if (!name) {
+        skipped++;
+        errors.push(`Row ${rowNum}: missing name`);
+        continue;
+      }
+
+      const normalizedName = normalizeName(name);
+      const countryCode = String(getCol(row, "country_code") ?? "").trim().toUpperCase();
+      const countryName = String(getCol(row, "country_name") ?? "").trim();
+      const cityName = String(getCol(row, "city_name") ?? "").trim();
+      const resortName = String(getCol(row, "resort_name") ?? "").trim();
+      const starsStr = String(getCol(row, "stars") ?? "").trim();
+      const stars = starsStr ? Number(starsStr) : null;
+      const categoryLabel = String(getCol(row, "category_label") ?? "").trim() || null;
+
+      // Check for existing hotel by name + country + city
+      const existing = replaceExisting
+        ? await this.prisma.hotel.findFirst({
+            where: {
+              name,
+              countryCode,
+              cityName,
+            },
+            select: { id: true },
+          })
+        : null;
+
+      try {
+        if (existing && replaceExisting) {
+          await this.prisma.hotel.update({
+            where: { id: existing.id },
+            data: {
+              normalizedName,
+              countryCode,
+              countryName,
+              cityName,
+              resortName,
+              stars: typeof stars === "number" ? stars : null,
+              categoryLabel,
+            },
+          });
+        } else if (existing) {
+          skipped++;
+          continue;
+        } else {
+          await this.prisma.hotel.create({
+            data: {
+              name,
+              normalizedName,
+              countryCode,
+              countryName,
+              cityName,
+              resortName,
+              stars: typeof stars === "number" ? stars : null,
+              categoryLabel,
+            },
+          });
+        }
+        imported++;
+      } catch (error) {
+        skipped++;
+        errors.push(`Row ${rowNum}: ${(error as Error).message}`);
+      }
+    }
+
+    // Audit the bulk import
+    await this.security.audit(undefined, {
+      userId: actor?.id ?? null,
+      username: actor?.username ?? null,
+      action: "hotel_directory.hotels.import",
+      resource: "Hotel",
+      resourceId: null,
+      details: { imported, skipped, errorCount: errors.length, replaceExisting },
+    });
+
+    return { imported, skipped, errors: errors.slice(0, 50) };
   }
 
   list(type: HotelDirectoryType, status?: string) {

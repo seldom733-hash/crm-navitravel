@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { useCurrentUser } from "@/lib/use-user";
 import { useLocale } from "@/lib/i18n";
+import { useRouter } from "next/navigation";
 
 const SECTIONS = [
   {
@@ -53,8 +55,16 @@ const SECTIONS = [
 
 export default function ReferencesPage() {
   const locale = useLocale();
+  const router = useRouter();
   const user = useCurrentUser();
   const visible = SECTIONS.filter((s) => !user || user.permissions.includes(s.permission));
+
+  // Если у пользователя нет прав ни на один подраздел — редирект на дашборд.
+  useEffect(() => {
+    if (user && visible.length === 0) {
+      router.replace("/app/dashboard");
+    }
+  }, [user, visible, router]);
   const label = (s: (typeof SECTIONS)[number], key: "title" | "desc") => {
     if (locale === "az") return key === "title" ? s.az : s.azDesc;
     if (locale === "en") return key === "title" ? s.en : s.enDesc;

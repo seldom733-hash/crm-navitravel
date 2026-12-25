@@ -67,7 +67,7 @@ export default function ProductDetailPage() {
     <div className="flex h-full flex-col">
       <PageHeader
         title={product.title}
-        breadcrumbs={["TravelHub", t("catalog.title", locale), product.code]}
+        breadcrumbs={["Navitravel", t("catalog.title", locale), product.code]}
         actions={<Link href="/app/catalog" className="rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-medium text-ink/60 hover:bg-panel">← {t("crm.back_to_list", locale)}</Link>}
       />
 

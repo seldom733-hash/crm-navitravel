@@ -123,7 +123,7 @@ export class AuthService {
    */
   /**
    * Step 2.17 — сессионная проба для cookie-аутентификации (GET /auth/session).
-   * Токен из Authorization: Bearer ИЛИ HttpOnly cookie travelhub.auth; проверка
+   * Токен из Authorization: Bearer ИЛИ HttpOnly cookie navitravel.auth; проверка
    * tv (revocation) и ACTIVE. Любая ошибка → null (public, без исключений).
    */
   async sessionUser(req: Request): Promise<AuthUser | null> {
@@ -135,8 +135,8 @@ export class AuthService {
       const cookie = (req.headers.cookie ?? "")
         .split(";")
         .map((c) => c.trim())
-        .find((c) => c.startsWith("travelhub.auth="))
-        ?.slice("travelhub.auth=".length);
+        .find((c) => c.startsWith("navitravel.auth="))
+        ?.slice("navitravel.auth=".length);
       token = cookie ? decodeURIComponent(cookie) : undefined;
     }
     if (!token) return null;

@@ -193,7 +193,7 @@ function HotelDirectoryContent() {
     <div className="flex min-w-0 flex-1 flex-col">
       <PageHeader
         title={t("nav.hotels", locale)}
-        breadcrumbs={["TravelHub", t("nav.hotels", locale)]}
+        breadcrumbs={["Navitravel", t("nav.hotels", locale)]}
         actions={
           <button
             onClick={() => void load(tab, search, statusFilter)}
@@ -409,3 +409,4 @@ export default function HotelDirectoryPage() {
     </Suspense>
   );
 }
+

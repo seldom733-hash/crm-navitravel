@@ -9,6 +9,8 @@ import {
   Post,
   Query,
   UseGuards,
+  UseInterceptors,
+  UploadedFile,
 } from "@nestjs/common";
 import {
   CurrentUser,
@@ -24,8 +26,10 @@ import {
 } from "./hotel-directory.service";
 import {
   CreateDirectoryEntryDto,
+  ImportHotelsDto,
   UpdateDirectoryEntryDto,
 } from "./hotel-directory.dto";
+import { FileInterceptor } from "@nestjs/platform-express";
 
 function parseType(type: string): HotelDirectoryType {
   if ((HOTEL_DIRECTORY_TYPES as readonly string[]).includes(type)) {
@@ -100,6 +104,17 @@ export class HotelDirectoryController {
     @CurrentUser() actor: AuthUser,
   ) {
     return this.directory.createHotel(body, actor);
+  }
+
+  @Post("hotels/import")
+  @RequirePermissions("hotel_directory.create")
+  @UseInterceptors(FileInterceptor("file"))
+  importHotels(
+    @UploadedFile() file: Express.Multer.File,
+    @Body() body: ImportHotelsDto,
+    @CurrentUser() actor: AuthUser,
+  ) {
+    return this.directory.importHotels(file.buffer, body, actor);
   }
 
   @Get(":type")

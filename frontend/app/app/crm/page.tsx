@@ -328,7 +328,7 @@ function CrmContent({ initialTab, initialSortBy, initialSortDirection, initialCu
         <div className="flex min-w-0 flex-1 flex-col">
           <PageHeader
             title={t("crm.title", locale)}
-            breadcrumbs={["TravelHub", t("crm.title", locale)]}
+            breadcrumbs={["Navitravel", t("crm.title", locale)]}
             actions={
               <div className="flex items-center gap-2">
                 {/* Step 3.6A: Platform CRM Create Customer removed — Platform manages identity, not sales CRM */}
@@ -649,7 +649,7 @@ function CrmContent({ initialTab, initialSortBy, initialSortDirection, initialCu
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader
           title={crmTier === "PRO" ? t("crm.title_pro", locale) : t("crm.title_basic", locale)}
-          breadcrumbs={["TravelHub", crmTier === "PRO" ? t("crm.title_pro", locale) : t("crm.title_basic", locale)]}
+          breadcrumbs={["Navitravel", crmTier === "PRO" ? t("crm.title_pro", locale) : t("crm.title_basic", locale)]}
           actions={
             <div className="flex items-center gap-2">
               {crmTier === "PRO" && canCreateOwn && (

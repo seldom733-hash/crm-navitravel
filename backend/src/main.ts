@@ -13,7 +13,7 @@ async function bootstrap(): Promise<void> {
 
   // REST, версионирование: /api/v1/{domain}/...
   app.setGlobalPrefix("api/v1");
-  // Step 2.17: HttpOnly session cookie (travelhub.auth) — читается guard-ом.
+  // Step 2.17: HttpOnly session cookie (navitravel.auth) — читается guard-ом.
   app.use(cookieParser());
   // Step 2.17: CORS allowlist вместо origin:true (cookie-сессии: credentials
   // только для явно разрешённых origins; НЕ wildcard).

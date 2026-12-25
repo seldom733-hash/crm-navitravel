@@ -56,7 +56,7 @@ function makeView(overrides: Partial<TravelerCollectionView> = {}): TravelerColl
 }
 
 function renderWithLocale(locale: "ru" | "az" | "en" = "ru"): RenderResult {
-  window.localStorage.setItem("travelhub.locale", locale);
+  window.localStorage.setItem("Navitravel.locale", locale);
   return render(
     <LocaleProvider>
       <TravelerCollectionPanel orderId="order-1" />

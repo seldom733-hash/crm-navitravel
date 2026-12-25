@@ -243,7 +243,7 @@ function CatalogContent({ initialStatus, initialUnsold, initialAvailability, ini
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader
           title="Catalog Center"
-          breadcrumbs={["TravelHub", "Catalog Center"]}
+          breadcrumbs={["Navitravel", "Catalog Center"]}
           actions={
             <div className="flex items-center gap-2">
               {/* Step 3.6B: Platform Create Product removed — Platform is marketplace operator, not seller */}
@@ -398,7 +398,7 @@ function CatalogContent({ initialStatus, initialUnsold, initialAvailability, ini
 
       {/* Side Panel: создание продукта (catalog.product.write) */}
       {showCreate && (
-        <PanelFrame title="Создать продукт" subtitle="Каталог услуг TravelHub" onClose={() => setShowCreate(false)}>
+        <PanelFrame title="Создать продукт" subtitle="Каталог услуг Navitravel" onClose={() => setShowCreate(false)}>
             <div>
               <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-ink/60">Тип *</label>
               <select
